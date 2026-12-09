@@ -1,0 +1,6 @@
+{
+  "name": "BrightPeak – Web & Digital Solutions",
+  "description": "Premium digital agency website for BrightPeak featuring a custom 3D mountain hero, GSAP ScrollTrigger choreography, Lenis smooth scroll, capability previews, and multi-page architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
