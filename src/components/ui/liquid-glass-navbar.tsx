@@ -107,44 +107,45 @@ const PAD = 14; // canvas bleed around the pill, for shadows and ripples
 function buildNimbusCss(filterId: string) {
   return `
 .nimbus-nav{
-  --n-tint:rgba(232,244,242,.56);
+  --n-tint:rgba(255,255,255,.18);
   --n-fg:#011E25;
-  --n-fg-soft:rgba(1,30,37,.68);
-  --n-rim:rgba(255,255,255,.88);
-  position:relative;display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;
+  --n-fg-soft:rgba(1,30,37,.66);
+  --n-rim:rgba(255,255,255,.82);
+  position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;
   font-family:inherit;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent
 }
 .nimbus-nav[data-tone="dark"]{
-  --n-tint:rgba(10,18,40,.28);
+  --n-tint:rgba(10,18,40,.26);
   --n-fg:#F1F7FF;
   --n-fg-soft:rgba(241,247,255,.68);
   --n-rim:rgba(255,255,255,.34)
 }
 .nimbus-glass{
   position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);
-  -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(1.06);
-  backdrop-filter:blur(12px) saturate(1.25) brightness(1.06);
-  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(1,30,37,.09),0 10px 26px -14px rgba(1,30,37,.34),0 2px 6px rgba(1,30,37,.07)
+  -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(1.08);
+  backdrop-filter:blur(12px) saturate(1.25) brightness(1.08);
+  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.28),0 12px 32px -14px rgba(1,30,37,.42),0 2px 6px rgba(1,30,37,.08)
 }
 .nimbus-nav[data-tone="dark"] .nimbus-glass{
   box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 12px 32px -14px rgba(0,40,90,.5),0 2px 6px rgba(0,40,90,.1)
 }
 .nimbus-nav[data-nimbus-id="${filterId}"][data-refract="on"] .nimbus-glass{
-  -webkit-backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.05);
-  backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.05)
+  -webkit-backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.08);
+  backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.08)
 }
 .nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{
-  display:none;position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width;
-  background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.88),rgba(255,255,255,0) 58%),rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(2,153,141,.24),inset 0 0 0 1px rgba(2,153,141,.22),0 6px 16px -6px rgba(1,30,37,.24)
+  display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width,opacity;
+  opacity:0;transition:opacity .18s ease;
+  background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.78),rgba(255,255,255,0) 55%),rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(2,153,141,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(1,30,37,.35)
 }
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{
-  position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;
-  color:var(--n-fg-soft);font-family:inherit;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.01em;text-decoration:none;
-  white-space:nowrap;flex-shrink:0;cursor:pointer;transition:color .22s ease
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;background:none;
+  color:var(--n-fg-soft);font-family:inherit;font-weight:500;font-size:14px;line-height:1;letter-spacing:0;text-decoration:none;
+  white-space:nowrap;flex-shrink:0;cursor:pointer;transition:color .25s ease
 }
 .nimbus-item:hover,.nimbus-item[data-active="true"],.nimbus-item[aria-current="page"]{color:var(--n-fg)}
 .nimbus-item:focus-visible{outline:2px solid #02998D;outline-offset:2px}
@@ -252,6 +253,7 @@ function makeState() {
     moving: false,
     split: false,
     ready: false,
+    hasActive: false,
     w: 0,
     h: 0,
     visible: true,
@@ -365,23 +367,25 @@ export function LiquidNavbar({
       g.uniform4f(u.uPill, PAD, PAD, s.w, s.h);
       const blobs = new Float32Array(24);
       const sy = new Float32Array(6).fill(1);
-      const head = s.lead === 0 ? s.a : s.b;
-      const tail = s.lead === 0 ? s.b : s.a;
-      blobs.set(
-        [
-          head.x,
-          T.cy,
-          s.q * (1 - 0.25 * thin),
-          T.r * (1 - 0.12 * thin),
-          tail.x,
-          T.cy,
-          s.q * (1 - 0.8 * thin),
-          T.r * (1 - 0.5 * thin),
-        ],
-        0
-      );
-      sy[0] = sy[1] = s.sy.s;
-      s.sats.slice(0, 4).forEach((d, i) => blobs.set([d.x, d.y, 0, d.r], 8 + i * 4));
+      if (s.hasActive) {
+        const head = s.lead === 0 ? s.a : s.b;
+        const tail = s.lead === 0 ? s.b : s.a;
+        blobs.set(
+          [
+            head.x,
+            T.cy,
+            s.q * (1 - 0.25 * thin),
+            T.r * (1 - 0.12 * thin),
+            tail.x,
+            T.cy,
+            s.q * (1 - 0.8 * thin),
+            T.r * (1 - 0.5 * thin),
+          ],
+          0
+        );
+        sy[0] = sy[1] = s.sy.s;
+        s.sats.slice(0, 4).forEach((d, i) => blobs.set([d.x, d.y, 0, d.r], 8 + i * 4));
+      }
       g.uniform4fv(u.uBlob, blobs);
       g.uniform1fv(u.uSy, sy);
       const rips = new Float32Array(24);
@@ -394,10 +398,15 @@ export function LiquidNavbar({
       g.clear(g.COLOR_BUFFER_BIT);
       g.drawArrays(g.TRIANGLES, 0, 3);
     } else if (dropRef.current) {
-      const left = Math.min(s.a.x, s.b.x) - s.q - r - PAD;
-      const width = sep + 2 * (s.q + r);
-      dropRef.current.style.width = `${width}px`;
-      dropRef.current.style.transform = `translateX(${left}px) scaleY(${s.sy.s})`;
+      if (!s.hasActive) {
+        dropRef.current.style.opacity = '0';
+      } else {
+        const left = Math.min(s.a.x, s.b.x) - s.q - r - PAD;
+        const width = sep + 2 * (s.q + r);
+        dropRef.current.style.opacity = '1';
+        dropRef.current.style.width = `${width}px`;
+        dropRef.current.style.transform = `translateX(${left}px) scaleY(${s.sy.s})`;
+      }
     }
   }, []);
 
@@ -406,69 +415,71 @@ export function LiquidNavbar({
     const s = st.current;
     const T = s.t;
     s.time += dt;
-    s.q += (T.q - s.q) * Math.min(1, dt * 12);
-    const bodies = [s.a, s.b];
-    let still = true;
-    if (s.reduce) {
-      s.a.x = s.b.x = T.x;
-      s.a.v = s.b.v = 0;
-      s.sy.s = 1;
-      s.sats = [];
-    } else {
-      bodies.forEach((B, i) => {
-        const lead = i === s.lead;
-        const k = lead ? 210 : 72;
-        const c = lead ? 25 : 13;
-        const f = !lead && now < s.lagFrom ? 0.08 : 1;
-        B.v += (k * (T.x - B.x) - c * B.v) * dt * f;
-        B.x += B.v * dt;
-        const lo = PAD + 5 + s.q + T.r - 3;
-        const hi = PAD + s.w - 5 - s.q - T.r + 3;
-        if (B.x < lo || B.x > hi) {
-          s.sy.v -= Math.min(Math.abs(B.v), 900) * 0.0016;
-          B.x = Math.max(lo, Math.min(hi, B.x));
-          B.v *= -0.25;
-        }
-        if (Math.abs(T.x - B.x) > 0.3 || Math.abs(B.v) > 3) still = false;
-      });
-      const L = bodies[s.lead];
-      const syT = 1 - 0.2 * Math.min(Math.abs(L.v) / 1500, 1);
-      s.sy.v += (280 * (syT - s.sy.s) - 9 * s.sy.v) * dt;
-      s.sy.s += s.sy.v * dt;
-      if (Math.abs(s.sy.s - 1) > 0.002 || Math.abs(s.sy.v) > 0.02) still = false;
-      // break the neck: spawn droplets between head and tail
-      const sep = Math.abs(s.a.x - s.b.x);
-      const r = T.r * (1 - 0.3 * Math.min(sep / (2 * (T.q + T.r) || 1), 1));
-      if (!s.split && s.moving && sep - 2 * T.q - 2 * r > -6) {
-        s.split = true;
-        const lo = bodies[1 - s.lead];
-        const hi = bodies[s.lead];
-        [0.3, 0.5, 0.72].forEach((t, j) => {
-          s.sats.push({
-            x: lo.x + (hi.x - lo.x) * t + (Math.random() - 0.5) * 6,
-            y: T.cy + (Math.random() - 0.5) * 10,
-            vx: (lo.v + hi.v) * 0.45,
-            vy: (Math.random() - 0.5) * 60,
-            r: 5 + Math.random() * 3 - j * 0.5,
-            k: 70 + Math.random() * 90,
-          });
+    if (s.hasActive) {
+      s.q += (T.q - s.q) * Math.min(1, dt * 12);
+      const bodies = [s.a, s.b];
+      let still = true;
+      if (s.reduce) {
+        s.a.x = s.b.x = T.x;
+        s.a.v = s.b.v = 0;
+        s.sy.s = 1;
+        s.sats = [];
+      } else {
+        bodies.forEach((B, i) => {
+          const lead = i === s.lead;
+          const k = lead ? 210 : 72;
+          const c = lead ? 25 : 13;
+          const f = !lead && now < s.lagFrom ? 0.08 : 1;
+          B.v += (k * (T.x - B.x) - c * B.v) * dt * f;
+          B.x += B.v * dt;
+          const lo = PAD + 5 + s.q + T.r - 3;
+          const hi = PAD + s.w - 5 - s.q - T.r + 3;
+          if (B.x < lo || B.x > hi) {
+            s.sy.v -= Math.min(Math.abs(B.v), 900) * 0.0016;
+            B.x = Math.max(lo, Math.min(hi, B.x));
+            B.v *= -0.25;
+          }
+          if (Math.abs(T.x - B.x) > 0.3 || Math.abs(B.v) > 3) still = false;
         });
+        const L = bodies[s.lead];
+        const syT = 1 - 0.2 * Math.min(Math.abs(L.v) / 1500, 1);
+        s.sy.v += (280 * (syT - s.sy.s) - 9 * s.sy.v) * dt;
+        s.sy.s += s.sy.v * dt;
+        if (Math.abs(s.sy.s - 1) > 0.002 || Math.abs(s.sy.v) > 0.02) still = false;
+        // break the neck: spawn droplets between head and tail
+        const sep = Math.abs(s.a.x - s.b.x);
+        const r = T.r * (1 - 0.3 * Math.min(sep / (2 * (T.q + T.r) || 1), 1));
+        if (!s.split && s.moving && sep - 2 * T.q - 2 * r > -6) {
+          s.split = true;
+          const lo = bodies[1 - s.lead];
+          const hi = bodies[s.lead];
+          [0.3, 0.5, 0.72].forEach((t, j) => {
+            s.sats.push({
+              x: lo.x + (hi.x - lo.x) * t + (Math.random() - 0.5) * 6,
+              y: T.cy + (Math.random() - 0.5) * 10,
+              vx: (lo.v + hi.v) * 0.45,
+              vy: (Math.random() - 0.5) * 60,
+              r: 5 + Math.random() * 3 - j * 0.5,
+              k: 70 + Math.random() * 90,
+            });
+          });
+        }
+        s.sats = s.sats.filter((d) => {
+          d.vx += (d.k * (T.x - d.x) - 9 * d.vx) * dt;
+          d.vy += (90 * (T.cy - d.y) - 7 * d.vy) * dt;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          d.x = Math.max(PAD + 8 + d.r, Math.min(PAD + s.w - 8 - d.r, d.x));
+          d.y = Math.max(T.cy - T.r + d.r, Math.min(T.cy + T.r - d.r, d.y));
+          if (Math.abs(T.x - d.x) < T.q + T.r * 0.5) d.r -= dt * 26;
+          return d.r > 0.6;
+        });
+        if (s.sats.length) still = false;
       }
-      s.sats = s.sats.filter((d) => {
-        d.vx += (d.k * (T.x - d.x) - 9 * d.vx) * dt;
-        d.vy += (90 * (T.cy - d.y) - 7 * d.vy) * dt;
-        d.x += d.vx * dt;
-        d.y += d.vy * dt;
-        d.x = Math.max(PAD + 8 + d.r, Math.min(PAD + s.w - 8 - d.r, d.x));
-        d.y = Math.max(T.cy - T.r + d.r, Math.min(T.cy + T.r - d.r, d.y));
-        if (Math.abs(T.x - d.x) < T.q + T.r * 0.5) d.r -= dt * 26;
-        return d.r > 0.6;
-      });
-      if (s.sats.length) still = false;
-    }
-    if (s.moving && still) {
-      s.moving = false;
-      if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.cy, age: 0, amp: s.split ? 1.2 : 0.7 });
+      if (s.moving && still) {
+        s.moving = false;
+        if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.cy, age: 0, amp: s.split ? 1.2 : 0.7 });
+      }
     }
     s.rips.forEach((p) => {
       p.age += dt;
@@ -497,13 +508,40 @@ export function LiquidNavbar({
   /* ---- layout ---- */
   const measure = React.useCallback(() => {
     const nav = navRef.current;
-    const safeIdx = Math.max(0, Math.min(items.length - 1, activeIdx));
-    const el = itemRefs.current[safeIdx];
-    if (!nav || !el) return;
+    if (!nav) return;
     const s = st.current;
     s.w = nav.offsetWidth;
     s.h = nav.offsetHeight;
     if (s.w === 0 || s.h === 0) return;
+
+    const cv = canvasRef.current;
+    if (cv) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = s.w + PAD * 2;
+      const Hh = s.h + PAD * 2;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(Hh * dpr);
+        cv.style.width = `${W}px`;
+        cv.style.height = `${Hh}px`;
+      }
+    }
+
+    const hasActive = activeIdx >= 0 && activeIdx < items.length;
+    const el = hasActive ? itemRefs.current[activeIdx] : null;
+    if (!hasActive || !el) {
+      s.hasActive = false;
+      s.ready = false;
+      s.moving = false;
+      s.split = false;
+      s.sats = [];
+      s.t.cy = PAD + s.h / 2;
+      draw();
+      loop();
+      return;
+    }
+
+    s.hasActive = true;
     const T = s.t;
     T.r = el.offsetHeight / 2;
     T.q = Math.max(0, el.offsetWidth / 2 - T.r);
@@ -520,20 +558,9 @@ export function LiquidNavbar({
       s.split = false;
     }
     T.x = nx;
-    const cv = canvasRef.current;
-    if (cv) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = s.w + PAD * 2;
-      const Hh = s.h + PAD * 2;
-      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
-        cv.width = Math.round(W * dpr);
-        cv.height = Math.round(Hh * dpr);
-        cv.style.width = `${W}px`;
-        cv.style.height = `${Hh}px`;
-      }
-    }
+    draw();
     loop();
-  }, [activeIdx, items.length, loop]);
+  }, [activeIdx, draw, items.length, loop]);
 
   React.useEffect(() => {
     st.current.reduce =
@@ -666,8 +693,14 @@ export function LiquidNavbar({
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (items.length === 0) return;
     e.preventDefault();
-    const n = (activeIdx + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+    const n =
+      activeIdx < 0 || activeIdx >= items.length
+        ? e.key === 'ArrowRight'
+          ? 0
+          : items.length - 1
+        : (activeIdx + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
     select(n);
     itemRefs.current[n]?.focus();
   };
@@ -741,8 +774,8 @@ export function LiquidNavbar({
       {items.map((it, i) => {
         const kind = it.fx ?? 'pop';
         const playing = fx.i === i && kind !== 'none';
-        const isCurrent = i === semanticIdx;
-        const isDropletActive = i === activeIdx;
+        const isCurrent = semanticIdx >= 0 && i === semanticIdx;
+        const isDropletActive = activeIdx >= 0 && i === activeIdx;
         const commonProps = {
           ref: (el: HTMLElement | null) => {
             itemRefs.current[i] = el;

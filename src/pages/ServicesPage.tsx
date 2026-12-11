@@ -6,6 +6,7 @@ import { SERVICES, type NavTarget } from '../data/siteData';
 import { SERVICE_DEEP_DIVES } from '../data/serviceDetails';
 import { buildWhatsAppHref } from '../utils/contact';
 import { ScrollRevealText } from '../components/ScrollRevealText';
+import { TopicSceneIllustration } from '../components/TopicSceneIllustration';
 import { WebsiteAnatomySection } from '../components/sections/WebsiteAnatomySection';
 import { GlassButton } from '../components/ui/GlassButton';
 import { GlassSegmentedControl } from '../components/ui/GlassSegmentedControl';
@@ -109,7 +110,7 @@ export function ServicesPage({ initialService, onNavigate, reducedMotion }: Serv
       {/* Top Service Header & Capability Switcher */}
       <section className="pt-14 sm:pt-20 pb-12 sm:pb-16">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          {/* Interactive 5-Service Frosted Glass Switcher Bar */}
+          {/* Interactive 6-Service Frosted Glass Switcher Bar */}
           <div className="svc-hero-reveal mb-10">
             <GlassSegmentedControl
               scrollable
@@ -124,21 +125,35 @@ export function ServicesPage({ initialService, onNavigate, reducedMotion }: Serv
             />
           </div>
 
-          <div className="max-w-3xl">
-            <p className="svc-hero-reveal text-xs font-semibold tracking-[0.14em] uppercase text-[#02998D] mb-4">
-              {detail.heroEyebrow}
-            </p>
-            <ScrollRevealText
-              key={`hero-title-${focusedService.id}`}
-              as="h1"
-              mode="reveal"
-              reducedMotion={reducedMotion}
-              text={detail.heroTitle}
-              className="font-[Sora] text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#011E25]"
-            />
-            <p className="svc-hero-reveal mt-5 text-base sm:text-lg leading-relaxed text-[#607471] max-w-2xl">
-              {detail.heroSubtitle}
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <p className="svc-hero-reveal text-xs font-semibold tracking-[0.14em] uppercase text-[#02998D] mb-4">
+                {detail.heroEyebrow}
+              </p>
+              <ScrollRevealText
+                key={`hero-title-${focusedService.id}`}
+                as="h1"
+                mode="reveal"
+                reducedMotion={reducedMotion}
+                text={detail.heroTitle}
+                className="font-[Sora] text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#011E25]"
+              />
+              <p className="svc-hero-reveal mt-5 text-base sm:text-lg leading-relaxed text-[#607471] max-w-2xl">
+                {detail.heroSubtitle}
+              </p>
+              {detail.trustNote && (
+                <p className="svc-hero-reveal mt-4 pt-3 border-t border-[#DCE8E4] text-sm font-medium text-[#011E25] max-w-2xl">
+                  {detail.trustNote}
+                </p>
+              )}
+            </div>
+
+            <div className="svc-hero-reveal lg:col-span-5">
+              <TopicSceneIllustration
+                topicId={focusedService.id}
+                caption={detail.imageDescription}
+              />
+            </div>
           </div>
         </div>
       </section>

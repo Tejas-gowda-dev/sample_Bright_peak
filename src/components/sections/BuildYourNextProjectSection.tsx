@@ -1,8 +1,10 @@
 import { useRef } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap, EASE_PEAK } from '../../animations/gsapSetup';
 import { BRAND, type NavTarget } from '../../data/siteData';
+import { buildDirectWhatsAppHref, openExternalLinkSafely } from '../../utils/contact';
+import { WhatsAppGlyph } from '../QuickWhatsAppQuiz';
 import { GlassButton } from '../ui/GlassButton';
 import { ScrollRevealText } from '../ScrollRevealText';
 
@@ -37,68 +39,86 @@ export function BuildYourNextProjectSection({
     { scope: sectionRef, dependencies: [reducedMotion] }
   );
 
+  const handleDirectWhatsApp = () => {
+    const href = buildDirectWhatsAppHref(
+      BRAND.whatsappNumber,
+      'Hi BrightPeak, I am ready to turn my website into a lead engine. Can we schedule a free website & growth audit?'
+    );
+    openExternalLinkSafely(href);
+  };
+
   return (
     <section
       ref={sectionRef}
       aria-labelledby="next-project-heading"
-      className="relative z-20 bg-white py-16 sm:py-24 border-b border-[#DCE8E4] shadow-[0_18px_44px_rgba(1,30,37,0.05)]"
+      className="relative z-20 bg-white py-16 sm:py-24"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
-        <div className="relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-white/75 backdrop-blur-md border border-[#DCE8E4] px-5 sm:px-12 py-12 sm:py-24 text-center shadow-[0_20px_54px_rgba(1,30,37,0.06)]">
-          {/* Subtle Soft Mist Studio Backdrop on Light Ground */}
-          <img
-            src={BRAND.studioImage}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.1] blur-2xl scale-110"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/85 to-white/95"
-          />
-
-          {/* Centered Editorial Copy & Dual Frosted Glass Pill Actions */}
-          <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-            <span className="next-project-reveal inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/85 border border-[#DCE8E4] text-[11px] font-semibold tracking-[0.18em] uppercase text-[#02998D] mb-5 sm:mb-6">
-              Start Something Built to Last
-            </span>
-
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="rounded-2xl bg-[#F2F8F6] px-6 sm:px-12 py-12 sm:py-20 text-center">
+          <div className="max-w-3xl mx-auto flex flex-col items-center">
             <ScrollRevealText
               id="next-project-heading"
               as="h2"
               mode="reveal"
               reducedMotion={reducedMotion}
-              text="Build your next project with us."
-              className="font-[Sora] text-[1.85rem] sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#011E25]"
+              text="Ready to Turn Your Website Into Your Best Salesperson?"
+              className="font-[Sora] text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.14] text-[#011E25]"
             />
 
-            <p className="next-project-reveal mt-4 sm:mt-5 text-[15px] sm:text-base leading-[1.68] text-[#607471] max-w-xl">
-              You focus on running your business. We&apos;ll build the website, app, and connected
-              systems that help it grow — and stay with you every step of the way.
+            <p className="next-project-reveal mt-5 text-[15px] sm:text-base leading-[1.7] text-[#526865] max-w-2xl">
+              Get a free, no-obligation Website and Growth Audit. We will review your mobile load
+              speed, Google search visibility, and lead capture and show you a clear plan to bring
+              in more qualified customers.
             </p>
 
-            {/* Dual Frosted Liquid-Glass Pill Buttons */}
-            <div className="next-project-reveal mt-8 sm:mt-9 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+            {/* Primary Audit CTA + Instant WhatsApp & Quick-Call Actions */}
+            <div className="next-project-reveal mt-8 sm:mt-9 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
               <GlassButton
                 tone="teal"
                 size="lg"
                 onClick={() => onNavigate('#quick-inquiry')}
                 className="w-full sm:w-auto"
               >
-                <span>Start a Conversation</span>
-                <ArrowRight className="w-4 h-4 shrink-0 text-white transition-transform duration-200 group-hover/glass:translate-x-0.5" />
+                <span>Get a Free Website &amp; Growth Audit</span>
+                <ArrowRight className="w-4 h-4 shrink-0 text-white" />
+              </GlassButton>
+
+              <GlassButton
+                tone="dark"
+                size="lg"
+                onClick={handleDirectWhatsApp}
+                className="w-full sm:w-auto"
+              >
+                <WhatsAppGlyph className="w-4 h-4 shrink-0 text-[#38D3C4]" />
+                <span>Chat on WhatsApp</span>
               </GlassButton>
 
               <GlassButton
                 as="a"
-                tone="light"
+                tone="water"
                 size="lg"
-                href={`mailto:${BRAND.email}`}
+                href={BRAND.phoneHref}
                 className="w-full sm:w-auto"
               >
-                <Mail className="w-4 h-4 shrink-0 text-[#02998D]" />
-                <span className="truncate">{BRAND.email}</span>
+                <PhoneCall className="w-4 h-4 shrink-0 text-[#02998D]" />
+                <span>Quick Call</span>
               </GlassButton>
+            </div>
+
+            {/* Unboxed Trust Guarantees */}
+            <div className="next-project-reveal mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#526865]">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#02998D]" />
+                <span>100% Client Ownership</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#02998D]" />
+                <span>1–2 Week Launch</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#02998D]" />
+                <span>Direct WhatsApp and Call Leads</span>
+              </span>
             </div>
           </div>
         </div>

@@ -1,20 +1,14 @@
 import type { CapabilityPreview, NavTarget } from '../data/siteData';
-import { HeroSection } from '../components/sections/HeroSection';
-import { AboutSection } from '../components/sections/AboutSection';
-import { WebsiteAnatomySection } from '../components/sections/WebsiteAnatomySection';
-import { ServicesSection } from '../components/sections/ServicesSection';
-import { WhyChooseUsSection } from '../components/sections/WhyChooseUsSection';
-import { SelectedProjectsSection } from '../components/sections/SelectedProjectsSection';
+import type { NavigateOptions } from '../hooks/useRouter';
+import { ScrollVideoSection } from '../components/sections/ScrollVideoSection';
 import { ProcessSection } from '../components/sections/ProcessSection';
-import { TechStackSection } from '../components/sections/TechStackSection';
+import { ServicesSection } from '../components/sections/ServicesSection';
 import { IndustriesSection } from '../components/sections/IndustriesSection';
-import { TestimonialsSection } from '../components/sections/TestimonialsSection';
+import { AboutSection } from '../components/sections/AboutSection';
 import { FaqSection } from '../components/sections/FaqSection';
-import { BuildYourNextProjectSection } from '../components/sections/BuildYourNextProjectSection';
-import { LetsTalkRevealSection } from '../components/sections/LetsTalkRevealSection';
 
 interface HomePageProps {
-  onNavigate: (to: NavTarget, options?: { service?: string; industry?: string; hash?: string }) => void;
+  onNavigate: (to: NavTarget, options?: NavigateOptions) => void;
   onSelectPreview: (preview: CapabilityPreview) => void;
   preselectedIndustry: string;
   reducedMotion: boolean;
@@ -22,58 +16,32 @@ interface HomePageProps {
 
 export function HomePage({
   onNavigate,
-  onSelectPreview,
   preselectedIndustry,
   reducedMotion,
 }: HomePageProps) {
   return (
     <>
-      {/* 02 – Immersive 3D Hero */}
-      <HeroSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+      {/* Continuous Scroll-Controlled 3D Video Sequence with Scene-by-Scene Titles */}
+      <ScrollVideoSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-      {/* 03 – About BrightPeak */}
-      <AboutSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
-
-      {/* 03B – How a Website Wins (Empty Grid to Live Site Interactive Narrative) */}
-      <WebsiteAnatomySection onNavigate={onNavigate} reducedMotion={reducedMotion} />
-
-      {/* 04 – Services */}
-      <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
-
-      {/* 05 – Why Choose Us */}
-      <WhyChooseUsSection reducedMotion={reducedMotion} />
-
-      {/* 06 – Selected Projects (Capability Previews) */}
-      <SelectedProjectsSection
-        onSelectPreview={onSelectPreview}
-        onNavigate={onNavigate}
-        reducedMotion={reducedMotion}
-      />
-
-      {/* 07 – Our Process (Hero 40 Split 4-Stage Photo Accordion) */}
+      {/* "How We Work" Scroll-Linked 4-Stage Visual Progression */}
       <ProcessSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-      {/* 08 – Technology Stack */}
-      <TechStackSection reducedMotion={reducedMotion} />
+      {/* "Core Services" 4-Card Interactive Showcase (One-Button Reveal) */}
+      <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-      {/* 09 – Industries We Serve */}
+      {/* "Industries We Serve" (8 Core Industries -> Links to /industries Page) */}
       <IndustriesSection
         initialIndustry={preselectedIndustry}
         onNavigate={onNavigate}
         reducedMotion={reducedMotion}
       />
 
-      {/* 10 – Testimonials (Open-Slot Verified Endorsements) */}
-      <TestimonialsSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+      {/* "About & Trust" ("One Partner for Your Entire Digital Presence" + Credibility Block) */}
+      <AboutSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-      {/* 11 – FAQ */}
+      {/* "Top 5 FAQs" (Liquid-Glass Spillway Accordion) */}
       <FaqSection reducedMotion={reducedMotion} />
-
-      {/* 11B – Build Your Next Project With Us (Frosted Glass Showcase CTA) */}
-      <BuildYourNextProjectSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
-
-      {/* 11C – Scroll-Scrubbed "Let's talk about your project." Curtain Reveal */}
-      <LetsTalkRevealSection reducedMotion={reducedMotion} />
     </>
   );
 }

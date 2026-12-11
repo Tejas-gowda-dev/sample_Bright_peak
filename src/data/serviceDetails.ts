@@ -21,6 +21,8 @@ export interface ServiceDeepDive {
   heroEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
+  trustNote?: string;
+  imageDescription: string;
   whatWeDoEyebrow: string;
   whatWeDoTitle: string;
   offerings: ServiceOfferingRow[];
@@ -38,816 +40,910 @@ export interface ServiceDeepDive {
 export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
   'web-design-development': {
     serviceId: 'web-design-development',
-    heroEyebrow: 'Services · Web Design & Web Development',
-    heroTitle: 'Websites & Online Stores Built to Help Your Business Grow.',
+    heroEyebrow: '01 · Web Design & Web Development',
+    heroTitle: 'Websites that look sharp and work hard.',
     heroSubtitle:
-      "You focus on running your business. We'll design and build a clean, fast website that makes people trust you right away and turns everyday visitors into real inquiries and orders.",
-    whatWeDoEyebrow: 'WHAT WE DO',
-    whatWeDoTitle: 'Web Solutions Built Around What Your Customers Need.',
+      'We design and build fast, mobile-friendly websites that show your business clearly and turn visitors into enquiries, orders and bookings.',
+    imageDescription: 'A laptop and phone showing a clean website.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Built for Your Brand, Mobile Screens, and Local Customers.',
     offerings: [
       {
-        id: 'business-websites',
-        title: 'Business Websites',
+        id: 'custom-brand-design',
+        title: 'Custom design made for your brand',
         description:
-          'Give your business a clean, modern home online that explains what you do in simple words, builds trust immediately, and makes it effortless for people to contact you.',
+          'We craft a clean, trustworthy layout tailored to your business—never a generic template—so visitors immediately recognize your quality and know how to reach you.',
         includes: [
-          'Website Planning',
-          'Clean UI/UX Design',
-          'Mobile-Friendly Development',
-          'Clear Service Pages',
-          'Contact & Inquiry Forms',
-          'WhatsApp Chat Button',
+          'Tailored Brand Layout',
+          'Clear Service & Offer Pages',
+          'Enquiry, Booking & Order Flows',
+          'Direct WhatsApp & Call Buttons',
         ],
       },
       {
-        id: 'ecommerce-websites',
-        title: 'Online Stores (E-Commerce)',
+        id: 'mobile-first-speed',
+        title: 'Mobile-first, fast-loading pages',
         description:
-          'Build an online store that makes browsing products, checking out, and managing orders smooth and stress-free for both your shoppers and your team.',
+          'Most customers open your website on their phone first. Every page is engineered to load quickly on mobile networks and feel effortless to tap and scroll.',
         includes: [
-          'Store Design & Setup',
-          'Clear Product Pages',
-          'Smooth Cart & Checkout',
-          'Payment Gateway Integration',
-          'Order Management',
-          'Mobile Shopping Speed',
+          'Phone & Tablet First Layouts',
+          'Fast Image & Page Loading',
+          'Thumb-Friendly Navigation',
+          'Smooth Forms & Checkout',
         ],
       },
       {
-        id: 'landing-pages',
-        title: 'Landing Pages',
+        id: 'kannada-english-versions',
+        title: 'Kannada and English versions',
         description:
-          'Give a specific offer, service, or ad campaign its own focused page designed to explain the benefit quickly and encourage visitors to take action.',
+          'Reach every customer in the language they feel most comfortable reading, with clean bilingual switching between Kannada and English.',
         includes: [
-          'Focused Offer Layout',
-          'Clear Headline & Copy',
-          'Strong Call-to-Action',
-          'Quick Lead Forms',
-          'Ad-Ready Tracking',
-          'Fast Mobile Load',
+          'Natural Kannada & English Copy',
+          'One-Tap Language Switcher',
+          'Clear Bilingual Typography',
+          'Local Audience Readiness',
         ],
       },
       {
-        id: 'ui-ux-design',
-        title: 'UI/UX & Website Redesign',
+        id: 'basic-seo-built-in',
+        title: 'Basic SEO built in so Google can find you',
         description:
-          'Refresh an outdated or confusing website so visitors can find answers effortlessly and feel confident choosing your business over competitors.',
+          'Every website launches with proper page titles, clean headings, mobile speed, and sitemap foundations so Google can index and show your business from day one.',
         includes: [
-          'Easy Navigation',
-          'Clean Page Layouts',
-          'Mobile & Tablet Polish',
-          'Readable Typography',
-          'Interactive Previews',
-          'Usability Fixes',
-        ],
-      },
-      {
-        id: 'web-applications',
-        title: 'Custom Web Tools & Portals',
-        description:
-          'Build practical booking pages, customer portals, or custom dashboards that save your team hours of back-and-forth every week.',
-        includes: [
-          'Booking & Appointment Flows',
-          'Client Portals',
-          'Simple Admin Dashboards',
-          'Interactive Calculators',
-          'User Accounts',
-          'CRM & Tool Connections',
-        ],
-      },
-      {
-        id: 'website-maintenance',
-        title: 'Website Care & Support',
-        description:
-          'Keep your website fast, safe, and freshly updated after launch—so you never have to worry about broken pages or technical headaches.',
-        includes: [
-          'Regular Updates',
-          'Quick Bug Fixes',
-          'Speed Checks',
-          'Security & Backups',
-          'Text & Image Updates',
-          'Friendly Human Support',
+          'Search-Friendly Page Titles',
+          'Clean Heading Structure',
+          'Sitemap & Indexing Setup',
+          'Mobile Core Web Vitals',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES A WEBSITE WORK',
-    pillarsTitle: 'More Than Good Looks. A Website That Actually Brings Business.',
-    pillarsSubtitle: 'A great website brings several simple things together so visitors feel comfortable taking the next step.',
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Designed to Turn Everyday Visitors Into Enquiries, Orders, and Bookings.',
+    pillarsSubtitle:
+      'Every detail of your website is focused on clarity, speed, and making the next step effortless.',
     pillars: [
       {
-        title: 'Clear, Everyday Words',
+        title: 'First-Impression Clarity',
         description:
-          'Visitors understand what you offer, who it is for, and why it helps them within the first few seconds.',
+          'Visitors see what you offer and how to contact or buy from you within seconds of landing.',
       },
       {
-        title: 'Easy to Browse on Any Phone',
+        title: 'Mobile-First Performance',
         description:
-          'Most customers visit from their phone first—so every page, button, and form feels natural on small screens.',
+          'Pages open fast and read cleanly on every smartphone without pinching or zooming.',
       },
       {
-        title: 'Fast & Reliable Loading',
+        title: 'Kannada & English Support',
         description:
-          'Pages open quickly without lag or broken layouts, keeping impatient visitors engaged instead of clicking away.',
+          'Speak naturally to both Kannada and English readers so local customers immediately feel at home.',
       },
       {
-        title: 'Built Ready for Google',
+        title: 'Google-Ready Structure',
         description:
-          'Clean structure, proper headings, and fast speeds give your site a strong head start on Google search.',
+          'Basic on-page SEO is built into every page so customers can find your business on Google.',
       },
       {
-        title: 'Simple Next Steps',
+        title: 'One-Tap Enquiries & Bookings',
         description:
-          'Whether it is booking a call, sending a WhatsApp message, or buying a product, taking action is always obvious.',
+          'Simple enquiry forms, appointment slots, UPI/card ordering, and direct WhatsApp triggers.',
       },
       {
-        title: 'Connected to Your Workflow',
+        title: '100% Yours to Own',
         description:
-          'Every form and inquiry links smoothly with your email, WhatsApp, or CRM so you can reply fast.',
+          'You own your domain, website, and content completely with friendly ongoing support whenever needed.',
       },
     ],
     approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'Every Great Website Starts With Understanding Your Business.',
+    approachTitle: 'How We Design and Launch Your Website.',
     approachIntro:
-      'Before choosing colors or layouts, we take time to learn what your customers care about and what you want your website to achieve.',
+      'A straightforward 4-step process that takes you from initial idea to a live, hard-working website.',
     approachSteps: [
       {
         step: '01',
         title: 'Understand your business',
         description:
-          'We listen to your goals, learn about your customers, and look at what is working or holding your current site back.',
+          'We learn what you sell, who your customers are, and whether you need enquiries, bookings, or online orders.',
       },
       {
         step: '02',
-        title: 'Plan a clear layout',
+        title: 'Plan pages & languages',
         description:
-          'We organize your pages, headlines, and contact buttons so visitors always know where to look and what to do next.',
+          'We map out your pages and write clear copy in English and Kannada so nothing feels confusing.',
       },
       {
         step: '03',
-        title: 'Design and build',
+        title: 'Design & build mobile-first',
         description:
-          'We craft a clean, modern website that loads fast, looks great on mobile and desktop, and reflects your brand honestly.',
+          'We build a sharp, fast-loading website with basic SEO and direct WhatsApp/enquiry flows built in.',
       },
       {
         step: '04',
-        title: 'Launch and support',
+        title: 'Test & go live',
         description:
-          'We test every form and screen before going live, and stay available afterward to keep things running smoothly.',
+          'We check speed, forms, and mobile screens before launching and hand over full ownership.',
       },
     ],
     approachClosing:
-      'The result is a website you feel proud to share—and one that works hard to bring you new customers.',
-  },
-
-  seo: {
-    serviceId: 'seo',
-    heroEyebrow: 'Services · Search Engine Optimization',
-    heroTitle: 'Show Up on Google When Real Customers Are Searching for You.',
-    heroSubtitle:
-      'Every day, people search Google for the exact service or product you sell. We make your website clear, fast, and easy for Google to recommend—so customers find you naturally without paying for every single click.',
-    whatWeDoEyebrow: 'WHAT WE DO',
-    whatWeDoTitle: 'Practical SEO Built Around Real Customer Searches.',
-    offerings: [
-      {
-        id: 'keyword-research',
-        title: 'Customer Search Research',
-        description:
-          'We find the exact words and questions your real customers type into Google when they are ready to buy, book, or hire—not random high-volume terms that never convert.',
-        includes: [
-          'Buyer Keyword Mapping',
-          'Local Search Terms',
-          'Competitor Gap Check',
-          'Service Page Topics',
-          'Customer Question Lists',
-          'Priority Action Plan',
-        ],
-      },
-      {
-        id: 'local-seo',
-        title: 'Local SEO & Google Maps',
-        description:
-          'Help nearby customers discover your store, clinic, office, or studio right on Google Maps and local search results when they look for someone close by.',
-        includes: [
-          'Google Business Profile Setup',
-          'Google Maps Optimization',
-          'Local Service Pages',
-          'Review Growth Guidance',
-          'Accurate Business Listings',
-          'Call & Direction Tracking',
-        ],
-      },
-      {
-        id: 'on-page-seo',
-        title: 'On-Page SEO & Clear Copy',
-        description:
-          'Improve your page titles, headings, service descriptions, and internal links so both Google and real human visitors immediately understand what each page offers.',
-        includes: [
-          'Page Titles & Descriptions',
-          'Clean Heading Structure',
-          'Helpful Service Content',
-          'Image Optimization',
-          'Smart Internal Links',
-          'FAQ Sections',
-        ],
-      },
-      {
-        id: 'technical-seo',
-        title: 'Technical Health & Site Speed',
-        description:
-          'Fix the behind-the-scenes issues that quietly hold rankings back—like slow pages, broken links, missing sitemaps, or mobile layout problems.',
-        includes: [
-          'Page Speed Improvements',
-          'Mobile Usability Fixes',
-          'XML Sitemap & Indexing',
-          'Broken Link Cleanup',
-          'Structured Schema Markup',
-          'Google Search Console Setup',
-        ],
-      },
-      {
-        id: 'content-seo',
-        title: 'Helpful Guides & Content',
-        description:
-          'Publish clear, honest articles and answers that address the questions buyers ask before choosing a business—building trust while bringing steady organic traffic.',
-        includes: [
-          'Topic Planning',
-          'Plain-Language Guides',
-          'Service Comparison Pages',
-          'Answer-Ready FAQs',
-          'Content Refreshes',
-          'Reader-First Formatting',
-        ],
-      },
-      {
-        id: 'seo-reporting',
-        title: 'Simple Monthly Progress Reports',
-        description:
-          'No confusing spreadsheets full of jargon. Each month you see what improved, which searches brought visitors, and what we are working on next.',
-        includes: [
-          'Keyword Ranking Updates',
-          'Organic Traffic Growth',
-          'Calls & Form Inquiries',
-          'Top Performing Pages',
-          'Plain-English Summary',
-          'Next Month Priorities',
-        ],
-      },
-    ],
-    pillarsEyebrow: 'WHAT MAKES SEO WORK',
-    pillarsTitle: 'No Tricks. Just Clear Foundations That Keep Paying Off.',
-    pillarsSubtitle: 'Good SEO is simple: make it easy for Google to trust your website and easy for visitors to get their answer.',
-    pillars: [
-      {
-        title: 'Right Buyer Keywords',
-        description:
-          'We focus on searches from people actively looking to hire or buy—not empty clicks that leave in two seconds.',
-      },
-      {
-        title: 'Helpful Human Content',
-        description:
-          'Pages written clearly for real people naturally perform better on Google and turn more readers into inquiries.',
-      },
-      {
-        title: 'Strong Local Presence',
-        description:
-          'Showing up on Google Maps with clear details and strong reviews makes nearby customers choose you first.',
-      },
-      {
-        title: 'Fast, Clean Website',
-        description:
-          'Google rewards sites that load quickly, work smoothly on mobile phones, and have zero broken paths.',
-      },
-      {
-        title: 'Honest Trust Signals',
-        description:
-          'Consistent business info, clear contact details, and helpful answers tell Google your business is dependable.',
-      },
-      {
-        title: 'Long-Term Compounding Value',
-        description:
-          'Unlike ads that stop the day you pause spending, strong search rankings keep bringing visitors month after month.',
-      },
-    ],
-    approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'Step-by-Step Search Growth You Can Actually Understand.',
-    approachIntro:
-      'We keep SEO transparent and practical—fixing what matters most first and building steady visibility over time.',
-    approachSteps: [
-      {
-        step: '01',
-        title: 'Check where you stand',
-        description:
-          'We audit your website, Google Business Profile, and current search visibility to see what is holding you back.',
-      },
-      {
-        step: '02',
-        title: 'Map what buyers search',
-        description:
-          'We list the exact everyday words your customers use and match them to the right pages on your site.',
-      },
-      {
-        step: '03',
-        title: 'Fix and optimize',
-        description:
-          'We clean up speed and technical issues, polish your pages, and publish helpful content that answers buyer questions.',
-      },
-      {
-        step: '04',
-        title: 'Track and keep growing',
-        description:
-          'Every month we share simple updates on your rankings and inquiries, then build on what is working best.',
-      },
-    ],
-    approachClosing:
-      'The result is steady, trustworthy Google visibility that brings qualified customers straight to your business.',
+      'The result is a website that looks sharp, loads fast, and works hard for your business every day.',
   },
 
   'social-media-marketing': {
     serviceId: 'social-media-marketing',
-    heroEyebrow: 'Services · Social Media Marketing',
-    heroTitle: 'Build a Real Presence People Recognize, Trust, and Message.',
+    heroEyebrow: '02 · Social Media Marketing',
+    heroTitle: 'Show up where your customers scroll.',
     heroSubtitle:
-      'Your social media pages are like your everyday shop window. We plan your content, create engaging posts and reels in a natural human voice, and keep your brand showing up consistently so followers turn into real customers.',
-    whatWeDoEyebrow: 'WHAT WE DO',
-    whatWeDoTitle: 'Consistent Social Content That Sounds Like a Real Brand.',
+      'We plan and run your Instagram, Facebook and LinkedIn pages so your brand stays active, consistent and easy to find.',
+    imageDescription: 'A hand holding a phone with a social feed.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Consistent, Active Pages Across Instagram, Facebook, and LinkedIn.',
     offerings: [
       {
-        id: 'social-strategy',
-        title: 'Monthly Content Planning',
+        id: 'monthly-content-calendar',
+        title: 'A monthly content calendar',
         description:
-          'No last-minute scrambling for what to post. We create a clear monthly plan tied to your services, seasonal offers, and the questions your audience actually cares about.',
+          'No more last-minute scrambling for what to post. We map out your topics, festival dates, offers, and stories ahead of time every month.',
         includes: [
-          'Platform Focus Plan',
-          'Monthly Content Calendar',
-          'Content Pillars & Themes',
-          'Offer & Festival Planning',
-          'Audience Research',
-          'Clear Approval Workflow',
+          'Monthly Topic & Offer Plan',
+          'Consistent Posting Schedule',
+          'Instagram, Facebook & LinkedIn',
+          'Advance Review & Approval',
         ],
       },
       {
-        id: 'reels-visuals',
-        title: 'Posts, Carousels & Short-Form Reels',
+        id: 'branded-posts-carousels-reels',
+        title: 'Branded posts, carousels and reels',
         description:
-          'Create clean, eye-catching graphics, swipeable carousels, and short videos designed to stop the scroll and show your products or work at their very best.',
+          'Eye-catching posts, educational carousels, and short reels designed in your brand style so people recognize your business as they scroll.',
         includes: [
-          'Instagram & Facebook Reels',
-          'Educational Carousels',
-          'Brand-Matched Graphics',
-          'Product & Service Spotlights',
-          'Story Templates',
-          'Clean Visual Consistency',
+          'Branded Single Posts',
+          'Swipeable Carousels',
+          'Engaging Short Reels',
+          'Clear Captions & Hashtags',
         ],
       },
       {
-        id: 'captions-voice',
-        title: 'Human Captions & Brand Voice',
+        id: 'page-setup-profile-polish',
+        title: 'Page setup and profile polish',
         description:
-          'Write warm, relatable captions that speak like a helpful human—not robotic corporate filler—encouraging people to save, comment, and send a message.',
+          'We clean up your bio, profile photo, highlights, contact buttons, and links so anyone visiting your page trusts you and knows how to reach out.',
         includes: [
-          'Natural Copywriting',
-          'Clear Hooks & Takeaways',
-          'Smart Hashtag Research',
-          'Strong Call-to-Action',
-          'Profile Bio Optimization',
-          'Link-in-Bio Cleanup',
+          'Clear Bio & Value Statement',
+          'Story Highlights & Covers',
+          'WhatsApp & Call Action Buttons',
+          'Clean Profile Branding',
         ],
       },
       {
-        id: 'account-management',
-        title: 'Scheduling & Consistent Posting',
+        id: 'monthly-performance-summary',
+        title: 'A simple monthly performance summary',
         description:
-          'Stay active week after week without taking time away from running your business. We schedule posts at the right times and keep your grid looking sharp.',
+          'At the end of each month, you get an easy-to-read summary showing what grew, which posts people loved most, and how many profile taps or messages came in.',
         includes: [
-          'Consistent Weekly Posting',
-          'Best-Time Scheduling',
-          'Grid Aesthetics',
-          'Highlight Covers & Setup',
-          'Cross-Platform Publishing',
-          'Zero Missed Weeks',
-        ],
-      },
-      {
-        id: 'community-engagement',
-        title: 'Community Care & Inbox Guidance',
-        description:
-          'Social media works best when it is two-way. We help keep comments active and guide interested DMs smoothly toward your booking page or WhatsApp.',
-        includes: [
-          'Comment Replies',
-          'DM Conversation Starters',
-          'FAQ Quick Replies',
-          'Audience Polls & Stories',
-          'Customer Shoutouts',
-          'Lead Handoff to Sales',
-        ],
-      },
-      {
-        id: 'social-insights',
-        title: 'Clear Monthly Growth Insights',
-        description:
-          'See in plain words which reels, posts, and topics brought the most reach, profile visits, and messages—so every month gets smarter than the last.',
-        includes: [
-          'Reach & Views Summary',
-          'Top Performing Posts',
-          'Profile Visits & Clicks',
-          'Follower Growth Tracking',
-          'Audience Feedback Notes',
-          'Next Month Improvements',
+          'Reach & Follower Growth',
+          'Top-Performing Reels & Posts',
+          'Profile Visits & Message Taps',
+          'Next Month Action Plan',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES SOCIAL MEDIA WORK',
-    pillarsTitle: 'Real Connection Over Random Posting.',
-    pillarsSubtitle: 'People follow and buy from brands that feel genuine, helpful, and easy to recognize.',
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Staying Active and Trustworthy Where Your Buyers Spend Time.',
+    pillarsSubtitle:
+      'Customers check your social pages to see if you are active, genuine, and easy to talk to.',
     pillars: [
       {
-        title: 'Natural Human Voice',
+        title: 'Steady Rhythm Over Random Bursts',
         description:
-          'People connect with people—so we write in warm, everyday language your audience actually enjoys reading.',
+          'Showing up week after week builds familiarity and trust far better than posting once in a while.',
       },
       {
-        title: 'Scroll-Stopping Visuals',
+        title: 'Looks Like Your Brand',
         description:
-          'Clean design and well-paced reels grab attention in the first two seconds and make your brand look polished.',
+          'Clean colors, readable fonts, and consistent styling across every post, carousel, and reel.',
       },
       {
-        title: 'Showing Up Consistently',
+        title: 'Polished First Impression',
         description:
-          'Regular posting builds familiarity, so when a follower finally needs what you offer, your name comes to mind first.',
+          'A complete bio, organized story highlights, and working contact buttons turn profile visitors into enquiries.',
       },
       {
-        title: 'Content Worth Saving',
+        title: 'Reels & Carousels People Save',
         description:
-          'Sharing useful tips, real behind-the-scenes moments, and clear answers earns organic reach without feeling pushy.',
+          'Content focused on real customer questions, behind-the-scenes proof, and helpful showcases.',
       },
       {
-        title: 'Active Community Care',
+        title: 'Easy Approval Workflow',
         description:
-          'Replying thoughtfully to comments and messages shows customers there is a caring, responsive team behind the page.',
+          'Review your monthly calendar in advance so you stay in control without spending hours managing pages.',
       },
       {
-        title: 'Clear Path to Reach You',
+        title: 'Plain-English Monthly Summaries',
         description:
-          'Every profile, story, and post makes it effortless for interested followers to visit your website or message you.',
+          'Clear numbers showing real engagement and enquiries without confusing agency buzzwords.',
       },
     ],
     approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'Simple, Organized Social Media You Never Have to Chase.',
+    approachTitle: 'How We Run Your Social Media Month After Month.',
     approachIntro:
-      'We handle the planning, creation, and consistency while keeping you involved through easy monthly approvals.',
+      'We handle the planning, design, publishing, and reporting so your pages stay alive while you run your business.',
     approachSteps: [
       {
         step: '01',
-        title: 'Learn your brand',
+        title: 'Polish your profiles',
         description:
-          'We get to know your tone, visual style, best-selling offers, and what makes customers love working with you.',
+          'We set up or refresh your Instagram, Facebook, and LinkedIn bios, highlights, and contact links.',
       },
       {
         step: '02',
-        title: 'Plan the month ahead',
+        title: 'Plan the monthly calendar',
         description:
-          'We share a clear monthly calendar of post and reel ideas so you always know what is coming next.',
+          'We map out the month’s posts, carousels, and reels around your services, products, and offers.',
       },
       {
         step: '03',
-        title: 'Create and publish',
+        title: 'Create & publish consistently',
         description:
-          'Once you approve, we design the visuals, edit the reels, write the captions, and publish everything on schedule.',
+          'We design, caption, and schedule every post on time so your brand never goes quiet.',
       },
       {
         step: '04',
-        title: 'Review and refine',
+        title: 'Share a simple monthly summary',
         description:
-          'We check what people watched, saved, and messaged about, then do more of what drives real results.',
+          'We review what worked best and use those insights to make next month even stronger.',
       },
     ],
     approachClosing:
-      'The result is a vibrant, trustworthy social presence that grows your reputation while you focus on your business.',
+      'Your social pages stay active, consistent, and ready whenever a customer looks you up.',
   },
 
-  'lead-generation': {
-    serviceId: 'lead-generation',
-    heroEyebrow: 'Services · Lead Generation',
-    heroTitle: 'A Steady Flow of Interested Customers Ready to Talk to You.',
+  'content-creation': {
+    serviceId: 'content-creation',
+    heroEyebrow: '03 · Content Creation',
+    heroTitle: 'Words, photos and videos that sound like you.',
     heroSubtitle:
-      'Growing a business gets stressful when inquiries come in randomly. We build clear offer pages, targeted campaigns, and fast follow-up paths that bring qualified people straight to your phone, inbox, or WhatsApp.',
-    whatWeDoEyebrow: 'WHAT WE DO',
-    whatWeDoTitle: 'Practical Lead Systems Focused on Quality Inquiries.',
+      'We create the website copy, posters and short videos that explain what you do and why customers should choose you.',
+    imageDescription: "A creator's desk with a camera, laptop and notebook.",
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Clear Writing, Posters, and Short Videos in Kannada and English.',
     offerings: [
       {
-        id: 'offer-landing-pages',
-        title: 'High-Converting Offer Pages',
+        id: 'website-and-blog-writing',
+        title: 'Website and blog writing',
         description:
-          'Instead of sending interested buyers to a crowded homepage, we build focused pages that answer their key questions and invite them to book a call or request a quote.',
+          'Clear, friendly writing for your home page, service pages, product descriptions, and helpful articles that answer customer questions without stiff corporate jargon.',
         includes: [
-          'Clear Value Headline',
-          'Trust & Proof Sections',
-          'Short, Easy Inquiry Forms',
-          'Direct WhatsApp Option',
-          'Mobile-First Layout',
-          'Conversion Testing',
+          'Website Page Copy',
+          'Service & Product Descriptions',
+          'Helpful Blog Articles',
+          'Customer FAQ Writing',
         ],
       },
       {
-        id: 'lead-funnels',
-        title: 'Lead Magnets & Simple Funnels',
+        id: 'posters-and-social-graphics',
+        title: 'Posters and social graphics',
         description:
-          'Give curious visitors a helpful reason to raise their hand—like a free consultation, property brochure, price guide, or quick audit—before they are ready to commit.',
+          'Sharp digital posters, offer banners, festival greetings, and WhatsApp/social graphics that are easy to read at a glance and ready to share.',
         includes: [
-          'Free Call / Demo Flows',
-          'Brochure & Guide Downloads',
-          'Quick Quote Calculators',
-          'Thank-You Page Next Steps',
-          'Email Confirmation Notes',
-          'Warm-Up Touchpoints',
+          'Offer & Launch Posters',
+          'Social Media Carousels',
+          'WhatsApp Status & Shareables',
+          'Brochure & Menu Layouts',
         ],
       },
       {
-        id: 'whatsapp-capture',
-        title: 'WhatsApp & Instant Call Capture',
+        id: 'short-videos-and-reels',
+        title: 'Short videos and reels',
         description:
-          'Many customers prefer sending a quick message over filling out a long form. We set up clean click-to-WhatsApp and call flows that start real conversations immediately.',
+          'Crisp short-form videos and reels with clean captions, hooks, and pacing that showcase your work, products, or team in under 60 seconds.',
         includes: [
-          'Click-to-WhatsApp Flows',
-          'Pre-Filled Inquiry Prompts',
-          'One-Tap Mobile Call Buttons',
-          'Calendar Call Booking',
-          'Lead Qualification Questions',
-          'Instant Team Alerts',
+          'Reel Scripting & Hooks',
+          'Clean Video Editing & Cuts',
+          'On-Screen Subtitles',
+          'Product & Service Showcases',
         ],
       },
       {
-        id: 'lead-filtering',
-        title: 'Better Lead Quality Filtering',
+        id: 'kannada-and-english-content',
+        title: 'Content in Kannada and English',
         description:
-          'Save your team from chasing people who are not a fit. Smart form questions and clearer messaging attract serious buyers while politely filtering out random inquiries.',
+          'Every piece of writing, poster, or short video can be crafted in natural Kannada, clear English, or both—so your message lands warmly with local customers.',
         includes: [
-          'Smart Qualification Fields',
-          'Clear Pricing or Scope Cues',
-          'Location & Service Filters',
-          'Spam & Junk Prevention',
-          'Priority Lead Tagging',
-          'Cleaner Sales Calls',
-        ],
-      },
-      {
-        id: 'crm-followup',
-        title: 'Lead Tracking & Fast Follow-Up',
-        description:
-          'Stop losing warm inquiries in messy spreadsheets or unread inboxes. Every new lead is organized neatly with instant alerts so your team replies while interest is fresh.',
-        includes: [
-          'Organized Lead Sheet / CRM',
-          'Instant Email & Phone Alerts',
-          'Auto-Reply Confirmations',
-          'Follow-Up Reminders',
-          'Stage Tracking',
-          'Zero Missed Inquiries',
-        ],
-      },
-      {
-        id: 'lead-attribution',
-        title: 'Clear Source & Cost Tracking',
-        description:
-          'Always know which website page, Google search, social post, or ad brought each lead—so you can put your energy and budget where the best customers come from.',
-        includes: [
-          'Form & Call Tracking',
-          'Channel-by-Channel View',
-          'Cost Per Lead Clarity',
-          'Conversion Rate Checks',
-          'Weekly Lead Summaries',
-          'Continuous Optimization',
+          'Natural Kannada Copywriting',
+          'Clear Everyday English',
+          'Bilingual Posters & Subtitles',
+          'Local Cultural Relevance',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES LEAD GENERATION WORK',
-    pillarsTitle: 'Quality Conversations Beat Empty Clicks Every Time.',
-    pillarsSubtitle: 'Reliable lead generation comes down to reaching the right people and making it effortless for them to say hello.',
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Content That Sounds Human and Explains Why to Choose You.',
+    pillarsSubtitle:
+      'People connect with businesses that speak clearly, show real work, and respect their time.',
     pillars: [
       {
-        title: 'Reaching the Right Buyers',
+        title: 'Sounds Like Your Business',
         description:
-          'We focus on people who actually need your service and fit your ideal customer profile—not random clicks.',
+          'We write in your natural tone of voice—warm, direct, and honest—never robotic filler.',
       },
       {
-        title: 'Clear Value Upfront',
+        title: 'Fluent in Kannada & English',
         description:
-          'When prospects immediately see how you help and what happens next, they feel comfortable sharing their details.',
+          'Genuine Kannada and simple English written for real readers rather than awkward machine translations.',
       },
       {
-        title: 'Zero-Friction Forms',
+        title: 'Visuals That Read Instantly',
         description:
-          'Short forms, tap-to-call buttons, and WhatsApp options remove the small annoyances that make people leave.',
+          'Posters and graphics with clean hierarchy so customers grasp your offer in two seconds.',
       },
       {
-        title: 'Fast, Friendly Follow-Up',
+        title: 'Short Videos Built for Mobile',
         description:
-          'Instant alerts and neat lead organization help you reply in minutes—often winning the deal before competitors call back.',
+          'Vertical reels with clear captions so viewers understand your message even with the sound off.',
       },
       {
-        title: 'Honest Lead Tracking',
+        title: 'Answers Real Buyer Questions',
         description:
-          'You always know how many real inquiries arrived, where they came from, and what each one cost.',
+          'Every page, blog post, and video focuses on what customers want to know before they buy.',
       },
       {
-        title: 'Repeatable Month After Month',
+        title: 'Ready Across All Channels',
         description:
-          'Instead of hoping for referrals alone, you have a dependable system you can dial up whenever you want to grow.',
+          'Use your copy, posters, and videos across your website, Instagram, WhatsApp, and ads.',
       },
     ],
     approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'From First Click to Booked Conversation—Without the Guesswork.',
+    approachTitle: 'How We Create Content for Your Brand.',
     approachIntro:
-      'We build a clean, easy-to-manage path that turns interested strangers into real conversations with your team.',
+      'From understanding your voice to delivering ready-to-publish writing, posters, and reels.',
     approachSteps: [
       {
         step: '01',
-        title: 'Define your ideal customer',
+        title: 'Learn your voice & offers',
         description:
-          'We clarify who your best clients are, what problems push them to buy, and what makes a lead truly qualified for you.',
+          'We talk through what makes your business special and the common questions customers ask you.',
       },
       {
         step: '02',
-        title: 'Build the capture path',
+        title: 'Script & draft in Kannada/English',
         description:
-          'We design focused offer pages, clear forms, and WhatsApp touchpoints that make reaching out feel effortless.',
+          'We write clear website copy, poster headlines, and short video scripts in English, Kannada, or both.',
       },
       {
         step: '03',
-        title: 'Connect traffic & follow-up',
+        title: 'Design posters & edit reels',
         description:
-          'We drive targeted visitors from search, social, or ads and route every inquiry straight to your team in real time.',
+          'We produce clean graphics and short videos formatted for mobile screens and fast sharing.',
       },
       {
         step: '04',
-        title: 'Improve lead quality',
+        title: 'Review & publish',
         description:
-          'We review which inquiries turn into actual customers and keep refining your pages and targeting for even better results.',
+          'You review everything easily, and we refine and deliver ready-to-use files for your site and pages.',
       },
     ],
     approachClosing:
-      'The result is a calmer, more predictable pipeline of real people who genuinely want to hear from you.',
+      'You get words, photos, posters, and videos that sound genuinely like you and win customer trust.',
+  },
+
+  'analytics-tracking': {
+    serviceId: 'analytics-tracking',
+    heroEyebrow: '04 · Analytics & Tracking',
+    heroTitle: "Know what's working. Stop guessing.",
+    heroSubtitle:
+      'We set up tracking so you can see where visitors come from, what they click, and which enquiries become customers.',
+    imageDescription: 'A dashboard with charts on a screen.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Clear Visibility From First Website Visit to Real Customer Enquiry.',
+    offerings: [
+      {
+        id: 'ga4-search-console-setup',
+        title: 'Google Analytics and Search Console setup',
+        description:
+          'We configure Google Analytics and Google Search Console properly so you can see how many people visit, which pages they read, and what searches brought them to you.',
+        includes: [
+          'Google Analytics 4 Setup',
+          'Google Search Console Linking',
+          'Search Keyword Visibility',
+          'Clean Traffic Filtering',
+        ],
+      },
+      {
+        id: 'call-whatsapp-form-tracking',
+        title: 'Call, WhatsApp and form tracking',
+        description:
+          'Page views alone do not pay the bills. We track every phone call tap, WhatsApp button click, and enquiry form submission so you know which channels bring real leads.',
+        includes: [
+          'Phone Call Click Tracking',
+          'WhatsApp Tap Tracking',
+          'Enquiry Form Conversion Events',
+          'Source Attribution (Google/Social/Ads)',
+        ],
+      },
+      {
+        id: 'clear-dashboard',
+        title: 'A clear dashboard',
+        description:
+          'One simple, clutter-free dashboard showing your visitors, top pages, search terms, calls, and WhatsApp enquiries at a glance without digging through menus.',
+        includes: [
+          'Live Visual Dashboard',
+          'Visitors & Top Channels',
+          'Calls, WhatsApp & Forms Count',
+          'Mobile vs. Desktop Breakdown',
+        ],
+      },
+      {
+        id: 'plain-language-monthly-report',
+        title: 'A monthly report in plain language',
+        description:
+          'Every month, we send a short, human summary explaining what went up, where your best enquiries came from, and what we recommend focusing on next.',
+        includes: [
+          'Plain-English Monthly Summary',
+          'What Worked & Why',
+          'Lead & Enquiry Breakdown',
+          'Clear Next-Step Recommendations',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Numbers That Make Sense to Business Owners, Not Just Data Geeks.',
+    pillarsSubtitle:
+      'Good tracking replaces guesswork with calm, confident decisions about your website and marketing.',
+    pillars: [
+      {
+        title: 'Tracks Real Enquiries',
+        description:
+          'Measures phone taps, WhatsApp messages, and form completions—the actions that actually bring business.',
+      },
+      {
+        title: 'Shows Where Customers Come From',
+        description:
+          'See clearly how many people found you via Google search, Google Maps, Instagram, or paid ads.',
+      },
+      {
+        title: 'One Clutter-Free Dashboard',
+        description:
+          'No twenty-tab spreadsheets—just the key charts that show how your business is performing online.',
+      },
+      {
+        title: 'Written in Plain Language',
+        description:
+          'Monthly reports explain what happened in everyday words so you never have to decode technical acronyms.',
+      },
+      {
+        title: 'Protects Your Marketing Budget',
+        description:
+          'When you know which page or campaign brings enquiries, you stop wasting money on what does not.',
+      },
+      {
+        title: 'Full Account Access',
+        description:
+          'Your Google Analytics, Search Console, and dashboard belong to your business 100%.',
+      },
+    ],
+    approachEyebrow: 'OUR APPROACH',
+    approachTitle: 'How We Set Up Your Tracking and Reporting.',
+    approachIntro:
+      'We install everything cleanly behind the scenes and hand you a dashboard you will actually enjoy checking.',
+    approachSteps: [
+      {
+        step: '01',
+        title: 'Audit your current setup',
+        description:
+          'We check your website, buttons, forms, and existing analytics to see what is missing or broken.',
+      },
+      {
+        step: '02',
+        title: 'Connect Analytics & Search Console',
+        description:
+          'We set up Google Analytics and Search Console and track every call, WhatsApp tap, and form.',
+      },
+      {
+        step: '03',
+        title: 'Build your clear dashboard',
+        description:
+          'We organize your most important numbers into one clean view you can check anytime.',
+      },
+      {
+        step: '04',
+        title: 'Send plain-language monthly reports',
+        description:
+          'Each month, we summarize what is working and what to improve next in simple, honest words.',
+      },
+    ],
+    approachClosing:
+      'You stop guessing and always know how your website and marketing are performing.',
+  },
+
+  seo: {
+    serviceId: 'seo',
+    heroEyebrow: '05 · SEO (Search Engine Optimization)',
+    heroTitle: 'Be the business people find first.',
+    heroSubtitle:
+      'We improve your website and Google Business Profile so customers searching in your area find you before your competitors.',
+    trustNote:
+      'Honest note: SEO takes weeks to show results. We focus on steady, lasting rankings rather than overnight tricks—because honesty builds real trust.',
+    imageDescription: 'A magnifying glass over search results or a map pin.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Local and On-Page SEO Built for Your City and Industry.',
+    offerings: [
+      {
+        id: 'city-industry-keyword-research',
+        title: 'Keyword research for your city and industry',
+        description:
+          'We find the exact words and phrases people in your city type into Google when they are looking for your service or product right now.',
+        includes: [
+          'City & Area Search Terms',
+          'Industry Buyer Keywords',
+          'Competitor Search Check',
+          'High-Intent Service Phrases',
+        ],
+      },
+      {
+        id: 'on-page-optimisation',
+        title: 'On-page optimisation',
+        description:
+          'We refine your page titles, headings, descriptions, and service copy so Google clearly understands what you offer and who you serve.',
+        includes: [
+          'Page Titles & Meta Descriptions',
+          'Clear Heading Structure',
+          'Helpful Service Page Copy',
+          'Internal Page Linking',
+        ],
+      },
+      {
+        id: 'google-business-profile-setup',
+        title: 'Google Business Profile setup',
+        description:
+          'We set up and optimise your Google Business Profile so your map pin, phone number, photos, and reviews stand out when nearby customers search.',
+        includes: [
+          'Google Maps Pin & Categories',
+          'Business Hours, Photos & Services',
+          'Review Link & Guidance',
+          'Local Call & Direction Tracking',
+        ],
+      },
+      {
+        id: 'speed-and-technical-fixes',
+        title: 'Speed and technical fixes',
+        description:
+          'We fix slow-loading images, broken links, indexing issues, and mobile layout glitches that quietly hold your website back on Google.',
+        includes: [
+          'Mobile Speed Optimisation',
+          'Broken Link & Error Cleanup',
+          'Sitemap & Google Indexing',
+          'Image Compression & Alt Text',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Steady, Honest Search Visibility That Compounds Over Time.',
+    pillarsSubtitle:
+      'SEO takes weeks to show results, so we do the foundational work right and show you real progress every month.',
+    pillars: [
+      {
+        title: 'Targeted to Your City & Area',
+        description:
+          'Focused on customers searching right in your neighbourhood, city, or service region.',
+      },
+      {
+        title: 'Strong Google Maps Presence',
+        description:
+          'A complete Google Business Profile helps you show up in local map results where people tap to call.',
+      },
+      {
+        title: 'Clear Pages Google Understands',
+        description:
+          'Well-structured service pages that answer customer questions without keyword stuffing.',
+      },
+      {
+        title: 'Fast Mobile Experience',
+        description:
+          'Technical speed fixes help both Google rankings and real visitors browsing on their phones.',
+      },
+      {
+        title: 'Honest Expectations Upfront',
+        description:
+          'We tell you truthfully that SEO takes weeks to build momentum—no fake overnight guarantees.',
+      },
+      {
+        title: 'Lasting Organic Enquiries',
+        description:
+          'Once your pages and map profile rank well, they keep bringing enquiries without paying per click.',
+      },
+    ],
+    approachEyebrow: 'OUR APPROACH',
+    approachTitle: 'How We Grow Your Google Presence Step by Step.',
+    approachIntro:
+      'A practical, transparent approach to helping nearby customers find your business first.',
+    approachSteps: [
+      {
+        step: '01',
+        title: 'Research your city & industry',
+        description:
+          'We identify the exact search terms customers in your area use when looking for what you offer.',
+      },
+      {
+        step: '02',
+        title: 'Fix technical speed & on-page SEO',
+        description:
+          'We clean up your titles, headings, page copy, and loading speed across your website.',
+      },
+      {
+        step: '03',
+        title: 'Optimise Google Business Profile',
+        description:
+          'We polish your local map listing, services, and photos so local searchers choose you first.',
+      },
+      {
+        step: '04',
+        title: 'Track rankings & enquiries',
+        description:
+          'As results build over the coming weeks, we track your search impressions, map calls, and website visits.',
+      },
+    ],
+    approachClosing:
+      'Steady, honest SEO that puts your business in front of people actively searching for you.',
   },
 
   'ads-management': {
     serviceId: 'ads-management',
-    heroEyebrow: 'Services · Ads Management',
-    heroTitle: 'Smart Google & Meta Ads That Respect Your Budget and Drive Real Sales.',
+    heroEyebrow: '06 · Ads Management',
+    heroTitle: 'Pay for clicks that turn into customers.',
     heroSubtitle:
-      'Paid ads should feel like an investment, not a gamble. We set up, write, design, and manage your Google, Instagram, and Facebook campaigns carefully—cutting wasted spend and focusing your budget on ads that bring genuine leads and orders.',
-    whatWeDoEyebrow: 'WHAT WE DO',
-    whatWeDoTitle: 'Hands-On Campaign Management Built for Real Returns.',
+      'We set up and manage Google and Meta (Instagram and Facebook) ads with a clear budget, so you reach people who are ready to buy.',
+    trustNote:
+      'Transparent billing: Your ad budget is paid directly to Google and Meta and is separate from our management fee.',
+    imageDescription: 'A phone showing an ad with a rising growth arrow.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Managed Google and Meta Ads With Clear Budgets and Real Tracking.',
     offerings: [
       {
-        id: 'google-ads',
-        title: 'Google Search & Shopping Ads',
+        id: 'campaign-setup-and-targeting',
+        title: 'Campaign setup and targeting',
         description:
-          'Show up right at the top of Google the exact moment someone searches for what you sell—capturing high-intent buyers who are ready to call or purchase today.',
+          'We structure your Google Search and Meta (Instagram and Facebook) campaigns around the right locations, interests, and buyer search terms so your ads reach real prospects.',
         includes: [
-          'Search Campaign Setup',
-          'High-Intent Keyword Lists',
-          'Negative Keyword Filtering',
-          'Clear Ad Copywriting',
-          'Call & Location Extensions',
-          'Shopping & Performance Max',
+          'Google Search & Local Ads',
+          'Instagram & Facebook Ads',
+          'City, Radius & Audience Targeting',
+          'Retargeting Warm Visitors',
         ],
       },
       {
-        id: 'meta-ads',
-        title: 'Meta (Instagram & Facebook) Ads',
+        id: 'ad-creatives-and-copy',
+        title: 'Ad creatives and copy',
         description:
-          'Put your brand, products, or offers in front of the right local or national audience while they scroll Instagram and Facebook—driving messages, leads, and store sales.',
+          'We write clear, persuasive ad headlines and design scroll-stopping posters and video ads—in English or Kannada—that make people want to click and enquire.',
         includes: [
-          'Instagram Reels & Feed Ads',
-          'Facebook Lead & Traffic Ads',
-          'Click-to-WhatsApp Campaigns',
-          'Local Radius Targeting',
-          'Lookalike Audiences',
-          'E-Commerce Catalog Ads',
+          'Ad Headlines & Descriptions',
+          'Poster & Carousel Ad Creatives',
+          'Short Video & Reel Ads',
+          'Kannada & English Ad Options',
         ],
       },
       {
-        id: 'ad-creatives',
-        title: 'Ad Creatives & Persuasive Copy',
+        id: 'weekly-budget-tuning',
+        title: 'Weekly budget tuning',
         description:
-          'Even the best targeting fails with boring ads. We craft clear visuals, short video hooks, and honest copy that grab attention and explain your offer fast.',
+          'We do not just set up ads and forget them. Every week, we pause underperforming ads and shift your budget toward the keywords and creatives bringing actual enquiries.',
         includes: [
-          'Static & Carousel Creatives',
-          'Short Video Ad Concepts',
-          'Benefit-First Headlines',
-          'Multiple Message Angles',
-          'Fresh Creative Refreshes',
-          'Mobile-Sized Formats',
+          'Weekly Performance Checks',
+          'Pausing Wasted Clicks',
+          'Negative Keyword Cleanup',
+          'Shifting Spend to Winners',
         ],
       },
       {
-        id: 'retargeting-ads',
-        title: 'Smart Retargeting Campaigns',
+        id: 'conversion-tracking-and-reports',
+        title: 'Conversion tracking and reports',
         description:
-          'Most buyers need to see you more than once before deciding. We gently remind recent website visitors, social engagers, and cart abandoners to come back and finish.',
+          'We track which ads lead to phone calls, WhatsApp messages, and form enquiries, and share straightforward reports showing what your budget produced.',
         includes: [
-          'Website Visitor Retargeting',
-          'Cart Abandonment Reminders',
-          'Instagram Engager Audiences',
-          'Testimonial & Proof Ads',
-          'Frequency Controls',
-          'Higher Conversion Rates',
-        ],
-      },
-      {
-        id: 'budget-optimization',
-        title: 'Daily Monitoring & Budget Control',
-        description:
-          'We never "set and forget" your campaigns. We check performance regularly, pause underperforming ads quickly, and shift budget toward the winners.',
-        includes: [
-          'Daily Spend Checks',
-          'A/B Creative Testing',
-          'Audience Refinement',
-          'Wasted-Click Cleanup',
-          'Careful Scaling',
-          'Landing Page Feedback',
-        ],
-      },
-      {
-        id: 'ads-reporting',
-        title: 'Honest, Plain-English Reporting',
-        description:
-          'You own your ad accounts and see every number clearly: how much was spent, how many leads or sales came in, what each one cost, and what we are improving next.',
-        includes: [
-          'Pixel & Conversion Setup',
-          'Cost Per Lead / Sale View',
-          'Return on Ad Spend (ROAS)',
-          'Full Ad Account Ownership',
-          'Clear Weekly / Monthly Notes',
-          'Zero Hidden Fees',
+          'Call & WhatsApp Ad Tracking',
+          'Google & Meta Pixel Setup',
+          'Cost-Per-Enquiry Tracking',
+          'Clear Monthly Ad Reports',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES PAID ADS WORK',
-    pillarsTitle: 'Every Rupee and Dollar Accounted For.',
-    pillarsSubtitle: 'Profitable advertising is a mix of clear messaging, accurate tracking, and disciplined daily care.',
+    pillarsEyebrow: 'WHAT MAKES IT WORK',
+    pillarsTitle: 'Clear Budgets, Direct Platform Payments, and Weekly Tuning.',
+    pillarsSubtitle:
+      'Your ad budget is paid directly to Google and Meta and is separate from our fee—so every rupee is accounted for.',
     pillars: [
       {
-        title: 'Smart Budget Discipline',
+        title: '100% Transparent Ad Spend',
         description:
-          'We start lean, test carefully, cut what does not convert, and only scale campaigns that prove real returns.',
+          'You pay your ad budget directly to Google and Meta—never hidden inside a bundled agency markup.',
       },
       {
-        title: 'Honest, Attention-Grabbing Ads',
+        title: 'Reaches Ready-to-Buy People',
         description:
-          'Clear visuals and plain-language benefits outperform loud hype—earning clicks from people who truly want your offer.',
+          'Target people searching on Google right now or scrolling Instagram and Facebook in your area.',
       },
       {
-        title: 'Right Audience, Right Moment',
+        title: 'Creatives That Stop the Scroll',
         description:
-          'Google catches people actively searching today, while Meta introduces your brand to ideal buyers nearby or nationwide.',
+          'Sharp ad visuals and clear copy that explain your offer and invite immediate action.',
       },
       {
-        title: 'Matched Landing Experience',
+        title: 'Tuned Every Single Week',
         description:
-          'We make sure the page or WhatsApp chat people land on matches the ad promise so clicks actually turn into inquiries.',
+          'Weekly budget adjustments cut wasted clicks and focus your spend on what converts.',
       },
       {
-        title: 'Accurate Conversion Tracking',
+        title: 'Tracked to Real Enquiries',
         description:
-          'Proper pixel and Google tracking ensure decisions are based on real leads and orders—never guesswork.',
+          'Conversion tracking connects ad clicks directly to calls, WhatsApp chats, and bookings.',
       },
       {
-        title: 'Full Transparency',
+        title: 'You Own Your Ad Accounts',
         description:
-          'Your ad accounts stay in your name, and every report explains results in simple business terms anyone can read.',
+          'All campaigns run inside your own Google and Meta ad accounts with full visibility.',
       },
     ],
     approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'Calm, Methodical Ad Management Built to Scale Safely.',
+    approachTitle: 'How We Launch and Tune Your Ad Campaigns.',
     approachIntro:
-      'We follow a simple four-step rhythm so your campaigns launch cleanly and keep getting more efficient over time.',
+      'A disciplined process designed to protect your budget and bring in qualified customer enquiries.',
     approachSteps: [
       {
         step: '01',
-        title: 'Set clear goals & budget',
+        title: 'Set your goal & clear budget',
         description:
-          'We agree on what success looks like for you—calls, WhatsApp inquiries, store orders, or booked appointments—and set a comfortable budget.',
+          'We agree on your target audience, offer, and monthly ad budget (paid directly to the platforms).',
       },
       {
         step: '02',
-        title: 'Build ads & tracking',
+        title: 'Build campaigns, creatives & tracking',
         description:
-          'We set up proper conversion tracking, research your audience, and craft clear creatives and copy ready for approval.',
+          'We create your ads, set up targeting on Google or Meta, and test conversion tracking before launch.',
       },
       {
         step: '03',
-        title: 'Launch & watch closely',
+        title: 'Tune budgets weekly',
         description:
-          'Once live, we monitor clicks, search terms, and lead costs closely so budget flows toward the best-performing ads.',
+          'Every week we review results, cut weak ads, and put more budget behind the best performers.',
       },
       {
         step: '04',
-        title: 'Optimize & scale winners',
+        title: 'Report results in plain language',
         description:
-          'We refresh creatives, trim wasted spend, share clear updates, and carefully scale what brings steady customers.',
+          'You see exactly how much was spent, how many clicks came in, and how many enquiries were generated.',
       },
     ],
     approachClosing:
-      'The result is paid advertising you can trust—clear numbers, zero guesswork, and steady customer growth.',
+      'Clear budgets, weekly tuning, and ads focused on clicks that turn into real customers.',
+  },
+
+  'digital-support': {
+    serviceId: 'digital-support',
+    heroEyebrow: '04 · Domain, Hosting & Digital Support',
+    heroTitle: 'Zero technical headaches after launch—we keep your entire digital presence running.',
+    heroSubtitle:
+      'We handle domain renewals, high-speed cloud hosting, SSL certificates, daily backups, and priority content or banner updates while 100% ownership stays in your business name.',
+    trustNote:
+      '100% Ownership Guarantee: Your domain name, website code, and cloud accounts always remain registered in your business name.',
+    imageDescription: 'Cloud hosting shield with active SSL lock, automated backups, and 99.98% uptime monitor.',
+    whatWeDoEyebrow: 'WHAT YOU GET',
+    whatWeDoTitle: 'Complete Post-Launch Peace of Mind Under One Roof.',
+    offerings: [
+      {
+        id: 'domain-dns-renewal',
+        title: 'Domain registration, DNS & renewal protection',
+        description:
+          'We register and configure your domain in your business name, manage DNS records, and handle renewals proactively so your website or business email never goes offline.',
+        includes: [
+          '100% Client-Owned Domain',
+          'DNS & Business Email Routing',
+          'Proactive Renewal Alerts',
+          'Subdomain & Redirect Setup',
+        ],
+      },
+      {
+        id: 'cloud-hosting-ssl-backups',
+        title: 'High-speed cloud hosting, SSL & daily backups',
+        description:
+          'Your website runs on global edge cloud servers with active HTTPS/SSL encryption and automated daily backups—keeping pages fast and recoverable at all times.',
+        includes: [
+          'Global Edge CDN Hosting',
+          'Active SSL / HTTPS Lock',
+          'Automated Daily Backups',
+          '99.98% Uptime Monitoring',
+        ],
+      },
+      {
+        id: 'priority-content-updates',
+        title: 'Priority content, pricing & offer banner updates',
+        description:
+          'Launching a festive offer, updating prices, or adding new team members? Send us a quick WhatsApp message and we update your live pages cleanly without breaking your layout.',
+        includes: [
+          'Seasonal Offer Banners',
+          'Service & Price List Updates',
+          'New Photo & Testimonial Uploads',
+          'Fast WhatsApp Turnaround',
+        ],
+      },
+      {
+        id: 'security-speed-health-checks',
+        title: 'Monthly speed, security & tracking health checks',
+        description:
+          'We continuously check mobile load speed, security patches, broken links, and WhatsApp/call conversion triggers so your ad campaigns never hit a broken page.',
+        includes: [
+          'Core Web Vitals Speed Checks',
+          'Security & Dependency Patching',
+          'Form & WhatsApp Trigger Tests',
+          'Plain-Language Health Summary',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'WHY ONGOING SUPPORT MATTERS',
+    pillarsTitle: 'Focus on Running Your Business While We Guard Your Online Storefront.',
+    pillarsSubtitle:
+      'Every technical task is handled proactively—without locking you into proprietary systems.',
+    pillars: [
+      {
+        title: '100% Ownership Always',
+        description:
+          'Even when we manage hosting and renewals for your convenience, every asset belongs to you.',
+      },
+      {
+        title: 'Zero Renewal Surprises',
+        description:
+          'Never lose traffic to an expired domain or a lapsed SSL security warning again.',
+      },
+      {
+        title: 'Fast Turnaround Updates',
+        description:
+          'Keep your website fresh with quick updates to banners, offers, and service pages.',
+      },
+      {
+        title: 'Protected Ad Spend',
+        description:
+          'Continuous uptime and form checks ensure paid clicks never land on an offline page.',
+      },
+      {
+        title: 'Daily Cloud Backups',
+        description:
+          'Automated restore points protect your website files and content around the clock.',
+      },
+      {
+        title: 'One Accountable Team',
+        description:
+          'The same engineers who built your site maintain and improve it month after month.',
+      },
+    ],
+    approachEyebrow: 'OUR SUPPORT WORKFLOW',
+    approachTitle: 'How We Keep Your Website Fast, Secure, and Updated.',
+    approachIntro:
+      'A proactive maintenance loop that prevents problems before your customers ever notice them.',
+    approachSteps: [
+      {
+        step: '01',
+        title: 'Register & lock in your name',
+        description:
+          'We set up your domain, SSL certificate, and cloud hosting with your business as the legal owner.',
+      },
+      {
+        step: '02',
+        title: 'Automate backups & uptime alerts',
+        description:
+          'We enable daily snapshots and 24/7 uptime monitoring across all key pages.',
+      },
+      {
+        step: '03',
+        title: 'Ship updates on request',
+        description:
+          'Message us whenever you need new banners, photos, or copy changes and we publish them promptly.',
+      },
+      {
+        step: '04',
+        title: 'Monthly speed & security audit',
+        description:
+          'We verify mobile PageSpeed, SSL validity, and conversion tracking every month.',
+      },
+    ],
+    approachClosing:
+      'Total technical peace of mind with 100% ownership and fast human support.',
   },
 };

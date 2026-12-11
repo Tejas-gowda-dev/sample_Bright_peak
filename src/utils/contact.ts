@@ -49,6 +49,17 @@ export function buildWhatsAppHref(customMessage?: string): string {
   return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(text)}`;
 }
 
+export function buildDirectWhatsAppHref(phoneOrMessage?: string, customMessage?: string): string {
+  if (customMessage !== undefined) {
+    const cleanDigits = (phoneOrMessage || '').replace(/[^\d]/g, '') || getActiveWhatsAppNumber();
+    const text =
+      customMessage.trim() ||
+      'Hello BrightPeak, I would like to chat about a project for my business.';
+    return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(text)}`;
+  }
+  return buildWhatsAppHref(phoneOrMessage);
+}
+
 export function buildQuizWhatsAppMessage(payload: QuickQuizPayload): string {
   const fullPhone = formatFullPhone(payload.countryCode, payload.whatsappNumber);
   const lines = [

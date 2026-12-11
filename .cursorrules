@@ -1,0 +1,21 @@
+# Coding Agent Design & UI Rules
+
+The coding agent must never add any of the following:
+- No tags and pills
+- No negative letter spacing
+- No excessive italics
+- No instrument serif
+- No over-detailed interface
+- No dividers everywhere
+- No stacked shades and transparencies
+- No bordered boxes around everything
+- No overly detailed diagrams
+- No code breadcrumbs
+- No numbered sections
+- No eyebrow labels
+- No dithering
+- No ASCII images
+- No squiggles
+- No all-caps subtitles
+- No full stops in titles
+- No gradient backgrounds

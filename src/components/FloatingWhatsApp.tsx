@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
-import type { RoutePath } from '../data/siteData';
+import { PhoneCall, X } from 'lucide-react';
+import { BRAND, type RoutePath } from '../data/siteData';
 import { GlassButton } from './ui/GlassButton';
 import { QuickWhatsAppQuiz, WhatsAppGlyph } from './QuickWhatsAppQuiz';
 
@@ -46,21 +46,21 @@ export function FloatingWhatsApp({
         <div
           id="brightpeak-whatsapp-quiz-panel"
           role="dialog"
-          aria-label="Quick 3-step WhatsApp inquiry"
-          className="mb-3 w-[min(370px,calc(100vw-1.75rem))] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl bg-white border border-[#DCE8E4] shadow-[0_20px_54px_rgba(1,30,37,0.18)]"
+          aria-label="Quick WhatsApp inquiry"
+          className="mb-3 w-[min(370px,calc(100vw-1.75rem))] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl bg-white shadow-[0_20px_54px_rgba(1,30,37,0.18)]"
         >
           {/* Compact Header */}
-          <div className="sticky top-0 z-10 bg-white border-b border-[#DCE8E4] px-5 py-3.5 flex items-center justify-between gap-3">
+          <div className="sticky top-0 z-10 bg-[#F2F8F6] px-5 py-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#02998D] text-white shrink-0">
                 <WhatsAppGlyph className="w-4 h-4" />
               </span>
               <div className="min-w-0">
                 <p className="font-[Sora] text-sm font-semibold text-[#011E25] truncate">
-                  Quick Project Chat
+                  Free Audit and Project Chat
                 </p>
-                <p className="text-[11.5px] text-[#607471] truncate">
-                  3 taps · Replies on WhatsApp
+                <p className="text-[11.5px] text-[#526865] truncate">
+                  Lands straight on WhatsApp
                 </p>
               </div>
             </div>
@@ -69,13 +69,13 @@ export function FloatingWhatsApp({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close quick inquiry"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#DCE8E4] text-[#607471] hover:text-[#011E25] hover:border-[#02998D] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white text-[#526865] hover:text-[#011E25] transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Shared 3-Step Quiz Engine in Compact Mode */}
+          {/* Shared Quiz Engine in Compact Mode */}
           <div className="p-5">
             <QuickWhatsAppQuiz
               variant="compact"
@@ -87,24 +87,40 @@ export function FloatingWhatsApp({
         </div>
       )}
 
-      {/* Compact Floating Trigger */}
-      <GlassButton
-        tone="teal"
-        size="sm"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-controls="brightpeak-whatsapp-quiz-panel"
-        aria-label={open ? 'Close quick inquiry quiz' : 'Open quick 3-step WhatsApp inquiry'}
-      >
-        {open ? (
-          <X className="w-4 h-4 shrink-0" />
-        ) : (
-          <>
-            <WhatsAppGlyph className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline whitespace-nowrap">Quick Quote</span>
-          </>
-        )}
-      </GlassButton>
+      {/* Sticky Floating Waterline Liquid-Glass WhatsApp & Quick-Call Bar */}
+      <div className="inline-flex items-center gap-2 rounded-full bg-white/30 backdrop-blur-xl p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),inset_0_0_0_1px_rgba(255,255,255,0.52),0_14px_34px_-12px_rgba(1,30,37,0.32)]">
+        <GlassButton
+          as="a"
+          tone="water"
+          size="sm"
+          href={BRAND.phoneHref}
+          aria-label={`Quick Call ${BRAND.phoneDisplay}`}
+        >
+          <PhoneCall className="w-3.5 h-3.5 text-[#02998D] shrink-0" />
+          <span>Quick Call</span>
+        </GlassButton>
+
+        <GlassButton
+          tone="teal"
+          size="sm"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-controls="brightpeak-whatsapp-quiz-panel"
+          aria-label={open ? 'Close quick inquiry quiz' : 'Open quick WhatsApp inquiry'}
+        >
+          {open ? (
+            <>
+              <X className="w-4 h-4 shrink-0" />
+              <span>Close</span>
+            </>
+          ) : (
+            <>
+              <WhatsAppGlyph className="w-4 h-4 shrink-0" />
+              <span className="whitespace-nowrap">WhatsApp Audit</span>
+            </>
+          )}
+        </GlassButton>
+      </div>
     </div>
   );
 }

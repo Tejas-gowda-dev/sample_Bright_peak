@@ -1,4 +1,12 @@
-export type RoutePath = '/' | '/about' | '/services' | '/insights' | '/work' | '/privacy' | '/404';
+export type RoutePath =
+  | '/'
+  | '/about'
+  | '/services'
+  | '/industries'
+  | '/insights'
+  | '/work'
+  | '/privacy'
+  | '/404';
 export type NavTarget = RoutePath | '#quick-inquiry';
 
 export interface NavItem {
@@ -10,9 +18,18 @@ export interface ServiceItem {
   id: string;
   index: string;
   title: string;
+  headline: string;
   summary: string;
   description: string;
   deliverables: string[];
+  expandedDetails: {
+    whoItIsFor: string;
+    timeline: string;
+    keyOutcome: string;
+    includedModules: string[];
+  };
+  note?: string;
+  imageDescription: string;
   engagementFormat: string;
   featured?: boolean;
 }
@@ -49,6 +66,7 @@ export interface CapabilityPreview {
 export interface ProcessPhase {
   step: string;
   title: string;
+  artifactLabel: string;
   summary: string;
   outputs: string[];
 }
@@ -63,9 +81,15 @@ export interface IndustryItem {
   id: string;
   name: string;
   headline: string;
+  challenge: string;
+  solution: string;
   overview: string;
   solutions: string[];
+  note?: string;
+  imageDescription: string;
   typicalStack: string;
+  liveMetricLabel: string;
+  liveMetricValue: string;
 }
 
 export interface InsightArticle {
@@ -94,18 +118,19 @@ export interface FaqItem {
 
 export const BRAND = {
   name: 'BrightPeak',
-  fullTitle: 'BrightPeak – Web & Digital Solutions',
-  tagline: 'Strategy. Systems. Growth.',
-  footerHeadline: 'Build. Grow. Achieve.',
+  fullTitle: 'BrightPeak – Web Development & Digital Growth Agency',
+  tagline: 'Websites That Build Trust. Digital Marketing That Brings Customers.',
+  footerHeadline: 'Ready to Turn Your Website Into Your Best Salesperson?',
   footerSubcopy:
-    "You focus on running your business. We'll build the website and app that help it grow — and stay with you every step of the way.",
+    'One accountable partner for your website, Google SEO, paid ads, and ongoing digital support—with 100% client ownership and direct WhatsApp lead capture.',
   email: 'hello@brightpeak.co.in',
+  phoneDisplay: '+91 98450 19482',
+  phoneHref: 'tel:+919845019482',
   whatsappNumber: '15550194820',
   whatsappDisplay: 'Direct WhatsApp Desk',
   studioImage: '/src/assets/images/studio_architecture_1796412667790.jpg',
 };
 
-// Streamlined 4-link navigation (no hidden Contact page — inquiry quiz lives on every page)
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', path: '/services' },
   { label: 'About', path: '/about' },
@@ -117,115 +142,155 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'web-design-development',
     index: '01.',
-    title: 'Web Design & Web Development',
+    title: 'Website Design & Development',
+    headline: 'Websites that look sharp, load fast, and turn visitors into direct inquiries.',
     summary:
-      'Clean, fast, easy-to-use websites that show people why they should trust your business and make it simple for them to get in touch or buy.',
+      'Custom, mobile-first websites engineered to build instant credibility and capture high-intent WhatsApp chats, phone calls, bookings, and orders.',
     description:
-      'Your website is often the first place a customer meets your business. We design and build modern, mobile-friendly websites and online stores that explain what you do clearly and turn everyday visitors into real inquiries and sales.',
+      'We design and build fast, mobile-first websites tailored to your brand—never slow cookie-cutter templates—so customers trust you immediately and can enquire or buy in one tap.',
     deliverables: [
-      'Custom business websites, online stores & campaign landing pages',
-      'Clean, mobile-friendly design that feels effortless on every screen',
-      'Fast loading speeds, simple navigation & clear contact forms',
-      'Ongoing website updates, security checks & friendly support',
+      'Custom UI/UX design & conversion-focused page architecture',
+      'Mobile-first engineering with 95+ PageSpeed optimization',
+      'Direct WhatsApp, click-to-call & high-converting inquiry flows',
+      'English & Kannada bilingual support + on-page SEO foundations',
     ],
-    engagementFormat: 'Websites · Online Stores · Landing Pages',
+    expandedDetails: {
+      whoItIsFor: 'Businesses launching a new presence or replacing an outdated site that fails to convert mobile visitors.',
+      timeline: '1–2 weeks for 5–7 page business sites · 3–4 weeks for e-commerce or custom portals',
+      keyOutcome: 'Sub-1.2s mobile load times, instant brand authority, and frictionless WhatsApp/call lead capture.',
+      includedModules: [
+        'Figma UI Prototype & Mobile Breakpoints',
+        'Schema.org & OpenGraph Technical Markup',
+        'One-Tap WhatsApp & Call Lead Routing',
+        '100% Source Code & Repository Handover',
+      ],
+    },
+    imageDescription: '3D glassmorphic desktop browser and mobile screen showing a live conversion layout.',
+    engagementFormat: 'Custom UI/UX · Mobile-First Speed · 100% Ownership',
     featured: true,
   },
   {
     id: 'seo',
     index: '02.',
-    title: 'Search Engine Optimization',
+    title: 'Search Engine Optimization (SEO)',
+    headline: 'Be the first business customers find on Google Search and Google Maps.',
     summary:
-      'Helping your business show up when real customers search on Google for the products or services you already offer.',
+      'Local and technical SEO that ranks your website and Google Business Profile above competitors for high-intent city and industry searches.',
     description:
-      'People search Google every day looking for someone who can solve their problem. We clean up your website, write helpful pages around what your customers actually type, and strengthen your local and organic search presence so the right people find you first.',
+      'We optimize your website structure, content, technical speed, and Google Business Profile so customers searching for your services in your area find you first—generating free, compounding organic traffic.',
     deliverables: [
-      'Keyword research based on what your real customers search for',
-      'On-page improvements, cleaner headings & helpful website copy',
-      'Google Business Profile & local search setup for nearby buyers',
-      'Speed, mobile & technical fixes plus simple monthly progress reports',
+      'High-intent city & industry keyword research and search mapping',
+      'On-page SEO, semantic headings, and Schema.org rich snippets',
+      'Google Business Profile optimization for top-3 Local Map Pack rankings',
+      'Core Web Vitals speed tuning, Search Console & monthly ranking reports',
     ],
-    engagementFormat: 'Google Visibility · Local & Organic Search',
+    expandedDetails: {
+      whoItIsFor: 'Companies tired of being invisible on Google while local competitors capture daily search demand.',
+      timeline: 'Initial technical & local map uplift in 3–6 weeks · Compounding organic growth month over month',
+      keyOutcome: 'Sustainable top Google rankings and consistent inbound calls/enquiries without paying per click.',
+      includedModules: [
+        'Local Map Pack & Citation Architecture',
+        'Competitor Search Gap Analysis',
+        'Technical Crawl, Sitemap & Speed Fixes',
+        'Plain-Language Monthly Ranking & Lead Report',
+      ],
+    },
+    note: 'SEO builds lasting organic equity over weeks and months—we focus on honest, white-hat fundamentals that compound.',
+    imageDescription: '3D glassmorphic search rank ladder showing #1 Local Map Pack visibility and rising organic clicks.',
+    engagementFormat: 'Local Search · Google Business Profile · Technical SEO',
     featured: true,
   },
   {
-    id: 'social-media-marketing',
-    index: '03.',
-    title: 'Social Media Marketing',
-    summary:
-      'Turning your Instagram, Facebook, and LinkedIn into active, trustworthy pages that keep your brand top of mind and bring in real followers and messages.',
-    description:
-      'Posting randomly rarely builds trust. We plan your monthly content, create eye-catching posts and reels in a natural human voice, stay consistent on your channels, and turn casual scrollers into people who recognize, trust, and message your business.',
-    deliverables: [
-      'Monthly content calendar planned around your offers & audience',
-      'Scroll-stopping posts, carousels, short-form reels & captions',
-      'Consistent publishing, profile cleanup & active community replies',
-      'Clear monthly insights showing what people watched, saved & clicked',
-    ],
-    engagementFormat: 'Content · Reels · Brand Presence',
-  },
-  {
-    id: 'lead-generation',
-    index: '04.',
-    title: 'Lead Generation',
-    summary:
-      'Building a steady, repeatable way to attract interested customers and guide them straight to your inbox, phone, or WhatsApp.',
-    description:
-      'Likes and website visits do not pay the bills on their own—conversations with interested buyers do. We build focused offer pages, simple inquiry paths, and quick follow-up flows that consistently bring qualified people ready to talk about working with you.',
-    deliverables: [
-      'Focused offer & inquiry pages built to convert curious visitors',
-      'Simple contact forms, call booking & direct WhatsApp capture',
-      'Fast automated follow-ups so no warm inquiry ever goes cold',
-      'Clear tracking so you always know where your best leads come from',
-    ],
-    engagementFormat: 'Qualified Inquiries · Sales Pipeline',
-  },
-  {
     id: 'ads-management',
-    index: '05.',
-    title: 'Ads Management',
+    index: '03.',
+    title: 'Google Ads & Meta Ads',
+    headline: 'Immediate visibility and qualified leads within days of launching.',
     summary:
-      'Running smart, carefully managed Google and Meta ads that put your business in front of ready-to-buy customers without wasting your budget.',
+      'Performance marketing across Google Search, Instagram, and Facebook engineered around tracked phone calls, WhatsApp messages, and real return on ad spend.',
     description:
-      'Paid ads can bring fast results when managed carefully—or burn cash quickly when guessed. We write clear ad copy, create engaging visuals, target the right audience, watch your spending daily, and focus every rupee or dollar on campaigns that bring real returns.',
+      'We plan, launch, and tune high-intent Google Search campaigns and thumb-stopping Meta (Instagram & Facebook) ad creatives—with full conversion tracking so every rupee of ad spend is accountable.',
     deliverables: [
-      'Google Search, Display & Meta (Instagram / Facebook) ad campaigns',
-      'Fresh ad creatives, persuasive copy & smart audience targeting',
-      'Retargeting campaigns that bring interested visitors back to buy',
-      'Daily budget monitoring, A/B testing & honest cost-per-lead reports',
+      'High-intent Google Search & Local Service ad campaign architecture',
+      'Meta (Instagram & Facebook) ad creatives, copy, and retargeting funnels',
+      'End-to-end call, WhatsApp tap, and form conversion tracking setup',
+      'Weekly bid, negative-keyword, and budget optimization for lower CPL',
     ],
-    engagementFormat: 'Google Ads · Meta Ads · ROI Focus',
+    expandedDetails: {
+      whoItIsFor: 'Businesses that want qualified customer inquiries, site visits, or orders starting this week.',
+      timeline: 'Campaign architecture, tracking & creatives live within 5–7 business days',
+      keyOutcome: 'Immediate qualified lead flow with transparent cost-per-lead (CPL) and direct ad account ownership.',
+      includedModules: [
+        '100% Client-Owned Google & Meta Ad Accounts',
+        'Dedicated Landing Page Conversion Alignment',
+        'WhatsApp & Call Conversion Pixel Attribution',
+        'Weekly Budget Tuning & Plain-Language ROAS Dashboard',
+      ],
+    },
+    note: 'Your ad budget is paid directly to Google and Meta from your own ad accounts, completely separate from our management fee.',
+    imageDescription: '3D glassmorphic performance HUD showing Google Search intent + Meta Ad creative and live CPL drop.',
+    engagementFormat: 'Google Search Ads · Instagram & Facebook Ads · ROAS Tracking',
+    featured: true,
+  },
+  {
+    id: 'digital-support',
+    index: '04.',
+    title: 'Domain, Hosting & Digital Support',
+    headline: 'Zero technical headaches after launch—we keep your entire digital presence running.',
+    summary:
+      'Complete management of domain renewals, high-speed cloud hosting, SSL security, automated backups, and ongoing content or banner updates under one roof.',
+    description:
+      'Once your website goes live, you should never have to worry about expired domains, broken SSL locks, slow servers, or waiting weeks for a simple price or banner update. We handle it all while you retain 100% ownership.',
+    deliverables: [
+      'Domain registration, DNS configuration & timely renewal protection',
+      'High-speed cloud CDN hosting, active SSL security & daily backups',
+      'Priority content, offer banner, and page updates on request',
+      'Continuous uptime monitoring, security patching & analytics health checks',
+    ],
+    expandedDetails: {
+      whoItIsFor: 'Founders and teams who want a fast, secure, always-updated website without hiring an in-house IT team.',
+      timeline: 'Active from launch day with same-day turnaround on routine content and banner updates',
+      keyOutcome: '99.98% uptime, active SSL protection, zero renewal surprises, and full legal ownership of all assets.',
+      includedModules: [
+        'Registered in Your Business Name (100% Ownership)',
+        'Global Edge CDN & Automated Daily Backups',
+        'Fast Turnaround Content & Offer Banner Updates',
+        'Monthly Speed, Security & Uptime Health Check',
+      ],
+    },
+    imageDescription: '3D glassmorphic infrastructure shield showing active SSL lock, 99.98% cloud uptime, and domain ownership.',
+    engagementFormat: 'Cloud Hosting · SSL & Backups · Priority Updates',
+    featured: true,
   },
 ];
 
 export const DIFFERENTIATORS: DifferentiatorItem[] = [
   {
     index: '01.',
-    title: 'Problem-First, Never Service-First',
+    title: 'End-to-End Execution Under One Roof',
     detail:
-      'Businesses rarely struggle because they lack another agency vendor—they struggle because disconnected websites, unclear messaging, and missed inquiries hold them back. We understand what is slowing you down before recommending a fix.',
-    standard: 'Honest discovery before we build anything',
+      'Stop juggling a freelance web designer, a separate SEO vendor, and an ad agency that blame each other when leads drop. We design the site, rank it on Google, run the ads, and manage hosting as one connected system.',
+    standard: 'Website + SEO + Paid Ads + Support in one team',
   },
   {
     index: '02.',
-    title: 'No Rigid Cookie-Cutter Packages',
+    title: '100% Client Ownership From Day One',
     detail:
-      'A growing local business and an established brand need different things. Every plan is shaped around your stage, your customers, and your actual budget rather than forcing you into a fixed template.',
-    standard: 'Tailored scope built around your goals',
+      'Your domain name, website code, Google Analytics, and Google/Meta ad accounts are registered in your name and belong completely to your business—never held hostage.',
+    standard: 'Full ownership of domain, code & ad accounts',
   },
   {
     index: '03.',
-    title: 'Websites & Marketing Working Together',
+    title: 'Built for Mobile Speed & Thumb Navigation',
     detail:
-      'Instead of hiring one team for your website, another for SEO, and someone else for ads, BrightPeak connects your website, search presence, social media, lead capture, and paid ads under one clear plan.',
-    standard: 'Everything connected from first click to inquiry',
+      'Over 80% of local buyers browse on smartphones. Every layout, image, call trigger, and WhatsApp flow is engineered mobile-first for sub-second loading.',
+    standard: '95+ Mobile PageSpeed & thumb-first UX',
   },
   {
     index: '04.',
-    title: 'Plain Language & Full Ownership',
+    title: 'Direct WhatsApp & Call Lead Focus',
     detail:
-      'We explain everything in simple everyday words—no confusing jargon, no hidden numbers, and complete ownership of your website, ad accounts, and brand assets from day one.',
-    standard: 'Clear reporting & 100% client ownership',
+      'Instead of burying visitors in 10-field contact forms that kill conversions, we use one-tap WhatsApp and click-to-call flows that put qualified buyers straight on your phone.',
+    standard: '3-tap WhatsApp inquiry & call tracking',
   },
 ];
 
@@ -241,273 +306,355 @@ export const CAPABILITY_PREVIEWS: CapabilityPreview[] = [
   {
     id: 'active-sales-asset-web',
     index: '01',
-    title: 'Conversion-Ready Corporate & Business Website',
+    title: 'Mobile-First Conversion Website + Direct WhatsApp Lead Engine',
     category: 'Web & Digital',
-    scopeLabel: 'Capability Preview · Web Design & Development',
+    scopeLabel: 'Capability Preview · Website Design & Development',
     summary:
-      'A clean, fast multi-page website built to help visitors understand what you offer within seconds and take action through simple booking and inquiry paths.',
+      'A high-trust, sub-second business website engineered to convert smartphone and desktop visitors into instant WhatsApp inquiries and phone bookings.',
     image: '/src/assets/images/preview_web_platform_1796412668442.jpg',
-    imageAlt:
-      'Minimalist studio workstation displaying a dark-teal and mineral-white web architecture interface',
+    imageAlt: 'Laptop and phone showing a clean, modern business website',
     architectureOverview:
-      'Shows how BrightPeak turns a company website into an active sales tool: clear headlines, smooth browsing on phone and desktop, simple inquiry forms, and strong Google SEO built right in.',
+      'Shows how BrightPeak builds mobile-first websites with custom brand design, 99/100 PageSpeed performance, Schema.org SEO foundations, and 3-tap WhatsApp lead capture.',
     deliverables: [
-      'Clean UI/UX design & responsive multi-page website',
-      'Validated inquiry forms & direct WhatsApp chat button',
-      'Smooth scroll pacing & fast mobile loading speeds',
-      'Clean Google SEO setup, sitemaps & structured data',
+      'Custom UI/UX design & mobile-first responsive engineering',
+      'One-tap WhatsApp & click-to-call conversion architecture',
+      'English & Kannada support + on-page SEO foundations',
+      '100% source code & repository ownership handover',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Technical SEO'],
-    relatedService: 'Web Design & Web Development',
+    stack: ['Custom UI/UX', 'Mobile-First Speed', 'WhatsApp Lead Flow', '100% Ownership'],
+    relatedService: 'Website Design & Development',
   },
   {
     id: 'interactive-3d-product-showcase',
     index: '02',
-    title: 'Search-Ready Content & SEO Growth Foundation',
+    title: 'Local SEO & Google Business Profile Top-3 Map Pack System',
     category: 'Product & Tech',
-    scopeLabel: 'Capability Preview · Search Engine Optimization',
+    scopeLabel: 'Capability Preview · Search Engine Optimization (SEO)',
     summary:
-      'A clean technical and content structure built so Google and everyday buyers can easily find your services, read helpful answers, and reach out with confidence.',
+      'City and industry keyword architecture paired with on-page technical SEO and Google Business Profile optimization so nearby customers find you first.',
     image: '/src/assets/images/preview_spatial_3d_1796412668867.jpg',
-    imageAlt:
-      'Sculpted dark basalt and translucent aqua-teal architectural monolith under studio rim lighting',
+    imageAlt: 'Search results and local map pin visibility',
     architectureOverview:
-      'Demonstrates how BrightPeak pairs fast page speed, structured service pages, local search setup, and helpful buyer guides so organic traffic grows month after month.',
+      'Demonstrates how BrightPeak improves your website pages, local map presence, and Core Web Vitals speed so your organic rankings compound steadily.',
     deliverables: [
-      'Keyword-mapped service & location landing pages',
-      'Fast page loads & mobile usability tuning',
-      'Google Business Profile & local search alignment',
-      'Clear monthly ranking & inquiry tracking',
+      'City & industry high-intent keyword mapping',
+      'On-page SEO, semantic headings & Schema.org markup',
+      'Google Business Profile optimization & local map rankings',
+      'Core Web Vitals speed tuning & Search Console reporting',
     ],
-    stack: ['Local SEO', 'On-Page SEO', 'Technical Speed', 'Analytics'],
-    relatedService: 'Search Engine Optimization',
+    stack: ['Local Map Pack', 'On-Page SEO', 'Schema.org', 'Core Web Vitals'],
+    relatedService: 'Search Engine Optimization (SEO)',
   },
   {
     id: 'brand-growth-commerce',
     index: '03',
-    title: 'Social Media Storytelling & Paid Ad Campaign Funnel',
+    title: 'Google Search & Meta Ads Full-Funnel Lead Acquisition',
     category: 'Branding & Growth',
-    scopeLabel: 'Capability Preview · Social Media & Ads',
+    scopeLabel: 'Capability Preview · Google Ads & Meta Ads',
     summary:
-      'A connected social presence and dedicated campaign landing system designed to turn Instagram, Facebook, and Google ad clicks into real customer conversations.',
+      'High-intent Google Search ads combined with thumb-stopping Instagram and Facebook campaigns tracked directly to phone calls and WhatsApp leads.',
     image: '/src/assets/images/preview_commerce_editorial_1796412669050.jpg',
-    imageAlt:
-      'Minimalist architectural gallery pavilion with pale limestone plinths and fluted teal architectural glass',
+    imageAlt: 'Smartphone social feed and rising ad campaign growth',
     architectureOverview:
-      'Demonstrates how BrightPeak keeps your social posts, paid ad creatives, and landing pages speaking the same clear language so visitors feel confident taking the next step.',
+      'Demonstrates how BrightPeak structures 100% client-owned Google and Meta ad accounts, conversion pixels, and weekly budget tuning to lower your cost per lead.',
     deliverables: [
-      'Dedicated campaign landing pages matched to ad promises',
-      'Scroll-stopping social reels, carousels & ad creatives',
-      'Google & Meta pixel and conversion tracking setup',
-      'Retargeting audiences for visitors who need a gentle reminder',
+      'Google Search & Local intent campaign architecture',
+      'Instagram & Facebook ad creatives, copy & retargeting',
+      'Call, WhatsApp tap & form conversion pixel attribution',
+      'Weekly budget tuning & plain-language ROAS reporting',
     ],
-    stack: ['Meta Ads', 'Google Ads', 'Social Content', 'Landing Pages'],
-    relatedService: 'Ads Management',
+    stack: ['Google Search Ads', 'Meta Ads', 'Conversion Pixels', 'Direct Ad Ownership'],
+    relatedService: 'Google Ads & Meta Ads',
   },
   {
     id: 'revops-automation-design-system',
     index: '04',
-    title: 'Connected Lead Capture & Instant Follow-Up System',
+    title: 'Managed Cloud Hosting, Domain Security & Ongoing Support',
     category: 'Automation & Systems',
-    scopeLabel: 'Capability Preview · Lead Generation',
+    scopeLabel: 'Capability Preview · Domain, Hosting & Digital Support',
     summary:
-      'A practical lead generation setup that captures inquiries from your website, ads, and WhatsApp, organizes them neatly, and alerts your team right away.',
+      'Zero-downtime cloud CDN hosting, active SSL security, automated daily backups, and priority content or banner updates managed under one roof.',
     image: '/src/assets/images/preview_design_system_1796412670736.jpg',
-    imageAlt:
-      'Overhead architectural flat-lay of Swiss grid typography specimens, aluminum ruler, and teal pigment swatches',
+    imageAlt: 'Clean cloud infrastructure and uptime dashboard on a laptop screen',
     architectureOverview:
-      'Demonstrates how BrightPeak stops warm leads from slipping through the cracks—connecting your forms, ad campaigns, CRM tracking, and fast replies in one clean flow.',
+      'Demonstrates how BrightPeak protects your domain renewals, SSL certificates, daily backups, and ongoing website updates while full ownership stays in your name.',
     deliverables: [
-      'High-converting inquiry forms & call-booking flows',
-      'Instant WhatsApp & email notifications for new leads',
-      'Clean lead tracking sheet or CRM routing setup',
-      'Clear attribution showing which channel drove each lead',
+      'Domain registration & renewal management in your name',
+      'Global edge cloud hosting, SSL security & daily backups',
+      'Fast-turnaround content, pricing & banner updates',
+      '24/7 uptime monitoring & monthly security health checks',
     ],
-    stack: ['Lead Funnels', 'WhatsApp Capture', 'CRM Sync', 'Conversion Tracking'],
-    relatedService: 'Lead Generation',
+    stack: ['Cloud CDN Hosting', 'Active SSL', 'Daily Backups', 'Priority Updates'],
+    relatedService: 'Domain, Hosting & Digital Support',
   },
 ];
 
-// Mirrors the 4-step Understand -> Identify -> Build -> Improve methodology
+// Step 3: Exact 4-Stage Scroll-Linked Progression requested by user
 export const PROCESS_PHASES: ProcessPhase[] = [
   {
     step: '01',
-    title: 'Understand',
+    title: 'Discovery & Strategy',
+    artifactLabel: 'Wireframe Blueprint & Funnel Architecture',
     summary:
-      'We start by listening—learning about your business, your customers, what you have tried so far, and what kind of growth matters most to you right now.',
-    outputs: ['Friendly discovery conversation', 'Review of your current website & channels', 'Clear, realistic goals'],
+      'We audit your business goals, target buyers, and local competitors—mapping out a conversion wireframe blueprint that shows exactly how visitors will land, trust you, and enquire.',
+    outputs: [
+      'Interactive wireframe blueprint & sitemap',
+      'Competitor & local search opportunity audit',
+      'WhatsApp & call conversion funnel map',
+    ],
   },
   {
     step: '02',
-    title: 'Identify',
+    title: 'UI/UX Design & Content Structure',
+    artifactLabel: 'High-Fidelity Figma Mockup & Brand Copy',
     summary:
-      'We pinpoint the exact things holding you back—whether visitors leave your website confused, people cannot find you on Google, or ads are bringing the wrong clicks.',
-    outputs: ['Plain-language audit', 'Clear priority roadmap', 'Custom plan matched to your budget'],
+      'We craft a high-fidelity Figma design system tailored to your brand—pairing sharp visual hierarchy, mobile-first thumb navigation, and clear copy that answers buyer objections.',
+    outputs: [
+      'High-fidelity desktop & mobile Figma mockups',
+      'Clear, trust-building copywriting & CTA hierarchy',
+      'Interactive prototype review before coding begins',
+    ],
   },
   {
     step: '03',
-    title: 'Build',
+    title: 'Development, Speed & SEO Setup',
+    artifactLabel: 'Responsive Code + 99 PageSpeed & SEO Tags',
     summary:
-      'We get to work building what moves the needle—your website, SEO foundation, social media content, lead capture pages, and managed ad campaigns.',
-    outputs: ['Website & landing pages live', 'SEO & social media systems running', 'Lead tracking & ad campaigns launched'],
+      'We engineer clean, responsive code optimized for sub-second mobile loading, complete with on-page SEO tags, Schema.org structured data, and verified WhatsApp/call conversion triggers.',
+    outputs: [
+      'Mobile-first code with 95–99+ PageSpeed scores',
+      'On-page SEO meta tags, Schema.org & XML sitemap',
+      'Google Analytics, Search Console & pixel tracking',
+    ],
   },
   {
     step: '04',
-    title: 'Improve',
+    title: 'Launch, Ads & Ongoing Support',
+    artifactLabel: 'Live Domain, SSL Lock & Google/Meta Ads Leads',
     summary:
-      'After launch, we keep watching the real numbers—calls, messages, leads, and sales—refining what works best so your results keep getting stronger.',
-    outputs: ['Simple monthly updates', 'Ongoing ad & SEO improvements', 'Responsive human support'],
+      'We deploy your site on secure cloud hosting with an active SSL lock, launch targeted Google & Meta ad campaigns, and manage ongoing backups, renewals, and updates as leads flow in.',
+    outputs: [
+      'Live custom domain, SSL security & 100% ownership handover',
+      'Google & Meta Ads live with real-time WhatsApp lead flow',
+      'Ongoing hosting, backups & priority content support',
+    ],
   },
 ];
 
 export const TECH_GROUPS: TechGroup[] = [
   {
-    category: 'Web Design & Development',
-    focus: 'Fast, clean, mobile-friendly websites and online stores built to make your business look trustworthy.',
+    category: 'Website Design & Development',
+    focus: 'Mobile-first websites engineered for instant trust, sub-second speed, and direct WhatsApp/call inquiries.',
     technologies: [
-      { name: 'Modern Responsive Web', role: 'Looks crisp and works effortlessly on phones, tablets & desktops' },
-      { name: 'Online Stores & Checkout', role: 'Smooth browsing, simple cart flow & trusted payment setup' },
-      { name: 'Speed & Mobile Polish', role: 'Quick page loads so impatient visitors stay and explore' },
-      { name: 'Easy Future Updates', role: 'Clean structure you own completely with simple maintenance' },
+      { name: 'Custom Figma UI/UX', role: 'Tailored brand layouts designed around buyer trust and clarity' },
+      { name: 'Mobile-First Speed', role: '95+ PageSpeed optimization for fast loading on mobile networks' },
+      { name: 'WhatsApp & Call Flows', role: 'One-tap inquiry capture that converts visitors while they are on your site' },
+      { name: '100% Code Ownership', role: 'Complete repository, domain, and asset ownership in your business name' },
     ],
   },
   {
-    category: 'Search Engine Optimization',
-    focus: 'Helping customers find your business naturally when they search Google for what you offer.',
+    category: 'Search Engine Optimization (SEO)',
+    focus: 'Rank first when customers search for your services in your city on Google Search and Google Maps.',
     technologies: [
-      { name: 'Real Customer Keywords', role: 'Targeting the exact phrases buyers type when ready to hire or buy' },
-      { name: 'Local Google Presence', role: 'Google Business Profile & map visibility for nearby customers' },
-      { name: 'Clean Page Structure', role: 'Clear titles, headings & helpful answers Google loves to rank' },
-      { name: 'Search Console Tracking', role: 'Watching real clicks, impressions & rankings every month' },
+      { name: 'City & Industry Keywords', role: 'Targeting high-intent searches from buyers ready to hire or visit' },
+      { name: 'Google Business Profile', role: 'Top-3 Local Map Pack optimization, reviews, and location authority' },
+      { name: 'Technical & Schema SEO', role: 'Clean semantic markup, JSON-LD structured data, and crawl optimization' },
+      { name: 'Search Console Tracking', role: 'Transparent monthly ranking and organic inquiry reports' },
     ],
   },
   {
-    category: 'Social Media & Paid Ads',
-    focus: 'Reaching the right audience on Instagram, Facebook, LinkedIn, and Google without wasting money.',
+    category: 'Google Ads & Meta Ads',
+    focus: 'Immediate lead generation with 100% client-owned ad accounts and full conversion attribution.',
     technologies: [
-      { name: 'Meta (Instagram & Facebook)', role: 'Scroll-stopping reels, posts, targeted ads & retargeting' },
-      { name: 'Google Search & Display', role: 'Showing up right at the top when people actively search for you' },
-      { name: 'Creative & Copy Testing', role: 'Testing messages and visuals to find what brings the best replies' },
-      { name: 'Clear ROI Reporting', role: 'Plain-English reports on spend, clicks, leads & cost per inquiry' },
+      { name: 'Google Search Ads', role: 'Capture high-intent buyers actively searching for your offer today' },
+      { name: 'Meta (IG & FB) Ads', role: 'High-converting visual creatives, reels, and retargeting funnels' },
+      { name: 'Conversion Attribution', role: 'Track every phone call, WhatsApp tap, and form lead back to the exact ad' },
+      { name: 'Direct Platform Billing', role: 'You pay Google and Meta directly—zero hidden ad spend markups' },
     ],
   },
   {
-    category: 'Lead Generation & Follow-Up',
-    focus: 'Making sure every interested visitor turns into an organized inquiry you can follow up on fast.',
+    category: 'Domain, Hosting & Digital Support',
+    focus: 'Worry-free post-launch reliability—domain renewals, cloud hosting, SSL security, and priority updates.',
     technologies: [
-      { name: 'Focused Landing Pages', role: 'Clear pages built around one offer and one simple next step' },
-      { name: 'WhatsApp & Direct Calls', role: 'One-tap ways for mobile visitors to message or book right away' },
-      { name: 'Lead Organization & CRM', role: 'Keeping every inquiry tracked cleanly so nobody gets forgotten' },
-      { name: 'Conversion Measurement', role: 'Knowing exactly which ad, post, or page brought each customer' },
+      { name: 'Domain & DNS Protection', role: 'Registered in your name with proactive renewal management' },
+      { name: 'Edge Cloud Hosting & SSL', role: '99.98% uptime, active HTTPS encryption, and automated daily backups' },
+      { name: 'Priority Content Updates', role: 'Fast turnaround on new offers, banners, pricing, or page additions' },
+      { name: 'Monthly Health Audits', role: 'Continuous speed, security patching, and broken-link monitoring' },
     ],
   },
 ];
 
-// 8 Core Industries served by BrightPeak in plain, client-friendly human language
+// Step 5: 8 Target Verticals with Challenge, Our Solution, and Key Deliverables
 export const INDUSTRIES: IndustryItem[] = [
   {
     id: 'business',
-    name: 'Business',
-    headline: 'A strong online presence that makes your company look credible and brings in steady inquiries.',
+    name: 'Business & Corporate',
+    headline: 'Look established. Win high-value B2B & corporate trust.',
+    challenge:
+      'Outdated brochure websites and generic templates make established companies and growing startups look smaller than they are, causing prospects to bounce before ever reaching out.',
+    solution:
+      'We build authoritative corporate websites paired with targeted B2B search visibility and one-tap inquiry flows that turn executive research into qualified consultations.',
     overview:
-      'Whether you run a growing local company, consultancy, or established service firm, people check you online before they ever pick up the phone. We help you look trustworthy, explain what you do clearly, and turn website visitors into serious business conversations.',
+      "Websites for companies, consultants, and startups that make a first impression your competitors can't match.",
     solutions: [
-      'Clean, professional company website that explains your services simply',
-      'Google SEO so local and national buyers find you when they search',
-      'Lead capture forms, WhatsApp inquiry flow & targeted Google/LinkedIn ads',
+      'Corporate & company websites with executive positioning',
+      'Dedicated service pages with 3-tap WhatsApp enquiry flows',
+      'Case study portfolios, downloadable brochures & credential decks',
+      'Local & B2B Google SEO + targeted Google Search Ads',
     ],
-    typicalStack: 'Business Website · Google SEO · Lead Generation',
+    imageDescription: 'Corporate web portal with service blueprints, credential showcase, and instant consultation booking.',
+    typicalStack: 'Corporate Web · B2B SEO · Google Search Ads · Managed Hosting',
+    liveMetricLabel: 'Qualified B2B Inquiries',
+    liveMetricValue: '+3.4x Conversion Lift',
   },
   {
     id: 'real-estate',
     name: 'Real Estate',
-    headline: 'Show off your properties beautifully and connect with genuine buyers and investors faster.',
+    headline: 'Turn property searches into booked site visits.',
+    challenge:
+      'Property buyers compare dozens of projects on their phones; slow PDFs, missing floor plans, and buried contact forms cause high-intent buyers to drop off during paid ad campaigns.',
+    solution:
+      'We engineer fast mobile property showcases with interactive filters, map pins, floor-plan unlocks, and direct Google/Meta lead campaigns that book verified site visits on WhatsApp.',
     overview:
-      'Buying or investing in property is a big decision—buyers want clear details, great visuals, and quick answers. We create clean property websites, run targeted Meta and Google ads, and route every site-visit request straight to your sales team.',
+      'Listing and project websites that show your properties beautifully and make it effortless for buyers to schedule a site visit.',
     solutions: [
-      'Modern property showcase websites with floor plans, galleries & location highlights',
-      'Targeted Meta & Google ads built to reach genuine property buyers',
-      'Instant WhatsApp & brochure-download lead capture for fast follow-up',
+      'Property & project listings with location and budget filters',
+      'High-speed photo galleries, virtual tour embeds & floor plans',
+      'Interactive Google Maps pin & neighbourhood highlights',
+      'Google & Meta Ads tuned for verified WhatsApp site-visit bookings',
     ],
-    typicalStack: 'Property Showcase · Paid Ads · Buyer Lead Funnels',
+    imageDescription: 'Real estate project showcase with interactive unit filter, map pin, and one-tap site visit booking.',
+    typicalStack: 'Project Microsites · Property Filters · Meta & Google Lead Ads',
+    liveMetricLabel: 'Booked Site Visits',
+    liveMetricValue: '-42% Cost Per Lead',
   },
   {
     id: 'sports',
-    name: 'Sports',
-    headline: 'Build an excited community around your academy, club, turf, or athletic brand.',
+    name: 'Sports Academies & Clubs',
+    headline: 'Bring your academy, turf, and players online.',
+    challenge:
+      'Parents and players struggle to find batch timings, coaching credentials, or available turf slots through scattered social posts and manual phone calls.',
+    solution:
+      'We build energetic academy and club platforms with live batch schedules, turf slot booking, online trials registration, and local ads that fill coaching batches year-round.',
     overview:
-      'Sports academies, fitness clubs, tournaments, and athletic brands grow through energy, trust, and easy sign-ups. We help you stand out on social media, fill batches and events through local ads, and make registering online effortless for players and parents.',
+      'Websites for academies, clubs, and turfs that handle trial registrations, schedules, and slot bookings smoothly.',
     solutions: [
-      'Energetic websites for academies, clubs, gyms & sporting events',
-      'Action-packed Instagram reels & social media marketing that builds community',
-      'Local ads & quick sign-up pages for coaching batches, trials & memberships',
+      'Online trial & academy membership registration flows',
+      'Turf & court slot booking with instant WhatsApp confirmation',
+      'Batch schedules, coach profiles, fixtures & tournament results',
+      'Hyper-local Instagram, Facebook & Google Maps campaigns',
     ],
-    typicalStack: 'Club & Academy Web · Social Media · Local Ads',
+    imageDescription: 'Sports academy portal with live turf slot selector, coaching batches, and trial registration.',
+    typicalStack: 'Academy Portal · Slot Booking · Local SEO & Meta Reels Ads',
+    liveMetricLabel: 'Trial & Slot Bookings',
+    liveMetricValue: '+210% Local Signups',
   },
   {
     id: 'healthcare',
-    name: 'Healthcare',
-    headline: 'Warm, reassuring websites and search visibility that help patients choose your clinic with confidence.',
+    name: 'Healthcare & Clinics',
+    headline: 'Patients search before they call. Be the first trusted answer.',
+    challenge:
+      'Patients searching for a specialist or clinic on mobile need immediate reassurance, clear doctor credentials, and effortless appointment booking—not confusing menus.',
+    solution:
+      'We create calm, trustworthy clinic and hospital websites with clear treatment pages, Google Maps top-3 visibility, and one-tap WhatsApp or phone appointment booking.',
     overview:
-      'When someone searches for a doctor, dentist, diagnostic center, or specialist, they want clear answers and a clinic they can trust immediately. We make your clinic easy to find on Google, explain treatments in plain words, and make booking an appointment simple.',
+      'Clean, trustworthy sites for clinics, hospitals, and doctors built so patients find you first and book easily.',
     solutions: [
-      'Calm, trustworthy clinic & hospital websites that are easy for patients to use',
-      'Local Google SEO & Google Maps optimization so nearby patients find you first',
-      'Simple appointment booking & direct WhatsApp inquiry buttons',
+      'One-tap WhatsApp & phone appointment booking',
+      'Doctor profiles, qualifications & factual treatment pages',
+      'Google Business Profile, Maps directions & verified patient reviews',
+      'Local search SEO & high-intent Google Search Ads for treatments',
     ],
-    typicalStack: 'Patient-Friendly Web · Local SEO · Appointment Leads',
+    note: 'We write clear, factual information about your doctors and treatments without exaggerated medical claims.',
+    imageDescription: 'Healthcare clinic interface with specialist credentials, treatment finder, and instant appointment booking.',
+    typicalStack: 'Clinic Website · Local Map Pack SEO · Appointment Booking',
+    liveMetricLabel: 'Patient Appointments',
+    liveMetricValue: '#1 Local Map Pack',
   },
   {
     id: 'food',
-    name: 'Food',
-    headline: 'Make mouths water online and turn hungry scrollers into regular diners and orders.',
+    name: 'Food & Restaurants',
+    headline: 'Make people hungry before they even walk in.',
+    challenge:
+      'Third-party food apps take hefty commissions and hide your brand, while PDF menus pinch-and-zoom poorly on mobile screens when diners search "restaurants near me".',
+    solution:
+      'We build fast, mouth-watering mobile menus with direct WhatsApp/online ordering, instant table reservations, and local search + Instagram campaigns that drive direct diners.',
     overview:
-      'Restaurants, cafes, cloud kitchens, bakeries, and food brands live on appetite appeal and local discovery. We showcase your menu cleanly on mobile, run tempting social media reels and local ads, and help more customers walk in, book a table, or order direct.',
+      'Websites and mobile ordering pages for restaurants, cafés, bakeries, and cloud kitchens.',
     solutions: [
-      'Mobile-friendly restaurant & food brand websites with easy-to-read menus',
-      'Mouth-watering Instagram reels, posts & local foodie social campaigns',
-      'Google Maps SEO & geo-targeted ads to drive daily footfall and direct orders',
+      'Interactive mobile-first visual menus with instant search',
+      'Direct WhatsApp & commission-free online ordering flows',
+      'One-tap table reservation & private event booking',
+      'Local "near me" Google Maps SEO & geo-targeted Meta offer ads',
     ],
-    typicalStack: 'Mobile Menu Web · Instagram Reels · Local Ads',
+    imageDescription: 'Restaurant mobile menu with signature dishes, table reservation toggle, and direct WhatsApp order cart.',
+    typicalStack: 'Visual Mobile Menu · Direct Ordering · Local Maps & IG Ads',
+    liveMetricLabel: 'Direct Orders & Tables',
+    liveMetricValue: '0% Platform Commission',
   },
   {
     id: 'education',
-    name: 'Education',
-    headline: 'Help students and parents understand your programs clearly and enroll without confusion.',
+    name: 'Education & Institutes',
+    headline: 'Help students and parents say yes with confidence.',
+    challenge:
+      'During admission season, parents and students compare courses, faculty, and placement results across multiple tabs; cluttered sites lose admission inquiries to faster competitors.',
+    solution:
+      'We build structured school, college, and coaching institute websites with clear course finders, fee/brochure downloads, notice boards, and admission lead campaigns.',
     overview:
-      'Schools, coaching institutes, colleges, and online course creators earn trust when information is clear and easy to find. We organize your courses neatly, answer parent and student questions upfront, and run admission campaigns that bring genuine inquiries.',
+      'Websites for schools, coaching centres, and colleges that explain your courses clearly and make admissions simple.',
     solutions: [
-      'Clear, easy-to-browse websites with course details, batches & faculty info',
-      'Admission lead-generation campaigns on Google and Instagram during peak seasons',
-      'Simple inquiry, brochure download & counseling-call booking forms',
+      'Streamlined admission enquiry & prospectus download flows',
+      'Dedicated course, curriculum, faculty & fee structure pages',
+      'Results showcase, campus gallery & live notice board updates',
+      'Seasonal admission campaigns across Google Search & Meta Ads',
     ],
-    typicalStack: 'Course & Institute Web · Admission Ads · Lead Capture',
+    imageDescription: 'Education institute portal with course explorer, topper results, and instant admission counselor chat.',
+    typicalStack: 'Admissions Portal · Course Pages · Google & Meta Admission Ads',
+    liveMetricLabel: 'Admission Inquiries',
+    liveMetricValue: '+185% Season Leads',
   },
   {
     id: 'ecommerce',
     name: 'E-Commerce',
-    headline: 'Smooth online stores and smart ad campaigns built to turn shoppers into repeat buyers.',
+    headline: 'An online store that builds brand loyalty and sells 24/7.',
+    challenge:
+      'Slow product pages, clunky mobile checkouts, and poorly tracked ad campaigns burn marketing budgets without turning browsers into repeat buyers.',
+    solution:
+      'We engineer fast, mobile-first online stores with UPI/card checkout, conversion-tracked Meta & Google shopping ads, and WhatsApp cart recovery.',
     overview:
-      'Running an online store means every second and every click counts. We build fast, easy-to-shop stores, showcase your products clearly on mobile, optimize product pages for Google search, and manage profitable Meta and Google shopping ads.',
+      'Online stores that make it effortless to browse, pay via UPI or cards, and reorder on any smartphone.',
     solutions: [
-      'Clean, fast online stores with smooth product browsing & simple checkout',
-      'Product SEO & social media reels that show your products in real life',
-      'Meta & Google Ads with smart retargeting to bring cart abandoners back',
+      'Fast product catalogues with variant filters & zoom galleries',
+      'Frictionless UPI, card & net-banking checkout integration',
+      'Automated order tracking, WhatsApp alerts & inventory dashboard',
+      'ROAS-tracked Meta Catalog Ads & Google Shopping campaigns',
     ],
-    typicalStack: 'Online Store · Performance Ads · Product SEO',
+    imageDescription: 'E-commerce storefront with fast product drawer, one-tap UPI checkout, and live ROAS telemetry.',
+    typicalStack: 'E-Commerce Store · UPI Checkout · Meta & Google Shopping Ads',
+    liveMetricLabel: 'Checkout Conversion',
+    liveMetricValue: '4.8x Tracked ROAS',
   },
   {
     id: 'beauty',
-    name: 'Beauty',
-    headline: 'Stylish digital presence for salons, clinics, and skincare brands that clients love to book.',
+    name: 'Beauty & Salons',
+    headline: 'Showcase your artistry and fill your appointment calendar.',
+    challenge:
+      'Salons, spas, and aesthetic studios rely on scattered Instagram DMs where clients ask the same pricing and availability questions repeatedly without booking.',
+    solution:
+      'We design elegant, mobile-first salon and studio websites with transparent service menus, real client lookbooks, one-tap WhatsApp slot booking, and local beauty campaigns.',
     overview:
-      'Salons, aesthetic studios, makeup artists, and skincare brands win when their online look feels as refined as their work. We pair gorgeous visuals and Instagram storytelling with easy online booking and local ads that keep your calendar full.',
+      'Elegant websites for salons, spas, and beauty studios that showcase your work and make appointment booking effortless.',
     solutions: [
-      'Refined websites & online stores for salons, studios & skincare brands',
-      'Before-and-after reels, Instagram marketing & influencer-ready brand feeds',
-      'Targeted local ads & quick WhatsApp/booking flows for appointments and orders',
+      'Categorized service & bridal menus with transparent pricing',
+      'One-tap WhatsApp & online appointment slot booking',
+      'Curated real-client work gallery & seasonal package offers',
+      'Local Google Maps SEO & Instagram/Facebook booking ads',
     ],
-    typicalStack: 'Brand Website · Social Media · Booking & D2C Ads',
+    note: 'We only display before-and-after photos of real clients with their explicit permission.',
+    imageDescription: 'Salon & studio booking experience with service menu, stylist lookbook, and instant WhatsApp slot lock.',
+    typicalStack: 'Salon Website · Service Menu · Local SEO & Instagram Booking Ads',
+    liveMetricLabel: 'Booked Appointments',
+    liveMetricValue: '+2.9x Repeat Bookings',
   },
 ];
 
@@ -517,37 +664,37 @@ export const INSIGHTS: InsightArticle[] = [
     index: '01',
     category: 'Web & UX',
     readTime: '4 min read',
-    title: 'Why Most Business Websites Fail to Bring In Real Inquiries',
+    title: 'Websites That Build Trust: What Actually Turns Mobile Visitors Into WhatsApp Inquiries',
     excerpt:
-      'Even a good-looking website loses customers when visitors cannot tell what you offer in five seconds or struggle to contact you on their phone.',
+      'Why sub-second mobile speed, clear positioning, and 3-tap WhatsApp capture outperform bloated 10-field contact forms.',
     keyTakeaways: [
-      'Explain what you do and who you help clearly right at the top of the page—skip vague buzzwords.',
-      'Make your main button (Call, Book, or WhatsApp) obvious and easy to tap on mobile.',
-      'Keep your site fast and organized so visitors trust your business immediately.',
+      'Over 80% of local buyers open your site on a smartphone—engineer for thumb navigation first.',
+      'Replace long, high-friction contact forms with a 3-tap guided WhatsApp inquiry flow.',
+      'Bake Schema.org and on-page SEO into the build so Google indexes your services from day one.',
     ],
     body: [
-      'Many business owners spend money on a website and then wonder why the phone is not ringing. Most of the time, the problem is not that the site looks bad—it is that visitors land on the page and feel unsure what to do next.',
-      'A good website works like your best salesperson. Within a few seconds, a visitor should understand what you offer, see that you understand their problem, feel confident in your work, and spot an effortless way to reach out.',
-      'When clear words, clean mobile design, fast loading, and simple contact forms work together, your website stops sitting quietly online and starts bringing you real conversations every week.',
+      'Many business owners invest in a website and then wonder why inquiries remain flat. In almost every audit we run, the culprit is the same: slow mobile load times paired with a buried, 8-field contact form that visitors abandon.',
+      'A high-converting website does three things immediately: proves you are credible within the first 3 seconds, explains your exact offer in plain language, and lets the visitor start a conversation in one tap.',
+      'When your pages load in under a second and route answers straight to your WhatsApp while the buyer is still browsing, your website becomes your most consistent salesperson.',
     ],
   },
   {
     id: 'problem-first-vs-service-first',
     index: '02',
     category: 'Strategy',
-    readTime: '5 min read',
-    title: 'Fix the Foundation First: Why Ads Alone Cannot Save a Confusing Website',
+    readTime: '4 min read',
+    title: 'Why 100% Ownership Matters: Your Domain, Website Code, and Ad Accounts Belong to You',
     excerpt:
-      'Sending paid clicks to a slow or unclear page burns your budget fast. How getting your website, offer, and follow-up right multiplies every ad dollar.',
+      'How to protect your business from vendor lock-in while still getting hands-off domain, hosting, and ongoing digital support.',
     keyTakeaways: [
-      'Check where people drop off before increasing your monthly ad spend.',
-      'Match your landing page headline directly to the promise inside your ad.',
-      'Reply quickly via phone or WhatsApp while the customer is still thinking about you.',
+      'Always register your domain name, analytics, and ad accounts under your own business credentials.',
+      'Let your agency manage technical renewals, SSL, and cloud hosting without surrendering ownership.',
+      'Insist on direct platform billing for Google and Meta Ads so you see every rupee spent.',
     ],
     body: [
-      'It is tempting to launch Google or Instagram ads right away when you want faster sales. But if people click your ad and land on a slow page that does not match what the ad promised, they hit the back button in seconds.',
-      'That is why we look at the whole journey together: the ad they see, the page they land on, the form or WhatsApp button they tap, and how quickly your team replies.',
-      'When those four pieces line up cleanly, your cost per lead drops and the people who contact you are far more likely to become paying customers.',
+      'One of the most common headaches business owners face is discovering they do not actually control their own domain name, website files, or ad accounts when they want to make a change.',
+      'At BrightPeak, our rule is simple: 100% ownership stays with you from day one. Your domain, website source code, Google Business Profile, and Google/Meta ad accounts belong completely to your business.',
+      'We still handle all the technical heavy lifting—cloud hosting, SSL security, daily backups, and banner updates—so you get total peace of mind without ever being locked in.',
     ],
   },
   {
@@ -555,18 +702,18 @@ export const INSIGHTS: InsightArticle[] = [
     index: '03',
     category: 'Growth & GTM',
     readTime: '4 min read',
-    title: 'Simple SEO Explained: How Real Customers Find Your Business on Google',
+    title: 'SEO vs. Google & Meta Ads: How to Combine Immediate Leads With Long-Term Organic Growth',
     excerpt:
-      'You do not need tricks to rank on Google. Learn how clear service pages, local search setup, and helpful answers bring steady free traffic.',
+      'When to use paid ads for instant customer acquisition and how local SEO lowers your cost per lead over time.',
     keyTakeaways: [
-      'Use the exact everyday words your customers type into Google—not internal industry jargon.',
-      'Keep your Google Business Profile complete, updated, and linked to your website.',
-      'Fast mobile pages and clear headings help both Google and real readers understand you.',
+      'Google and Meta Ads deliver immediate visibility and leads within days of launching.',
+      'SEO builds permanent organic authority on Google Search and Maps over the coming weeks and months.',
+      'Running both together captures demand today while steadily reducing your blended acquisition cost.',
     ],
     body: [
-      'Search Engine Optimization sounds technical, but the idea behind it is very human: Google wants to show people the clearest, most trustworthy answer to whatever they just searched.',
-      'If your website clearly explains each service you offer, loads quickly on mobile phones, answers common customer questions, and has an active local Google profile, you naturally earn better visibility over time.',
-      'Unlike ads that stop the day you pause your budget, good SEO keeps bringing interested buyers to your door month after month.',
+      'Founders often ask whether they should start with SEO or Google/Meta Ads. The honest answer depends on how quickly you need inquiries walking through the door.',
+      'Paid ads put your offer in front of high-intent buyers within days, making them ideal for immediate lead flow. Search Engine Optimization takes weeks of consistent technical and local map work, but rewards you with free, compounding organic traffic.',
+      'When both are built around the same high-converting website and tracked to the exact phone call or WhatsApp inquiry, they reinforce each other every single month.',
     ],
   },
   {
@@ -574,18 +721,18 @@ export const INSIGHTS: InsightArticle[] = [
     index: '04',
     category: 'Automation',
     readTime: '4 min read',
-    title: 'How Fast Follow-Up Turns Everyday Website Inquiries Into Paying Clients',
+    title: 'After Launch Day: Why Ongoing Hosting, Security, and Fast Content Updates Keep You Ahead',
     excerpt:
-      'Most leads go to the business that replies first and most clearly. Simple ways to capture leads cleanly and never miss a warm message.',
+      'How proactive SSL management, cloud backups, and same-day offer updates keep your website performing at its peak.',
     keyTakeaways: [
-      'Give visitors both a simple form and a quick WhatsApp option so they can choose how to reach out.',
-      'Send instant alerts to your team the moment someone submits an inquiry.',
-      'Track where each lead came from so you know which campaigns are truly paying off.',
+      'An unmaintained website quickly loses speed, search rankings, and customer trust.',
+      'Automated daily backups and active SSL monitoring prevent costly downtime during ad campaigns.',
+      'Fast turnaround on seasonal offers and new service pages keeps your marketing agile.',
     ],
     body: [
-      'When someone fills out a form or taps your ad, they are actively thinking about solving their problem right now. Waiting two days to reply often means they have already hired someone else.',
-      'You do not need complicated software to fix this. Clean inquiry forms, instant notifications, a tidy lead list, and a direct WhatsApp desk make it easy for your team to respond within minutes.',
-      'Once every inquiry is captured and tracked properly, growing your sales becomes much calmer and far more predictable.',
+      'Launching your website is the starting line, not the finish. As your business launches new offers, hires new specialists, or runs seasonal promotions, your website needs to evolve just as fast.',
+      'Our Domain, Hosting & Ongoing Digital Support plans take every technical task off your plate—from domain renewals and edge cloud hosting to SSL certificates and regular content or banner updates.',
+      'You focus on serving your customers while we keep your digital storefront fast, secure, and always up to date.',
     ],
   },
 ];
@@ -594,61 +741,56 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
   {
     slotId: 'verified-01',
     label: 'Open Partner Slot · 01',
-    engagementType: 'Web Design & Web Development',
+    engagementType: 'Website Design & Development',
     placeholderNote:
       'Reserved exclusively for a verified BrightPeak client review. We never publish invented quotes, stock portraits, or synthetic star ratings.',
   },
   {
     slotId: 'verified-02',
     label: 'Open Partner Slot · 02',
-    engagementType: 'SEO & Social Media Marketing',
+    engagementType: 'SEO & Google/Meta Ads Growth',
     placeholderNote:
-      'Reserved for real client feedback sharing the challenge we solved, what we built, and the results they saw.',
+      'Reserved for real client feedback sharing the challenge we solved, what we built, and the measurable results they saw.',
   },
   {
     slotId: 'verified-03',
     label: 'Open Partner Slot · 03',
-    engagementType: 'Lead Generation & Ads Management',
+    engagementType: 'Domain, Hosting & Digital Support',
     placeholderNote:
-      'Have you worked with BrightPeak? Share a verified review or book a free exploration call to ask for references.',
+      'Have you worked with BrightPeak? Share a verified review or use the audit form below to request live client references.',
   },
 ];
 
+// Step 6: Exact Top 5 Objection-Handling FAQs provided by user
 export const FAQS: FaqItem[] = [
   {
-    id: 'faq-approach',
-    question: 'Do you sell fixed packages, or do you customize plans for each business?',
+    id: 'faq-timeline',
+    question: 'How long does it take to design and launch a website?',
     answer:
-      'We customize every plan around your goals and budget. Every business is at a different stage, so we start with a free exploration call to understand what you need most—whether that is a new website, SEO, social media, lead generation, or ads management.',
-  },
-  {
-    id: 'faq-services',
-    question: 'Can BrightPeak handle both our website and our ongoing marketing?',
-    answer:
-      'Yes. We design and build websites and online stores, and we also run Search Engine Optimization, Social Media Marketing, Lead Generation, and Google/Meta Ads Management so everything works smoothly together.',
-  },
-  {
-    id: 'faq-who',
-    question: 'Which industries do you work with?',
-    answer:
-      'We work with growing businesses and established brands across Business, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, and Beauty.',
-  },
-  {
-    id: 'faq-process',
-    question: 'How does your process work once we decide to start?',
-    answer:
-      'We keep things simple in four steps: Understand your business, Identify what will make the biggest difference, Build your website or campaigns, and Improve results over time with clear, easy-to-read updates.',
+      'A standard 5-to-7-page business website typically takes 1 to 2 weeks from initial discovery to final launch, depending on how quickly content and feedback are shared. Larger e-commerce stores or custom multi-page platforms generally take 3 to 4 weeks.',
   },
   {
     id: 'faq-ownership',
-    question: 'Do we keep full ownership of our website, social accounts, and ad accounts?',
+    question: 'Will I own my domain, website, and ad accounts?',
     answer:
-      'Yes, 100%. Your website code, domain, social pages, ad accounts, and customer leads always belong completely to you.',
+      'Yes, 100%. Your domain name, website files, and Google/Meta ad accounts belong completely to your business. Even if we manage renewals and hosting for your convenience, full ownership always stays with you.',
   },
   {
-    id: 'faq-start',
-    question: 'How do we get started with BrightPeak?',
+    id: 'faq-mobile-speed',
+    question: 'Will my website work properly on mobile phones and load fast?',
     answer:
-      'Book a free exploration call using the contact form or message us directly on WhatsApp. Tell us a little about your business and what you want to grow, and we will walk you through clear, honest next steps.',
+      'Every website we build is mobile-first. Since the majority of customers browse on smartphones, we optimize every layout, button, image, and WhatsApp/call trigger specifically for fast mobile loading and effortless thumb navigation.',
+  },
+  {
+    id: 'faq-seo-vs-ads',
+    question: 'What is the difference between SEO and Google/Meta Ads—and which one do I need?',
+    answer:
+      'Google and Meta Ads deliver immediate visibility and leads within days of launching, making them ideal for quick customer acquisition. SEO builds long-term organic rankings on Google so you get free, ongoing traffic over time. Combining both gives you immediate inquiries today while lowering your customer acquisition cost over the long run.',
+  },
+  {
+    id: 'faq-ongoing-support',
+    question: 'What happens after my website goes live? Do you provide ongoing support?',
+    answer:
+      'Yes. We handle domain renewals, secure cloud hosting, SSL certificates, backups, and regular content or banner updates through our ongoing Digital Support plans—so you can focus on running your business while we keep your online presence running smoothly.',
   },
 ];

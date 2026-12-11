@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, EASE_REVEAL } from '../animations/gsapSetup';
 
@@ -14,7 +14,8 @@ interface ScrollRevealTextProps {
 
 /**
  * Editorial word-level scroll typography animation.
- * Preserves full DOM text accessibility while choreographing crisp compositor-only word motion.
+ * Preserves real whitespace characters between words so browsers wrap lines naturally on all screen sizes
+ * and copy-paste always includes spaces.
  */
 export function ScrollRevealText({
   text,
@@ -69,18 +70,20 @@ export function ScrollRevealText({
   );
 
   return (
-    <div ref={containerRef} className="scroll-3d-wrap">
-      <Tag id={id} className={className} aria-label={text}>
+    <div ref={containerRef} className="scroll-3d-wrap max-w-full">
+      <Tag id={id} className={`break-words ${className}`} aria-label={text}>
         {words.map((word, idx) => (
-          <span
-            key={`${word}-${idx}`}
-            aria-hidden="true"
-            className={`inline-block align-bottom ${
-              mode === 'reveal' ? 'overflow-hidden pb-[0.08em] -mb-[0.08em]' : ''
-            } ${idx < words.length - 1 ? 'mr-[0.26em]' : ''}`}
-          >
-            <span className="srt-word inline-block origin-bottom">{word}</span>
-          </span>
+          <Fragment key={`${word}-${idx}`}>
+            <span
+              aria-hidden="true"
+              className={`inline-block align-bottom ${
+                mode === 'reveal' ? 'overflow-hidden pb-[0.08em] -mb-[0.08em]' : ''
+              }`}
+            >
+              <span className="srt-word inline-block origin-bottom">{word}</span>
+            </span>
+            {idx < words.length - 1 ? ' ' : ''}
+          </Fragment>
         ))}
       </Tag>
     </div>

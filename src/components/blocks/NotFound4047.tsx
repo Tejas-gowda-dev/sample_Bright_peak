@@ -43,7 +43,7 @@ const QUICK_LINKS: { label: string; route: NavTarget; options?: NavigateOptions 
   {
     label: 'SEO',
     route: '/services',
-    options: { service: 'Search Engine Optimization' },
+    options: { service: 'SEO' },
   },
   { label: 'About BrightPeak', route: '/about' },
   { label: 'Quick WhatsApp Quote', route: '#quick-inquiry' },
@@ -56,16 +56,16 @@ const CORE_PAGES: SearchIndexEntry[] = [
     category: 'Page',
     description: 'BrightPeak overview, services, industries, and how we work with clients.',
     route: '/',
-    keywords: 'home start overview brightpeak agency web design seo social media leads ads',
+    keywords: 'home start overview brightpeak agency web design social media content analytics seo ads',
   },
   {
     id: 'page-services',
-    label: 'Services — Web Design, SEO, Social Media, Leads & Ads',
+    label: 'Services — Web Design, Social Media, Content, Analytics, SEO & Ads',
     category: 'Page',
-    description: 'Clear breakdown of our five core services built to bring real customers to your business.',
+    description: 'Clear breakdown of our six services built to turn visitors into enquiries, orders, and bookings.',
     route: '/services',
     keywords:
-      'services web design development seo search engine optimization social media marketing lead generation ads management',
+      'services web design development social media marketing content creation analytics tracking seo ads management kannada english',
   },
   {
     id: 'page-about',

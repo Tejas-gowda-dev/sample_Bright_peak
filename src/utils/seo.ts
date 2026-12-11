@@ -18,9 +18,9 @@ export interface RouteSeoMeta {
 
 export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/': {
-    title: 'BrightPeak – Web Design, SEO, Social Media, Lead Generation & Ads',
+    title: 'BrightPeak – Web Design, Social Media, Content, Analytics, SEO & Ads',
     description:
-      'BrightPeak helps businesses grow online with clear, fast websites, Google SEO, social media marketing, lead generation, and managed ad campaigns.',
+      'BrightPeak builds fast mobile-friendly websites in English and Kannada, runs social media and content creation, sets up analytics tracking, and manages local SEO and Google/Meta ads.',
     path: '/',
     breadcrumbLabel: 'Home',
     ogType: 'website',
@@ -28,17 +28,25 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/about': {
     title: 'About BrightPeak – Honest Web Design & Digital Growth Partner',
     description:
-      'Learn how BrightPeak works with businesses in plain language to build websites, improve Google rankings, grow social media, and bring in steady inquiries.',
+      'Learn how BrightPeak works with businesses in plain language to build websites, create Kannada and English content, track enquiries, and grow through SEO and ads.',
     path: '/about',
     breadcrumbLabel: 'About',
     ogType: 'website',
   },
   '/services': {
-    title: 'Services – Web Design & Development, SEO, Social Media, Leads & Ads',
+    title: 'Services – Web Design, Social Media, Content, Analytics, SEO & Ads',
     description:
-      'Explore BrightPeak services across Web Design & Web Development, Search Engine Optimization, Social Media Marketing, Lead Generation, and Ads Management.',
+      'Explore BrightPeak services across Web Design & Web Development, Social Media Marketing, Content Creation, Analytics & Tracking, SEO, and Ads Management.',
     path: '/services',
     breadcrumbLabel: 'Services',
+    ogType: 'website',
+  },
+  '/industries': {
+    title: 'Industries We Serve – Tailored Websites & Digital Growth for 8 Core Industries',
+    description:
+      'Explore how BrightPeak builds high-converting websites, local SEO, and Google/Meta ad systems for Business & Corporate, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, and Beauty.',
+    path: '/industries',
+    breadcrumbLabel: 'Industries',
     ogType: 'website',
   },
   '/insights': {
@@ -127,12 +135,13 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
       email: BRAND.email,
       image: ogImageUrl,
       description:
-        'Digital partner helping businesses grow online with Web Design & Web Development, Search Engine Optimization, Social Media Marketing, Lead Generation, and Ads Management.',
+        'Digital partner helping businesses grow online with Web Design & Web Development, Social Media Marketing, Content Creation, Analytics & Tracking, SEO, and Ads Management.',
       knowsAbout: [
         'Web Design & Web Development',
-        'Search Engine Optimization (SEO)',
         'Social Media Marketing',
-        'Lead Generation',
+        'Content Creation (Kannada & English)',
+        'Analytics & Tracking',
+        'Search Engine Optimization (SEO)',
         'Ads Management (Google & Meta Ads)',
       ],
       serviceType: SERVICES.map((s) => s.title),

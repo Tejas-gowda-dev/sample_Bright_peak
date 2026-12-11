@@ -16,8 +16,10 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { CapabilityDrawer } from './components/CapabilityDrawer';
 import { CookieSettingsModal } from './components/CookieSettingsModal';
 import { ContactCtaSection } from './components/sections/ContactCtaSection';
+import { BuildYourNextProjectSection } from './components/sections/BuildYourNextProjectSection';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
+import { IndustriesPage } from './pages/IndustriesPage';
 import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { InsightsPage } from './pages/InsightsPage';
@@ -71,7 +73,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* 01 – Persistent Floating Navigation */}
+      {/* Persistent Floating Navigation */}
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
@@ -94,6 +96,14 @@ export default function App() {
         {route === '/services' && (
           <ServicesPage
             initialService={preselectedService}
+            onNavigate={navigate}
+            reducedMotion={reducedMotion}
+          />
+        )}
+
+        {route === '/industries' && (
+          <IndustriesPage
+            initialIndustry={preselectedIndustry}
             onNavigate={navigate}
             reducedMotion={reducedMotion}
           />
@@ -132,7 +142,7 @@ export default function App() {
           />
         )}
 
-        {/* Persistent 3-Step WhatsApp Inquiry Quiz on Every Page */}
+        {/* Persistent 3-Step WhatsApp Inquiry Quiz */}
         {route !== '/404' && (
           <ContactCtaSection
             initialService={preselectedService}
@@ -140,6 +150,11 @@ export default function App() {
             currentRoute={route}
             reducedMotion={reducedMotion}
           />
+        )}
+
+        {/* Conversion Banner ("Ready to Turn Your Website Into Your Best Salesperson?") Directly Above Footer */}
+        {route !== '/404' && (
+          <BuildYourNextProjectSection onNavigate={navigate} reducedMotion={reducedMotion} />
         )}
       </main>
 

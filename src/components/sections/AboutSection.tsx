@@ -1,41 +1,63 @@
 import { useRef } from 'react';
-import { ArrowRight, Compass, Layers, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Gauge,
+  Layers,
+  Lock,
+  ShieldCheck,
+  TrendingUp,
+  Zap,
+} from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap, EASE_PEAK } from '../../animations/gsapSetup';
-import { BRAND, type RoutePath } from '../../data/siteData';
+import { BRAND, type NavTarget } from '../../data/siteData';
 import { EditorialImage } from '../EditorialImage';
 import { AnimatedIcon3D } from '../AnimatedIcon3D';
 import { ScrollRevealText } from '../ScrollRevealText';
+import { GlassButton } from '../ui/GlassButton';
 
 interface AboutSectionProps {
-  onNavigate: (to: RoutePath) => void;
+  onNavigate: (to: NavTarget) => void;
   reducedMotion: boolean;
 }
 
-const STUDIO_PILLARS = [
+const CREDIBILITY_MATRIX = [
   {
     index: '01.',
-    title: 'Problem-First Thinking',
+    metric: '100% Yours',
+    title: 'Complete Client Ownership',
     detail:
-      'We diagnose the operational, positioning, or conversion bottlenecks holding your business back before prescribing tools or builds.',
-    icon: Compass,
+      'Your domain name, website source code, and Google/Meta ad accounts are registered in your business name from day one—never locked in.',
+    icon: ShieldCheck,
     delay: 0,
   },
   {
     index: '02.',
-    title: 'Connected Digital Systems',
+    metric: '95–99+ Score',
+    title: 'Mobile-First Speed Engineering',
     detail:
-      'Your website, UI/UX design, branding, SEO/AEO visibility, CRM pipeline, and automation are engineered to work as one asset.',
-    icon: Layers,
-    delay: 1.0,
+      'Engineered for smartphones first with sub-second page loads, clean Schema.org markup, and thumb-friendly WhatsApp & call actions.',
+    icon: Gauge,
+    delay: 0.6,
   },
   {
     index: '03.',
-    title: 'Tailored, Never Cookie-Cutter',
+    metric: '4-in-1 System',
+    title: 'Full-Stack Web + Growth Expertise',
     detail:
-      'No rigid fixed packages—every engagement is scoped cleanly around your current stage, industry realities, and growth goals.',
-    icon: SlidersHorizontal,
-    delay: 2.0,
+      'Website design, Google SEO, paid Google/Meta ads, and managed hosting/support working as one accountable engine under one roof.',
+    icon: Layers,
+    delay: 1.2,
+  },
+  {
+    index: '04.',
+    metric: '0% Markup',
+    title: 'Transparent Ad Spend & Direct Leads',
+    detail:
+      'You pay Google and Meta directly from your own ad accounts while every click is tracked to real phone calls and WhatsApp inquiries.',
+    icon: TrendingUp,
+    delay: 1.8,
   },
 ];
 
@@ -46,42 +68,18 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
     () => {
       if (reducedMotion || !sectionRef.current) return;
 
-      gsap.from('.about-pillar-card', {
-        y: 42,
-        rotateX: 10,
+      gsap.from('.about-cred-card', {
+        y: 36,
+        rotateX: 8,
         opacity: 0,
-        duration: 0.78,
-        stagger: 0.12,
+        duration: 0.72,
+        stagger: 0.1,
         ease: EASE_PEAK,
         clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: '.about-pillars-deck',
+          trigger: '.about-cred-grid',
           start: 'top 82%',
           once: true,
-        },
-      });
-
-      gsap.from('.about-image-frame', {
-        clipPath: 'inset(12% 0% 12% 0%)',
-        scale: 1.04,
-        duration: 1.0,
-        ease: EASE_PEAK,
-        clearProps: 'clipPath,transform',
-        scrollTrigger: {
-          trigger: '.about-image-frame',
-          start: 'top 84%',
-          once: true,
-        },
-      });
-
-      gsap.to('.about-parallax-img', {
-        yPercent: -6,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.about-image-frame',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
         },
       });
     },
@@ -93,82 +91,119 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
       id="about-brightpeak"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="bg-white text-[#011E25] py-24 sm:py-32 border-b border-[#DCE8E4]"
+      className="scroll-mt-28 bg-white text-[#011E25] py-24 sm:py-32 border-b border-[#DCE8E4]"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Top Editorial Scroll-Scrubbed Illuminating Manifesto */}
-        <div className="max-w-4xl pb-14 sm:pb-16 border-b border-[#DCE8E4]">
-          <p className="text-xs font-medium text-[#02998D] mb-4">01. About BrightPeak</p>
+        {/* Centered Agency Story Header: "One Partner for Your Entire Digital Presence" */}
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12 border-b border-[#DCE8E4]">
+          <p className="text-xs sm:text-sm font-semibold text-[#02998D] mb-3">
+            06. About &amp; Trust · Why Businesses Choose BrightPeak
+          </p>
           <ScrollRevealText
             id="about-heading"
             as="h2"
-            mode="scrub"
+            mode="reveal"
             reducedMotion={reducedMotion}
-            text="Businesses don’t stall from a lack of services—disconnected websites, unclear positioning, and broken systems hold them back."
-            className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.15] text-[#011E25]"
+            text="One Partner for Your Entire Digital Presence."
+            className="font-[Sora] text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.028em] leading-[1.15] text-[#011E25]"
           />
-          <p className="mt-6 text-[15px] sm:text-base leading-[1.7] text-[#607471] max-w-2xl">
-            BrightPeak unites website design and development, brand positioning, strategy, RevOps,
-            and practical automation under one roof—turning your digital presence into an active
-            business and sales engine.
+          <p className="mt-4 text-sm sm:text-base leading-[1.7] text-[#526865] max-w-2xl">
+            Most businesses waste time and budget coordinating between a web developer who does not
+            understand marketing, an SEO freelancer who cannot fix site speed, and an ad agency
+            sending paid traffic to slow pages. BrightPeak brings everything under one accountable
+            roof—so your website, search rankings, paid ads, and ongoing support pull in the same
+            direction.
           </p>
         </div>
 
-        {/* Bottom Asymmetric Reversed Split: Architectural Studio Visual + 3D Scroll Pillar Cards */}
+        {/* Visual Credibility Block (Highlighting Full-Stack & Growth Expertise) + Studio Showcase */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="about-image-frame reveal-mask relative flex-1 rounded-2xl overflow-hidden border border-[#DCE8E4]">
-              <div className="about-parallax-img h-full w-full">
-                <EditorialImage
-                  src={BRAND.studioImage}
-                  alt="BrightPeak minimalist creative technology studio interior with dark teal steel windows and pale concrete walls"
-                  aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full"
-                  fallbackTitle="BrightPeak Studio Architecture"
-                />
+          {/* Left Column: Visual Credibility Block & Studio Architecture */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div className="relative flex-1 rounded-[24px] overflow-hidden border border-[#DCE8E4] bg-[#F2F8F6] min-h-[260px]">
+              <EditorialImage
+                src={BRAND.studioImage}
+                alt="BrightPeak Web Development and Digital Growth Studio"
+                aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full"
+                fallbackTitle="BrightPeak Digital Growth Studio"
+              />
+              {/* Measured Scrim Overlay with Full-Stack + Growth Credibility Readout */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#011E25]/95 via-[#011E25]/70 to-transparent p-6 text-white">
+                <p className="font-mono text-[11px] font-semibold text-[#38D3C4]">
+                  FULL-STACK &amp; GROWTH CREDIBILITY
+                </p>
+                <p className="mt-1 font-[Sora] text-lg font-semibold leading-snug">
+                  Design + Engineering + SEO + Paid Ads + Managed Support
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#DCE8E4]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-[#38D3C4]" />
+                    <span>100% Ownership</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-[#38D3C4]" />
+                    <span>1–2 Week Launch</span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <span className="text-xs text-[#607471]">
-                BrightPeak · Design Systems · 3D WebGL · Growth Architecture
-              </span>
-              <a
-                href="/about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/about');
-                }}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#011E25] hover:text-[#02998D] whitespace-nowrap shrink-0 transition-colors"
+            <div className="rounded-2xl bg-[#F2F8F6] border border-[#DCE8E4] p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
+                  Want to see how we audit your current site?
+                </p>
+                <p className="text-xs text-[#526865] mt-0.5">
+                  Free speed, SEO, and conversion check—no obligation.
+                </p>
+              </div>
+              <GlassButton
+                tone="teal"
+                size="sm"
+                onClick={() => onNavigate('#quick-inquiry')}
               >
-                <span>Read Our Philosophy</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+                <span>Request Audit</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </GlassButton>
             </div>
           </div>
 
-          <div className="about-pillars-deck scroll-3d-wrap lg:col-span-6 flex flex-col justify-between gap-5">
-            {STUDIO_PILLARS.map((pillar) => (
+          {/* Right Column: 4-Card Visual Credibility Matrix */}
+          <div className="about-cred-grid scroll-3d-wrap lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {CREDIBILITY_MATRIX.map((item) => (
               <article
-                key={pillar.title}
-                className="about-pillar-card group flex items-start gap-5 rounded-2xl bg-white border border-[#DCE8E4] hover:border-[#02998D] p-6 sm:p-7 transition-colors duration-200"
+                key={item.title}
+                className="about-cred-card group rounded-2xl bg-white border border-[#DCE8E4] hover:border-[#02998D] p-6 flex flex-col justify-between transition-colors duration-200"
               >
-                <AnimatedIcon3D
-                  icon={pillar.icon}
-                  theme="light"
-                  size="md"
-                  floatDelay={pillar.delay}
-                  reducedMotion={reducedMotion}
-                />
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-[Sora] text-xs font-semibold tabular-nums text-[#02998D]">
-                      {pillar.index}
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <AnimatedIcon3D
+                      icon={item.icon}
+                      theme="teal"
+                      size="sm"
+                      floatDelay={item.delay}
+                      reducedMotion={reducedMotion}
+                    />
+                    <span className="font-mono text-xs font-semibold text-[#02998D] bg-[#F2F8F6] border border-[#DCE8E4] px-2.5 py-1 rounded-lg tabular-nums">
+                      {item.metric}
                     </span>
-                    <h3 className="font-[Sora] text-lg font-semibold tracking-tight text-[#011E25] group-hover:text-[#02998D] transition-colors">
-                      {pillar.title}
+                  </div>
+
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-xs font-semibold text-[#02998D] tabular-nums">
+                      {item.index}
+                    </span>
+                    <h3 className="font-[Sora] text-lg font-semibold text-[#011E25]">
+                      {item.title}
                     </h3>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#607471]">{pillar.detail}</p>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#526865]">{item.detail}</p>
+                </div>
+
+                <div className="mt-5 pt-3.5 border-t border-[#DCE8E4] flex items-center gap-2 text-xs font-medium text-[#011E25]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#02998D] shrink-0" />
+                  <span>Included in every BrightPeak engagement</span>
                 </div>
               </article>
             ))}
