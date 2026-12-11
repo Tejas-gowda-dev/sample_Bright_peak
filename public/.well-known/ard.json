@@ -1,0 +1,31 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "BrightPeak – Web & Digital Solutions",
+    "identifier": "brightpeak.co.in"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:brightpeak.co.in:docs:llms-index",
+      "displayName": "BrightPeak AI Knowledge Index",
+      "type": "text/markdown",
+      "url": "https://brightpeak.co.in/llms.txt",
+      "representativeQueries": [
+        "What web development and SEO services does BrightPeak offer?",
+        "How does BrightPeak build websites and growth systems for businesses?",
+        "How can I contact BrightPeak or book a strategy call?"
+      ]
+    },
+    {
+      "identifier": "urn:air:brightpeak.co.in:docs:services-catalog",
+      "displayName": "BrightPeak Services & Deliverables Reference",
+      "type": "text/html",
+      "url": "https://brightpeak.co.in/services",
+      "representativeQueries": [
+        "List BrightPeak web design, SEO, and Google Ads services",
+        "Does BrightPeak build bilingual English and Kannada websites?",
+        "What industries does BrightPeak serve?"
+      ]
+    }
+  ]
+}

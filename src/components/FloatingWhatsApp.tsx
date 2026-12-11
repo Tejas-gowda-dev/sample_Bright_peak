@@ -87,17 +87,21 @@ export function FloatingWhatsApp({
         </div>
       )}
 
-      {/* Sticky Floating Waterline Liquid-Glass WhatsApp & Quick-Call Bar */}
+      {/* Sticky Floating Waterline Liquid-Glass Call & WhatsApp Bar */}
       <div className="inline-flex items-center gap-2 rounded-full bg-white/30 backdrop-blur-xl p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),inset_0_0_0_1px_rgba(255,255,255,0.52),0_14px_34px_-12px_rgba(1,30,37,0.32)]">
         <GlassButton
           as="a"
           tone="water"
           size="sm"
           href={BRAND.phoneHref}
-          aria-label={`Quick Call ${BRAND.phoneDisplay}`}
+          aria-label={`Call ${BRAND.phoneDisplay}`}
         >
-          <PhoneCall className="w-3.5 h-3.5 text-[#02998D] shrink-0" />
-          <span>Quick Call</span>
+          <PhoneCall
+            className={`w-3.5 h-3.5 text-[#02998D] shrink-0 ${
+              reducedMotion ? '' : 'icon-ring-motion'
+            }`}
+          />
+          <span>Call</span>
         </GlassButton>
 
         <GlassButton
@@ -106,7 +110,7 @@ export function FloatingWhatsApp({
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="brightpeak-whatsapp-quiz-panel"
-          aria-label={open ? 'Close quick inquiry quiz' : 'Open quick WhatsApp inquiry'}
+          aria-label={open ? 'Close WhatsApp inquiry' : 'Open WhatsApp inquiry'}
         >
           {open ? (
             <>
@@ -115,8 +119,12 @@ export function FloatingWhatsApp({
             </>
           ) : (
             <>
-              <WhatsAppGlyph className="w-4 h-4 shrink-0" />
-              <span className="whitespace-nowrap">WhatsApp Audit</span>
+              <WhatsAppGlyph
+                className={`w-4 h-4 shrink-0 ${
+                  reducedMotion ? '' : 'icon-ring-motion-delayed'
+                }`}
+              />
+              <span className="whitespace-nowrap">WhatsApp</span>
             </>
           )}
         </GlassButton>

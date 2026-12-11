@@ -99,6 +99,45 @@ async function createServer() {
     res.send(xml);
   });
 
+  // Agentic Resource Discovery (ARD v0.91) Manifest
+  app.get('/.well-known/ard.json', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    const manifest = {
+      specVersion: '0.91',
+      host: {
+        displayName: BRAND.fullTitle,
+        identifier: 'brightpeak.co.in',
+      },
+      entries: [
+        {
+          identifier: 'urn:air:brightpeak.co.in:docs:llms-index',
+          displayName: 'BrightPeak AI Knowledge Index',
+          type: 'text/markdown',
+          url: `${baseUrl}/llms.txt`,
+          representativeQueries: [
+            'What web development and SEO services does BrightPeak offer?',
+            'How does BrightPeak build websites and growth systems for businesses?',
+            'How can I contact BrightPeak or book a strategy call?',
+          ],
+        },
+        {
+          identifier: 'urn:air:brightpeak.co.in:docs:services-catalog',
+          displayName: 'BrightPeak Services & Deliverables Reference',
+          type: 'text/html',
+          url: `${baseUrl}/services`,
+          representativeQueries: [
+            'List BrightPeak web design, SEO, and Google Ads services',
+            'Does BrightPeak build bilingual English and Kannada websites?',
+            'What industries does BrightPeak serve?',
+          ],
+        },
+      ],
+    };
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.send(JSON.stringify(manifest, null, 2));
+  });
+
   // Technical SEO & GEO: Robots.txt welcoming Search & Generative AI Crawlers
   app.get('/robots.txt', (req, res) => {
     const baseUrl = getBaseUrl(req);
@@ -129,6 +168,7 @@ async function createServer() {
       'Allow: /',
       '',
       `Sitemap: ${baseUrl}/sitemap.xml`,
+      `Agentmap: ${baseUrl}/.well-known/ard.json`,
       `# LLMs.txt AI Index: ${baseUrl}/llms.txt`,
       `# Full AI Reference: ${baseUrl}/llms-full.txt`,
     ].join('\n');

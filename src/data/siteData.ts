@@ -129,7 +129,7 @@ export const BRAND = {
   phoneHref: 'tel:+919845019482',
   whatsappNumber: '15550194820',
   whatsappDisplay: 'Direct WhatsApp Desk',
-  studioImage: '/src/assets/images/studio_architecture_1796412667790.jpg',
+  studioImage: '/src/assets/images/studio_architecture_1796412667790.webp',
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -312,7 +312,7 @@ export const CAPABILITY_PREVIEWS: CapabilityPreview[] = [
     scopeLabel: 'Capability Preview · Website Design & Development',
     summary:
       'A high-trust, sub-second business website engineered to convert smartphone and desktop visitors into instant WhatsApp inquiries and phone bookings.',
-    image: '/src/assets/images/preview_web_platform_1796412668442.jpg',
+    image: '/src/assets/images/preview_web_platform_1796412668442.webp',
     imageAlt: 'Laptop and phone showing a clean, modern business website',
     architectureOverview:
       'Shows how BrightPeak builds mobile-first websites with custom brand design, 99/100 PageSpeed performance, Schema.org SEO foundations, and 3-tap WhatsApp lead capture.',
@@ -333,7 +333,7 @@ export const CAPABILITY_PREVIEWS: CapabilityPreview[] = [
     scopeLabel: 'Capability Preview · Search Engine Optimization (SEO)',
     summary:
       'City and industry keyword architecture paired with on-page technical SEO and Google Business Profile optimization so nearby customers find you first.',
-    image: '/src/assets/images/preview_spatial_3d_1796412668867.jpg',
+    image: '/src/assets/images/preview_spatial_3d_1796412668867.webp',
     imageAlt: 'Search results and local map pin visibility',
     architectureOverview:
       'Demonstrates how BrightPeak improves your website pages, local map presence, and Core Web Vitals speed so your organic rankings compound steadily.',
@@ -354,7 +354,7 @@ export const CAPABILITY_PREVIEWS: CapabilityPreview[] = [
     scopeLabel: 'Capability Preview · Google Ads & Meta Ads',
     summary:
       'High-intent Google Search ads combined with thumb-stopping Instagram and Facebook campaigns tracked directly to phone calls and WhatsApp leads.',
-    image: '/src/assets/images/preview_commerce_editorial_1796412669050.jpg',
+    image: '/src/assets/images/preview_commerce_editorial_1796412669050.webp',
     imageAlt: 'Smartphone social feed and rising ad campaign growth',
     architectureOverview:
       'Demonstrates how BrightPeak structures 100% client-owned Google and Meta ad accounts, conversion pixels, and weekly budget tuning to lower your cost per lead.',
@@ -375,7 +375,7 @@ export const CAPABILITY_PREVIEWS: CapabilityPreview[] = [
     scopeLabel: 'Capability Preview · Domain, Hosting & Digital Support',
     summary:
       'Zero-downtime cloud CDN hosting, active SSL security, automated daily backups, and priority content or banner updates managed under one roof.',
-    image: '/src/assets/images/preview_design_system_1796412670736.jpg',
+    image: '/src/assets/images/preview_design_system_1796412670736.webp',
     imageAlt: 'Clean cloud infrastructure and uptime dashboard on a laptop screen',
     architectureOverview:
       'Demonstrates how BrightPeak protects your domain renewals, SSL certificates, daily backups, and ongoing website updates while full ownership stays in your name.',

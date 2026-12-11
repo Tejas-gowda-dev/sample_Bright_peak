@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { BRAND, type NavTarget } from '../../data/siteData';
-import { buildDirectWhatsAppHref, openExternalLinkSafely } from '../../utils/contact';
-import { WhatsAppGlyph } from '../QuickWhatsAppQuiz';
-import { GlassButton } from '../ui/GlassButton';
 
 interface ScrollVideoSectionProps {
-  onNavigate: (to: NavTarget, options?: { service?: string }) => void;
   reducedMotion: boolean;
 }
 
@@ -15,12 +9,13 @@ interface VideoScene {
   start: number;
   end: number;
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  isMantra?: boolean;
 }
 
-const DESKTOP_VIDEO_SRC = '/assets/aistudio/scroll-animation-clean-1080p_bcc65af5.mp4';
+const DESKTOP_VIDEO_SRC = '/assets/aistudio/scroll-animation-desktop.mp4';
 const MOBILE_VIDEO_SRC = '/assets/aistudio/scroll-animation-mobile.mp4';
-const VIDEO_POSTER = '/assets/aistudio/scroll-animation-poster.jpg';
+const VIDEO_POSTER = '/assets/aistudio/scroll-animation-poster.webp';
 
 function isCompactOrTouchDevice() {
   if (typeof window === 'undefined') return false;
@@ -34,50 +29,25 @@ const VIDEO_SCENES: VideoScene[] = [
   {
     id: 'foundation',
     start: 0.0,
-    end: 0.17,
+    end: 0.34,
     title: 'Websites That Build Trust and Bring Customers',
     subtitle:
       'Every project begins by mapping your market, search demand, and customer intent into one connected digital foundation.',
   },
   {
-    id: 'interfaces',
-    start: 0.17,
-    end: 0.36,
-    title: 'Sharp Mobile-First Interfaces Crafted for Your Brand',
-    subtitle:
-      'Custom web and mobile experiences assemble around your business so visitors trust you immediately on every screen.',
-  },
-  {
-    id: 'engineering',
-    start: 0.36,
-    end: 0.54,
-    title: 'Clean Engineering and Fast Cloud Architecture',
-    subtitle:
-      'Under the surface, structured code, technical SEO, and high-speed hosting keep every page responsive and reliable.',
-  },
-  {
-    id: 'conversion',
-    start: 0.54,
-    end: 0.70,
-    title: 'Seamless Storefronts and Direct Lead Capture',
-    subtitle:
-      'Product showcases, booking flows, and instant WhatsApp and call actions turn browsing visitors into real inquiries.',
-  },
-  {
     id: 'growth',
-    start: 0.70,
-    end: 0.86,
+    start: 0.34,
+    end: 0.68,
     title: 'Search Visibility and Performance Ads That Scale',
     subtitle:
       'Google SEO, Google Search Ads, and Meta campaigns drive measurable traffic and compounding customer growth.',
   },
   {
-    id: 'ownership',
-    start: 0.86,
+    id: 'mantra',
+    start: 0.68,
     end: 1.01,
-    title: 'One Unified Growth Engine Owned Completely by You',
-    subtitle:
-      'Your domain, website, analytics, and ad accounts lock together into one continuous system with full client ownership.',
+    title: 'BUILD | GROW | ACHIEVE',
+    isMantra: true,
   },
 ];
 
@@ -86,43 +56,47 @@ function clamp(v: number, min: number, max: number) {
 }
 
 /**
- * Calculates smooth scene opacity and vertical offset based on normalized scroll progress (0..1)
- * so titles appear and transition seamlessly scene by scene.
+ * Strictly disjoint scene motion: every scene fades out completely BEFORE its
+ * boundary and the next scene fades in strictly AFTER its boundary, guaranteeing
+ * zero overlapping words at any scroll position.
  */
 function getSceneMotion(progress: number, scene: VideoScene, index: number, total: number) {
   const span = scene.end - scene.start;
-  const fadeInWindow = index === 0 ? 0.01 : Math.min(0.045, span * 0.28);
-  const fadeOutWindow = index === total - 1 ? 0.01 : Math.min(0.045, span * 0.28);
+  const gap = 0.01;
+  const fadeWindow = Math.min(0.032, (span - gap * 2) * 0.25);
 
-  if (progress < scene.start - fadeInWindow || progress > scene.end + fadeOutWindow) {
-    return { opacity: 0, translateY: 20, active: false };
+  const inStart = index === 0 ? scene.start : scene.start + gap;
+  const outEnd = index === total - 1 ? scene.end : scene.end - gap;
+
+  if (progress < inStart || progress >= outEnd) {
+    return { opacity: 0, translateY: 0, visible: false, active: false };
   }
 
   let opacity = 1;
   let translateY = 0;
 
-  if (index > 0 && progress < scene.start + fadeInWindow) {
-    const t = clamp((progress - (scene.start - fadeInWindow)) / (fadeInWindow * 2), 0, 1);
+  if (index > 0 && progress < inStart + fadeWindow) {
+    const t = clamp((progress - inStart) / fadeWindow, 0, 1);
     const eased = t * t * (3 - 2 * t);
     opacity = eased;
-    translateY = (1 - eased) * 18;
-  } else if (index < total - 1 && progress > scene.end - fadeOutWindow) {
-    const t = clamp((scene.end + fadeOutWindow - progress) / (fadeOutWindow * 2), 0, 1);
+    translateY = (1 - eased) * 14;
+  } else if (index < total - 1 && progress > outEnd - fadeWindow) {
+    const t = clamp((outEnd - progress) / fadeWindow, 0, 1);
     const eased = t * t * (3 - 2 * t);
     opacity = eased;
-    translateY = (1 - eased) * -14;
+    translateY = (1 - eased) * -10;
   }
 
+  const visible = opacity > 0.001;
   const active = progress >= scene.start && progress < scene.end;
-  return { opacity, translateY, active };
+  return { opacity, translateY, visible, active };
 }
 
-export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSectionProps) {
+export function ScrollVideoSection({ reducedMotion }: ScrollVideoSectionProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const initialSrc = isCompactOrTouchDevice() ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
-  const [videoUrl, setVideoUrl] = useState<string>(initialSrc);
+  const [videoUrl, setVideoUrl] = useState<string | undefined>(undefined);
   const [progress, setProgress] = useState<number>(0);
   const [isReady, setIsReady] = useState<boolean>(false);
 
@@ -133,35 +107,62 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
   const rafRef = useRef<number>(0);
   const isCompactRef = useRef<boolean>(isCompactOrTouchDevice());
 
-  // Preload the appropriate MP4 into an in-memory Blob URL so frame seeking has zero network latency
+  // Defer video network download until first user interaction (scroll/touch/pointer) or idle
+  // so initial LCP paints instantly from the 18KB WebP poster with zero enormous initial payload.
   useEffect(() => {
     const sourceUrl = isCompactOrTouchDevice() ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
     isCompactRef.current = sourceUrl === MOBILE_VIDEO_SRC;
-    setVideoUrl(sourceUrl);
 
     let revoked = false;
+    let started = false;
     let objectUrl: string | null = null;
     const controller = new AbortController();
 
-    fetch(sourceUrl, { signal: controller.signal })
-      .then((res) => {
-        const contentType = res.headers.get('content-type') || '';
-        if (!res.ok || !contentType.toLowerCase().startsWith('video/')) {
-          return Promise.reject(new Error('Video asset unavailable'));
-        }
-        return res.blob();
-      })
-      .then((blob) => {
-        if (revoked) return;
-        objectUrl = URL.createObjectURL(blob);
-        setVideoUrl(objectUrl);
-      })
-      .catch(() => {
-        // Keep direct source fallback if fetch is aborted or asset is missing
-      });
+    const loadVideoOnce = () => {
+      if (started || revoked) return;
+      started = true;
+      window.removeEventListener('scroll', loadVideoOnce);
+      window.removeEventListener('wheel', loadVideoOnce);
+      window.removeEventListener('touchstart', loadVideoOnce);
+      window.removeEventListener('pointerdown', loadVideoOnce);
+      window.removeEventListener('keydown', loadVideoOnce);
+
+      fetch(sourceUrl, { signal: controller.signal })
+        .then((res) => {
+          const contentType = res.headers.get('content-type') || '';
+          if (!res.ok || !contentType.toLowerCase().startsWith('video/')) {
+            return Promise.reject(new Error('Video asset unavailable'));
+          }
+          return res.blob();
+        })
+        .then((blob) => {
+          if (revoked) return;
+          objectUrl = URL.createObjectURL(blob);
+          setVideoUrl(objectUrl);
+        })
+        .catch(() => {
+          if (!revoked) {
+            setVideoUrl(sourceUrl);
+          }
+        });
+    };
+
+    window.addEventListener('scroll', loadVideoOnce, { passive: true });
+    window.addEventListener('wheel', loadVideoOnce, { passive: true });
+    window.addEventListener('touchstart', loadVideoOnce, { passive: true });
+    window.addEventListener('pointerdown', loadVideoOnce, { passive: true });
+    window.addEventListener('keydown', loadVideoOnce, { passive: true });
+
+    const idleTimer = window.setTimeout(loadVideoOnce, 3600);
 
     return () => {
       revoked = true;
+      window.clearTimeout(idleTimer);
+      window.removeEventListener('scroll', loadVideoOnce);
+      window.removeEventListener('wheel', loadVideoOnce);
+      window.removeEventListener('touchstart', loadVideoOnce);
+      window.removeEventListener('pointerdown', loadVideoOnce);
+      window.removeEventListener('keydown', loadVideoOnce);
       controller.abort();
       if (objectUrl) {
         URL.revokeObjectURL(objectUrl);
@@ -259,11 +260,12 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
       }
     };
 
-    updateScrollTarget();
+    const initialMeasureRaf = window.requestAnimationFrame(updateScrollTarget);
     window.addEventListener('scroll', updateScrollTarget, { passive: true });
     window.addEventListener('resize', updateScrollTarget, { passive: true });
 
     return () => {
+      window.cancelAnimationFrame(initialMeasureRaf);
       window.removeEventListener('scroll', updateScrollTarget);
       window.removeEventListener('resize', updateScrollTarget);
       if (rafRef.current) {
@@ -293,14 +295,6 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
     setIsReady(true);
   };
 
-  const handleDirectWhatsApp = () => {
-    const href = buildDirectWhatsAppHref(
-      BRAND.whatsappNumber,
-      "Hi! I'd like to schedule a Free Website & Growth Audit for my business."
-    );
-    openExternalLinkSafely(href);
-  };
-
   return (
     <section
       id="scroll-story"
@@ -308,25 +302,37 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
       ref={containerRef}
       className="relative w-full h-[260vh] sm:h-[300vh] lg:h-[420vh] bg-[#CBDCD7] text-[#011E25]"
     >
-      {/* Sticky Full-Viewport Stage with Tight Mobile/Tablet Grouping & Full Desktop Stage */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-center lg:justify-between gap-4 sm:gap-6 lg:gap-0 pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-0 lg:pb-0 bg-[#CBDCD7]">
-        {/* Pulled-Back 16:9 Scroll Video Stage */}
-        <div className="pointer-events-none relative lg:absolute lg:inset-0 flex-none lg:flex-1 flex items-center justify-center overflow-hidden">
-          <div className="relative aspect-video w-[min(104vw,calc(40dvh*16/9))] sm:w-[min(86vw,calc(44dvh*16/9))] lg:w-[min(82vw,calc(82dvh*16/9),1220px)] lg:translate-x-[5%] lg:-translate-y-[2%] overflow-hidden shrink-0">
-            <video
-              ref={videoRef}
-              src={videoUrl}
-              poster={VIDEO_POSTER}
-              muted
-              playsInline
-              preload="auto"
-              onLoadedMetadata={syncInitialVideoFrame}
-              onLoadedData={syncInitialVideoFrame}
-              onCanPlay={() => setIsReady(true)}
-              className={`w-full h-full object-contain transition-opacity duration-500 ${
-                isReady ? 'opacity-100' : 'opacity-95'
-              }`}
+      {/* Sticky Full-Viewport Stage: Dedicated Video Zone Above, Dedicated Typography Zone Below */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-between gap-3 sm:gap-4 pt-20 pb-20 sm:pt-24 sm:pb-20 lg:pt-24 lg:pb-12 bg-[#CBDCD7]">
+        {/* Pulled-Back Centered 16:9 Scroll Video Stage */}
+        <div className="pointer-events-none flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden px-2 sm:px-6 lg:px-10">
+          <div className="relative aspect-video w-[min(98vw,calc(54dvh*16/9))] sm:w-[min(86vw,calc(56dvh*16/9))] lg:w-[min(78vw,calc(62dvh*16/9),1120px)] max-h-full overflow-hidden shrink-0">
+            {/* Instant 18KB WebP LCP Hero Visual */}
+            <img
+              src={VIDEO_POSTER}
+              alt=""
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-contain"
             />
+            {videoUrl && (
+              <video
+                ref={videoRef}
+                src={videoUrl}
+                muted
+                playsInline
+                preload="auto"
+                onLoadedMetadata={syncInitialVideoFrame}
+                onLoadedData={syncInitialVideoFrame}
+                onCanPlay={() => setIsReady(true)}
+                className={`relative w-full h-full object-contain transition-opacity duration-300 ${
+                  isReady ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
             {/* Soft Inset Studio Edge Feathering into Solid #CBDCD7 Canvas */}
             <div
               aria-hidden="true"
@@ -335,11 +341,11 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
           </div>
         </div>
 
-        {/* Scene-by-Scene Typography: Snugly Below Video on Mobile/Tablet, Lower-Left Margin on Desktop */}
-        <div className="relative z-10 shrink-0 lg:flex-1 lg:min-h-0 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:pt-24 lg:pb-14 flex items-start lg:items-end">
-          <div className="relative w-full max-w-lg min-h-[220px] sm:min-h-[210px] lg:min-h-[220px]">
+        {/* Dedicated Full-Width Scene-by-Scene Typography Strictly Below Video (Zero Overlap) */}
+        <div className="relative z-10 shrink-0 w-full px-5 sm:px-8 lg:px-12 flex items-center justify-center">
+          <div className="relative w-full min-h-[124px] sm:min-h-[116px] lg:min-h-[108px] flex items-center justify-center">
             {VIDEO_SCENES.map((scene, idx) => {
-              const { opacity, translateY, active } = getSceneMotion(
+              const { opacity, translateY, visible, active } = getSceneMotion(
                 progress,
                 scene,
                 idx,
@@ -350,70 +356,54 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
                 <div
                   key={scene.id}
                   aria-hidden={!active}
-                  className={`absolute inset-x-0 top-0 lg:top-auto lg:bottom-0 flex flex-col text-left ${
-                    active ? 'pointer-events-auto' : 'pointer-events-none'
+                  className={`absolute inset-0 w-full flex flex-col items-center justify-center text-center ${
+                    visible ? 'pointer-events-auto' : 'pointer-events-none'
                   }`}
                   style={{
                     opacity,
-                    transform: `translate3d(0, ${translateY.toFixed(1)}px, 0)`,
+                    visibility: visible ? 'visible' : 'hidden',
+                    transform: reducedMotion
+                      ? 'none'
+                      : `translate3d(0, ${translateY.toFixed(1)}px, 0)`,
                     willChange: 'transform, opacity',
                   }}
                 >
-                  {idx === 0 ? (
-                    <h1
-                      className="font-[Sora] text-2xl sm:text-4xl lg:text-[40px] font-semibold tracking-normal leading-[1.14] text-[#011E25]"
-                      style={{ textShadow: '0 2px 18px rgba(203, 220, 215, 0.94)' }}
-                    >
-                      {scene.title}
-                    </h1>
-                  ) : (
-                    <h2
-                      className="font-[Sora] text-2xl sm:text-3xl lg:text-[36px] font-semibold tracking-normal leading-[1.15] text-[#011E25]"
-                      style={{ textShadow: '0 2px 18px rgba(203, 220, 215, 0.94)' }}
-                    >
-                      {scene.title}
+                  {scene.isMantra ? (
+                    <h2 className="w-full font-[Sora] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] leading-tight text-[#011E25]">
+                      <span>BUILD</span>
+                      <span aria-hidden="true" className="font-normal text-[#02998D]">
+                        |
+                      </span>
+                      <span>GROW</span>
+                      <span aria-hidden="true" className="font-normal text-[#02998D]">
+                        |
+                      </span>
+                      <span>ACHIEVE</span>
                     </h2>
-                  )}
+                  ) : (
+                    <>
+                      {idx === 0 ? (
+                        <h1 className="w-full font-[Sora] text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-normal leading-[1.16] text-[#011E25]">
+                          {scene.title}
+                        </h1>
+                      ) : (
+                        <h2 className="w-full font-[Sora] text-2xl sm:text-3xl lg:text-[36px] font-semibold tracking-normal leading-[1.16] text-[#011E25]">
+                          {scene.title}
+                        </h2>
+                      )}
 
-                  <p
-                    className="mt-3 text-sm sm:text-base leading-relaxed text-[#011E25]/85 max-w-md font-medium"
-                    style={{ textShadow: '0 1px 14px rgba(203, 220, 215, 0.96)' }}
-                  >
-                    {scene.subtitle}
-                  </p>
-
-                  {(idx === 0 || idx === VIDEO_SCENES.length - 1) && (
-                    <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                      <GlassButton
-                        as="a"
-                        tone="teal"
-                        size="md"
-                        href="#quick-inquiry"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate('#quick-inquiry');
-                        }}
-                      >
-                        <span>Get a Free Website and Growth Audit</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </GlassButton>
-
-                      <GlassButton
-                        tone="water"
-                        size="md"
-                        onClick={handleDirectWhatsApp}
-                      >
-                        <WhatsAppGlyph className="w-4 h-4 text-[#02998D] shrink-0" />
-                        <span>Chat on WhatsApp</span>
-                      </GlassButton>
-                    </div>
+                      {scene.subtitle && (
+                        <p className="mt-2.5 sm:mt-3 w-full text-sm sm:text-base leading-relaxed text-[#011E25]/85 font-medium">
+                          {scene.subtitle}
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
               );
             })}
           </div>
         </div>
-
       </div>
     </section>
   );

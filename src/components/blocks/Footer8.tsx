@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import studioArchitectureImg from '../../assets/images/studio_architecture_1796412667790.jpg';
+import studioArchitectureImg from '../../assets/images/studio_architecture_1796412667790.webp';
 import { BRAND, INDUSTRIES, SERVICES, type NavTarget } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
 import {

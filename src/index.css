@@ -333,6 +333,47 @@
   }
 }
 
+@keyframes icon-ring-kf {
+  0%,
+  56%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  60% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+  65% {
+    transform: rotate(16deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(13deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(-9deg) scale(1.04);
+  }
+  85% {
+    transform: rotate(7deg) scale(1.02);
+  }
+  90% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.icon-ring-motion {
+  transform-origin: center;
+  animation: icon-ring-kf 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.icon-ring-motion-delayed {
+  transform-origin: center;
+  animation: icon-ring-kf 2.6s ease-in-out 0.35s infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -346,7 +387,9 @@
   .icon3d-float,
   .radar-sweep-arm,
   .radar-blip,
-  .glass-water-ripple {
+  .glass-water-ripple,
+  .icon-ring-motion,
+  .icon-ring-motion-delayed {
     animation: none !important;
     transform: none !important;
   }

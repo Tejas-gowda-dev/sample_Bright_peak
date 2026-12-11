@@ -543,21 +543,39 @@ export function LiquidNavbar({
     s.raf = requestAnimationFrame(tick);
   }, [draw, step]);
 
-  /* ---- layout ---- */
+  /* ---- layout (reads strictly batched before writes to avoid forced reflow) ---- */
   const measure = React.useCallback(() => {
     const nav = navRef.current;
     if (!nav) return;
     const s = st.current;
     s.vertical = isVertical;
-    s.w = nav.offsetWidth;
-    s.h = nav.offsetHeight;
-    if (s.w === 0 || s.h === 0) return;
+
+    // 1. Batch all layout reads first
+    const navW = nav.offsetWidth;
+    const navH = nav.offsetHeight;
+    if (navW === 0 || navH === 0) return;
+
+    const hasActive = activeIdx >= 0 && activeIdx < items.length;
+    const el = hasActive ? itemRefs.current[activeIdx] : null;
+    const elMetrics =
+      hasActive && el
+        ? {
+            w: el.offsetWidth,
+            h: el.offsetHeight,
+            l: el.offsetLeft,
+            t: el.offsetTop,
+          }
+        : null;
+
+    // 2. Apply DOM writes after reads complete
+    s.w = navW;
+    s.h = navH;
 
     const cv = canvasRef.current;
     if (cv) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = s.w + PAD * 2;
-      const Hh = s.h + PAD * 2;
+      const W = navW + PAD * 2;
+      const Hh = navH + PAD * 2;
       if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
         cv.width = Math.round(W * dpr);
         cv.height = Math.round(Hh * dpr);
@@ -566,15 +584,13 @@ export function LiquidNavbar({
       }
     }
 
-    const hasActive = activeIdx >= 0 && activeIdx < items.length;
-    const el = hasActive ? itemRefs.current[activeIdx] : null;
-    if (!hasActive || !el) {
+    if (!elMetrics) {
       s.hasActive = false;
       s.ready = false;
       s.moving = false;
       s.split = false;
       s.sats = [];
-      s.t.y = PAD + s.h / 2;
+      s.t.y = PAD + navH / 2;
       draw();
       loop();
       return;
@@ -582,10 +598,10 @@ export function LiquidNavbar({
 
     s.hasActive = true;
     const T = s.t;
-    T.r = el.offsetHeight / 2;
-    T.q = Math.max(0, el.offsetWidth / 2 - T.r);
-    const nx = PAD + el.offsetLeft + el.offsetWidth / 2;
-    const ny = PAD + el.offsetTop + el.offsetHeight / 2;
+    T.r = elMetrics.h / 2;
+    T.q = Math.max(0, elMetrics.w / 2 - T.r);
+    const nx = PAD + elMetrics.l + elMetrics.w / 2;
+    const ny = PAD + elMetrics.t + elMetrics.h / 2;
     if (!s.ready) {
       s.a.x = s.b.x = nx;
       s.a.y = s.b.y = ny;
@@ -646,24 +662,33 @@ export function LiquidNavbar({
     };
   }, [loop, reducedMotion]);
 
-  React.useLayoutEffect(() => {
-    measure();
+  React.useEffect(() => {
+    const id = requestAnimationFrame(() => measure());
+    return () => cancelAnimationFrame(id);
   }, [measure, items.length, compact]);
 
   const measureRef = React.useRef(measure);
   measureRef.current = measure;
   React.useEffect(() => {
     let lastW = -1;
-    const ro = new ResizeObserver(() => {
-      const w = navRef.current?.offsetWidth ?? 0;
+    let rafId = 0;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0]?.contentRect?.width ?? 0);
       if (w !== lastW && w > 0) {
         lastW = w;
         st.current.ready = false;
-        measureRef.current();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          measureRef.current();
+        });
       }
     });
     if (navRef.current) ro.observe(navRef.current);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   React.useEffect(() => {

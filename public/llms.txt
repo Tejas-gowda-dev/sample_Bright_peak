@@ -1,0 +1,15 @@
+# BrightPeak – Web & Digital Solutions
+
+> Strategy. Systems. Growth. Problem-first web development, connected digital systems, SEO, social media marketing, analytics tracking, and Google/Meta ads built to bring customers.
+
+## Primary Pages
+- [Home](https://brightpeak.co.in/): Overview of BrightPeak positioning, 3D digital growth showcase, services, process, and industries.
+- [Services](https://brightpeak.co.in/services): Web Design & Development, Social Media Marketing, Content Creation, Analytics & Tracking, SEO, and Ads Management.
+- [Industries](https://brightpeak.co.in/industries): Tailored web and growth solutions across 8 core industries.
+- [About](https://brightpeak.co.in/about): Honest, problem-first digital growth partnership with full client ownership.
+- [Resources](https://brightpeak.co.in/insights): Practical playbooks on websites, SEO, and conversion.
+- [Book a Call](https://brightpeak.co.in/book-a-call): Direct strategy call and 20-second WhatsApp conversation.
+
+## Discovery & Contact
+- ARD Manifest: https://brightpeak.co.in/.well-known/ard.json
+- Email: hello@brightpeak.co.in

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { CapabilityPreview } from './data/siteData';
 import { useRouter } from './hooks/useRouter';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -13,19 +13,50 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTopButton } from './components/BackToTopButton';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { CapabilityDrawer } from './components/CapabilityDrawer';
-import { CookieSettingsModal } from './components/CookieSettingsModal';
-import { ContactCtaSection } from './components/sections/ContactCtaSection';
-import { BuildYourNextProjectSection } from './components/sections/BuildYourNextProjectSection';
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { IndustriesPage } from './pages/IndustriesPage';
-import { WorkPage } from './pages/WorkPage';
-import { AboutPage } from './pages/AboutPage';
-import { InsightsPage } from './pages/InsightsPage';
-import { BookCallPage } from './pages/BookCallPage';
-import { PrivacyPage } from './pages/PrivacyPage';
-import { NotFound4047 } from './components/blocks/NotFound4047';
+
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const IndustriesPage = lazy(() =>
+  import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage }))
+);
+const WorkPage = lazy(() =>
+  import('./pages/WorkPage').then((m) => ({ default: m.WorkPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const InsightsPage = lazy(() =>
+  import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage }))
+);
+const BookCallPage = lazy(() =>
+  import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const NotFound4047 = lazy(() =>
+  import('./components/blocks/NotFound4047').then((m) => ({ default: m.NotFound4047 }))
+);
+const ContactCtaSection = lazy(() =>
+  import('./components/sections/ContactCtaSection').then((m) => ({
+    default: m.ContactCtaSection,
+  }))
+);
+const BuildYourNextProjectSection = lazy(() =>
+  import('./components/sections/BuildYourNextProjectSection').then((m) => ({
+    default: m.BuildYourNextProjectSection,
+  }))
+);
+const CapabilityDrawer = lazy(() =>
+  import('./components/CapabilityDrawer').then((m) => ({ default: m.CapabilityDrawer }))
+);
+const CookieSettingsModal = lazy(() =>
+  import('./components/CookieSettingsModal').then((m) => ({
+    default: m.CookieSettingsModal,
+  }))
+);
 
 export default function App() {
   const {
@@ -43,7 +74,7 @@ export default function App() {
   const [cookiePreferences, setCookiePreferences] = useState<CookiePreferences | null>(null);
   const [cookieModalOpen, setCookieModalOpen] = useState<boolean>(false);
 
-  // Initialize Google Consent Mode v2 and display Cookie Settings on first visit
+  // Initialize Google Consent Mode v2 and display compact Cookie prompt after first paint
   useEffect(() => {
     const existing = initializeConsentMode();
     if (existing) {
@@ -53,7 +84,7 @@ export default function App() {
 
     const timer = window.setTimeout(() => {
       setCookieModalOpen(true);
-    }, 900);
+    }, 1800);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -94,80 +125,82 @@ export default function App() {
           />
         )}
 
-        {route === '/services' && (
-          <ServicesPage
-            initialService={preselectedService}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+        <Suspense fallback={<div className="min-h-[60vh] bg-white" aria-hidden="true" />}>
+          {route === '/services' && (
+            <ServicesPage
+              initialService={preselectedService}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {route === '/industries' && (
-          <IndustriesPage
-            initialIndustry={preselectedIndustry}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {route === '/industries' && (
+            <IndustriesPage
+              initialIndustry={preselectedIndustry}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {route === '/work' && (
-          <WorkPage
-            onSelectPreview={setSelectedPreview}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {route === '/work' && (
+            <WorkPage
+              onSelectPreview={setSelectedPreview}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {route === '/about' && (
-          <AboutPage onNavigate={navigate} reducedMotion={reducedMotion} />
-        )}
+          {route === '/about' && (
+            <AboutPage onNavigate={navigate} reducedMotion={reducedMotion} />
+          )}
 
-        {route === '/insights' && (
-          <InsightsPage onNavigate={navigate} reducedMotion={reducedMotion} />
-        )}
+          {route === '/insights' && (
+            <InsightsPage onNavigate={navigate} reducedMotion={reducedMotion} />
+          )}
 
-        {route === '/book-a-call' && (
-          <BookCallPage
-            initialService={preselectedService}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {route === '/book-a-call' && (
+            <BookCallPage
+              initialService={preselectedService}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {route === '/privacy' && (
-          <PrivacyPage
-            cookiePreferences={cookiePreferences}
-            onOpenCookieSettings={() => setCookieModalOpen(true)}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {route === '/privacy' && (
+            <PrivacyPage
+              cookiePreferences={cookiePreferences}
+              onOpenCookieSettings={() => setCookieModalOpen(true)}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {route === '/404' && (
-          <NotFound4047
-            attemptedPath={attemptedPath}
-            onNavigate={navigate}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {route === '/404' && (
+            <NotFound4047
+              attemptedPath={attemptedPath}
+              onNavigate={navigate}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {/* Persistent 3-Step WhatsApp Inquiry Quiz */}
-        {route !== '/404' && route !== '/book-a-call' && (
-          <ContactCtaSection
-            initialService={preselectedService}
-            preselectNonce={inquiryFocusNonce}
-            currentRoute={route}
-            reducedMotion={reducedMotion}
-          />
-        )}
+          {/* Persistent 3-Step WhatsApp Inquiry Quiz */}
+          {route !== '/404' && route !== '/book-a-call' && (
+            <ContactCtaSection
+              initialService={preselectedService}
+              preselectNonce={inquiryFocusNonce}
+              currentRoute={route}
+              reducedMotion={reducedMotion}
+            />
+          )}
 
-        {/* Conversion Banner ("Ready to Turn Your Website Into Your Best Salesperson?") Directly Above Footer */}
-        {route !== '/404' && route !== '/book-a-call' && (
-          <BuildYourNextProjectSection onNavigate={navigate} reducedMotion={reducedMotion} />
-        )}
+          {/* Conversion Banner Directly Above Footer */}
+          {route !== '/404' && route !== '/book-a-call' && (
+            <BuildYourNextProjectSection onNavigate={navigate} reducedMotion={reducedMotion} />
+          )}
+        </Suspense>
       </main>
 
-      {/* Footer */}
+      {/* Deferred Footer */}
       <Footer
         onNavigate={navigate}
         onScrollTop={scrollToTop}
@@ -175,27 +208,34 @@ export default function App() {
         reducedMotion={reducedMotion}
       />
 
-      {/* Interactive Capability Architecture Slide-Over */}
-      <CapabilityDrawer
-        preview={selectedPreview}
-        onClose={() => setSelectedPreview(null)}
-        onNavigate={navigate}
-      />
+      {/* Lazy Interactive Modals */}
+      {selectedPreview && (
+        <Suspense fallback={null}>
+          <CapabilityDrawer
+            preview={selectedPreview}
+            onClose={() => setSelectedPreview(null)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
 
-      {/* Privacy & Cookie Consent Manager */}
-      <CookieSettingsModal
-        open={cookieModalOpen}
-        hasSavedPreference={Boolean(cookiePreferences)}
-        savedPreferences={cookiePreferences}
-        onSave={handleSaveCookiePreferences}
-        onClose={() => setCookieModalOpen(false)}
-        onNavigate={navigate}
-      />
+      {cookieModalOpen && (
+        <Suspense fallback={null}>
+          <CookieSettingsModal
+            open={cookieModalOpen}
+            hasSavedPreference={Boolean(cookiePreferences)}
+            savedPreferences={cookiePreferences}
+            onSave={handleSaveCookiePreferences}
+            onClose={() => setCookieModalOpen(false)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
 
       {/* Smooth Back-to-Top Control */}
       <BackToTopButton visible={showBackToTop} onClick={scrollToTop} />
 
-      {/* Compact Floating 3-Step WhatsApp Quiz Trigger */}
+      {/* Compact Floating Call & WhatsApp Bar */}
       <FloatingWhatsApp
         currentRoute={route}
         preselectedService={preselectedService}
