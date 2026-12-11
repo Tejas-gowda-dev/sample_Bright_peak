@@ -26,10 +26,10 @@ export function Navbar({
   reducedMotion,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [bookSelected, setBookSelected] = useState(false);
 
   const headerInnerRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   useGSAP(
     () => {
@@ -45,7 +45,7 @@ export function Navbar({
     { scope: headerInnerRef, dependencies: [reducedMotion] }
   );
 
-  // Close mobile menu on Escape, outside click, or resize above mobile breakpoint
+  // Close mobile/tablet menu on Escape, outside click, or resize into desktop breakpoint
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -60,7 +60,7 @@ export function Navbar({
         setMobileMenuOpen(false);
       }
     };
-    const mqDesktop = window.matchMedia('(min-width: 768px)');
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
     const handleDesktopMatch = (e: MediaQueryListEvent) => {
       if (e.matches) setMobileMenuOpen(false);
     };
@@ -75,14 +75,16 @@ export function Navbar({
     };
   }, [mobileMenuOpen]);
 
-  // Reset Book a Call droplet state and close mobile menu on route change
   useEffect(() => {
-    setBookSelected(false);
-    setMobileMenuOpen(false);
-  }, [currentRoute]);
+    return () => {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   // Map current route directly onto the Waterline LiquidNavbar items
-  const routeNavIdx = useMemo(() => {
+  const activeNavIdx = useMemo(() => {
     switch (currentRoute) {
       case '/':
         return 0;
@@ -94,13 +96,12 @@ export function Navbar({
         return 3;
       case '/insights':
         return 4;
+      case '/book-a-call':
+        return 5;
       default:
         return -1;
     }
   }, [currentRoute]);
-
-  // When Book a Call is clicked, move the liquid-glass droplet directly onto index 5
-  const activeNavIdx = bookSelected ? 5 : routeNavIdx;
 
   const liquidNavItems: LiquidNavItem[] = useMemo(
     () => [
@@ -136,7 +137,7 @@ export function Navbar({
       },
       {
         label: 'Book a Call',
-        href: '#quick-inquiry',
+        href: '/book-a-call',
         icon: NimbusIcons.plane,
         fx: 'plane',
       },
@@ -144,36 +145,45 @@ export function Navbar({
     []
   );
 
-  const handleNavChange = (index: number) => {
-    setMobileMenuOpen(false);
+  const navigateByIndex = (index: number) => {
     switch (index) {
       case 0:
-        setBookSelected(false);
         onNavigate('/');
         break;
       case 1:
-        setBookSelected(false);
         onNavigate('/services');
         break;
       case 2:
-        setBookSelected(false);
         onNavigate('/industries');
         break;
       case 3:
-        setBookSelected(false);
         onNavigate('/about');
         break;
       case 4:
-        setBookSelected(false);
         onNavigate('/insights');
         break;
       case 5:
-        setBookSelected(true);
-        onNavigate('#quick-inquiry');
+        onNavigate('/book-a-call');
         break;
       default:
         break;
     }
+  };
+
+  const handleDesktopNavChange = (index: number) => {
+    setMobileMenuOpen(false);
+    navigateByIndex(index);
+  };
+
+  const handleMobileNavChange = (index: number) => {
+    navigateByIndex(index);
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    // Brief delay lets the Waterline liquid droplet glide before closing the menu
+    closeTimerRef.current = window.setTimeout(() => {
+      setMobileMenuOpen(false);
+    }, reducedMotion ? 0 : 210);
   };
 
   return (
@@ -201,7 +211,6 @@ export function Navbar({
               href="/"
               onClick={(e) => {
                 e.preventDefault();
-                setBookSelected(false);
                 setMobileMenuOpen(false);
                 onNavigate('/');
               }}
@@ -212,13 +221,14 @@ export function Navbar({
             </a>
           </div>
 
-          {/* Desktop & Tablet Standalone Waterline Liquid-Glass Navbar */}
-          <div className="hidden md:flex pointer-events-auto items-center justify-center max-w-full min-w-0">
+          {/* Desktop & Laptop Standalone Waterline Liquid-Glass Navbar */}
+          <div className="hidden lg:flex pointer-events-auto items-center justify-center max-w-full min-w-0">
             <LiquidNavbar
               items={liquidNavItems}
               active={activeNavIdx}
               currentIndex={activeNavIdx}
-              onChange={handleNavChange}
+              onChange={handleDesktopNavChange}
+              orientation="horizontal"
               tone="light"
               compact={false}
               sound={false}
@@ -230,10 +240,10 @@ export function Navbar({
           {/* Right Grid Balance Spacer on Desktop so LiquidNavbar stays dead-center */}
           <div className="hidden lg:block" aria-hidden="true" />
 
-          {/* Mobile 3-Line Liquid-Glass Menu Trigger + Dropdown Panel */}
+          {/* Tablet & Mobile 3-Line Liquid-Glass Menu Trigger + Vertical Waterline Liquid-Glass Menu */}
           <div
             ref={mobileMenuRef}
-            className="md:hidden pointer-events-auto relative flex items-center justify-end"
+            className="lg:hidden pointer-events-auto relative flex items-center justify-end"
           >
             <button
               type="button"
@@ -241,60 +251,34 @@ export function Navbar({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-liquid-glass-nav"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="waterline-btn waterline-btn-water inline-flex items-center justify-center w-11 h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/18 backdrop-blur-[12px] backdrop-saturate-[1.25] backdrop-brightness-[1.08] text-[#011E25] shadow-[inset_0_1px_1px_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(255,255,255,0.28),0_12px_32px_-14px_rgba(1,30,37,0.42),0_2px_6px_rgba(1,30,37,0.08)] hover:bg-white/30 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
             >
-              <span className="relative z-10 inline-flex items-center justify-center text-[#011E25]">
-                {mobileMenuOpen ? (
-                  <X className="w-5 h-5" strokeWidth={2} />
-                ) : (
-                  <Menu className="w-5 h-5" strokeWidth={2} />
-                )}
-              </span>
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" strokeWidth={2} />
+              ) : (
+                <Menu className="w-5 h-5" strokeWidth={2} />
+              )}
             </button>
 
-            {/* Mobile Liquid-Glass Navigation Menu */}
+            {/* Opened Menu: Exact Same Waterline WebGL Liquid-Glass Engine as Desktop */}
             {mobileMenuOpen && (
-              <nav
+              <div
                 id="mobile-liquid-glass-nav"
-                aria-label="Mobile Primary Navigation"
-                className="absolute right-0 top-[calc(100%+12px)] w-[min(300px,calc(100vw-1.5rem))] rounded-[26px] bg-white/38 backdrop-blur-2xl backdrop-saturate-[190%] border border-white/80 p-2.5 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-2px_10px_rgba(2,153,141,0.16),0_22px_54px_-16px_rgba(1,30,37,0.34)] animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
+                className="absolute right-0 top-[calc(100%+12px)] animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
               >
-                <div className="flex flex-col gap-1.5">
-                  {liquidNavItems.map((item, idx) => {
-                    const isActive = idx === activeNavIdx;
-                    const isBookCta = idx === 5;
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href ?? '#'}
-                        aria-current={isActive ? 'page' : undefined}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleNavChange(idx);
-                        }}
-                        className={`relative flex items-center gap-3 min-h-[46px] px-4 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
-                          isActive
-                            ? 'waterline-btn-water font-semibold text-[#011E25]'
-                            : isBookCta
-                              ? 'waterline-btn-teal text-white font-semibold mt-1'
-                              : 'text-[#011E25]/80 hover:text-[#011E25] hover:bg-white/45'
-                        }`}
-                      >
-                        {item.icon && (
-                          <span
-                            className={`inline-flex items-center justify-center shrink-0 ${
-                              isBookCta && !isActive ? 'text-white' : 'text-[#02998D]'
-                            }`}
-                          >
-                            {item.icon}
-                          </span>
-                        )}
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </nav>
+                <LiquidNavbar
+                  items={liquidNavItems}
+                  active={activeNavIdx}
+                  currentIndex={activeNavIdx}
+                  onChange={handleMobileNavChange}
+                  orientation="vertical"
+                  tone="light"
+                  compact={false}
+                  sound={false}
+                  reducedMotion={reducedMotion}
+                  ariaLabel="Mobile Primary Navigation"
+                />
+              </div>
             )}
           </div>
         </div>

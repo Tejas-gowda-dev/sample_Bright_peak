@@ -18,8 +18,17 @@ interface VideoScene {
   subtitle: string;
 }
 
-const VIDEO_SRC = '/assets/aistudio/scroll-animation-clean-1080p_bcc65af5.mp4';
+const DESKTOP_VIDEO_SRC = '/assets/aistudio/scroll-animation-clean-1080p_bcc65af5.mp4';
+const MOBILE_VIDEO_SRC = '/assets/aistudio/scroll-animation-mobile.mp4';
 const VIDEO_POSTER = '/assets/aistudio/scroll-animation-poster.jpg';
+
+function isCompactOrTouchDevice() {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.innerWidth < 1024 ||
+    Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+  );
+}
 
 const VIDEO_SCENES: VideoScene[] = [
   {
@@ -112,23 +121,29 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [videoUrl, setVideoUrl] = useState<string>(VIDEO_SRC);
+  const initialSrc = isCompactOrTouchDevice() ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
+  const [videoUrl, setVideoUrl] = useState<string>(initialSrc);
   const [progress, setProgress] = useState<number>(0);
   const [isReady, setIsReady] = useState<boolean>(false);
 
-  // Mutable animation refs for 60fps damped video frame scrubbing
+  // Mutable animation refs for smooth damped video frame scrubbing
   const targetProgressRef = useRef<number>(0);
   const smoothProgressRef = useRef<number>(0);
   const durationRef = useRef<number>(15);
   const rafRef = useRef<number>(0);
+  const isCompactRef = useRef<boolean>(isCompactOrTouchDevice());
 
-  // Preload the MP4 into an in-memory Blob URL so frame seeking has zero network latency
+  // Preload the appropriate MP4 into an in-memory Blob URL so frame seeking has zero network latency
   useEffect(() => {
+    const sourceUrl = isCompactOrTouchDevice() ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
+    isCompactRef.current = sourceUrl === MOBILE_VIDEO_SRC;
+    setVideoUrl(sourceUrl);
+
     let revoked = false;
     let objectUrl: string | null = null;
     const controller = new AbortController();
 
-    fetch(VIDEO_SRC, { signal: controller.signal })
+    fetch(sourceUrl, { signal: controller.signal })
       .then((res) => {
         const contentType = res.headers.get('content-type') || '';
         if (!res.ok || !contentType.toLowerCase().startsWith('video/')) {
@@ -142,7 +157,7 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
         setVideoUrl(objectUrl);
       })
       .catch(() => {
-        // Keep direct VIDEO_SRC fallback if fetch is aborted or asset is missing
+        // Keep direct source fallback if fetch is aborted or asset is missing
       });
 
     return () => {
@@ -184,27 +199,40 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
     };
   }, []);
 
-  // Measure scroll progress through the tall pinned runway and drive a continuous damped RAF loop
+  // Demand-driven scroll scrubbing loop: only runs RAF while scrolling or settling
   useEffect(() => {
+    const startLoop = () => {
+      if (rafRef.current) return;
+      rafRef.current = window.requestAnimationFrame(tick);
+    };
+
     const updateScrollTarget = () => {
+      isCompactRef.current = isCompactOrTouchDevice();
       const container = containerRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
       const scrollableDistance = Math.max(1, rect.height - window.innerHeight);
       const scrolled = clamp(-rect.top, 0, scrollableDistance);
       targetProgressRef.current = clamp(scrolled / scrollableDistance, 0, 1);
+      startLoop();
     };
 
     const tick = () => {
+      rafRef.current = 0;
       const target = targetProgressRef.current;
       const current = smoothProgressRef.current;
-      const lerpFactor = reducedMotion ? 1 : 0.14;
-      const next =
-        Math.abs(target - current) < 0.0005 ? target : current + (target - current) * lerpFactor;
+      const compact = isCompactRef.current;
+      const lerpFactor = reducedMotion ? 1 : compact ? 0.28 : 0.16;
+      const diff = target - current;
+      const next = Math.abs(diff) < 0.0008 ? target : current + diff * lerpFactor;
 
       smoothProgressRef.current = next;
-      setProgress((prev) => (Math.abs(prev - next) > 0.0015 ? next : prev));
+      const stateThreshold = compact ? 0.0035 : 0.0018;
+      setProgress((prev) =>
+        Math.abs(prev - next) > stateThreshold || next === target ? next : prev
+      );
 
+      let needsVideoSync = false;
       const video = videoRef.current;
       if (video && video.readyState >= 2) {
         const dur =
@@ -212,27 +240,36 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
             ? video.duration
             : durationRef.current;
         const desiredTime = clamp(next * dur, 0, Math.max(0, dur - 0.02));
-        if (!video.seeking && Math.abs(video.currentTime - desiredTime) > 0.012) {
-          try {
-            video.currentTime = desiredTime;
-          } catch {
-            // Ignore transient DOM readiness errors
+        const seekThreshold = compact ? 0.028 : 0.015;
+        const timeDelta = Math.abs(video.currentTime - desiredTime);
+        if (timeDelta > seekThreshold) {
+          needsVideoSync = true;
+          if (!video.seeking) {
+            try {
+              video.currentTime = desiredTime;
+            } catch {
+              // Ignore transient DOM readiness errors
+            }
           }
         }
       }
 
-      rafRef.current = window.requestAnimationFrame(tick);
+      if (Math.abs(target - next) >= 0.0008 || needsVideoSync) {
+        rafRef.current = window.requestAnimationFrame(tick);
+      }
     };
 
     updateScrollTarget();
     window.addEventListener('scroll', updateScrollTarget, { passive: true });
     window.addEventListener('resize', updateScrollTarget, { passive: true });
-    rafRef.current = window.requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener('scroll', updateScrollTarget);
       window.removeEventListener('resize', updateScrollTarget);
-      window.cancelAnimationFrame(rafRef.current);
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
     };
   }, [reducedMotion]);
 
@@ -269,14 +306,13 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
       id="scroll-story"
       aria-label="Interactive Scroll-Controlled Digital Growth Sequence"
       ref={containerRef}
-      className="relative w-full bg-[#CBDCD7] text-[#011E25]"
-      style={{ height: '460vh' }}
+      className="relative w-full h-[260vh] sm:h-[300vh] lg:h-[420vh] bg-[#CBDCD7] text-[#011E25]"
     >
-      {/* Sticky Full-Viewport Stage with Pulled-Back, Uncropped 16:9 Scroll Video */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#CBDCD7]">
-        {/* Pulled-Back 1080p Scroll Video Stage (No Zoom-Cropping on Mobile/Tablet, Seamless Edge Blend on Desktop) */}
-        <div className="pointer-events-none relative lg:absolute lg:inset-0 flex-1 flex items-center justify-center pt-16 sm:pt-20 lg:pt-0 overflow-hidden">
-          <div className="relative aspect-video w-[min(106vw,calc(48dvh*16/9))] sm:w-[min(92vw,calc(54dvh*16/9))] lg:w-[min(82vw,calc(82dvh*16/9),1220px)] lg:translate-x-[5%] lg:-translate-y-[2%] overflow-hidden shrink-0">
+      {/* Sticky Full-Viewport Stage with Tight Mobile/Tablet Grouping & Full Desktop Stage */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-center lg:justify-between gap-4 sm:gap-6 lg:gap-0 pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-0 lg:pb-0 bg-[#CBDCD7]">
+        {/* Pulled-Back 16:9 Scroll Video Stage */}
+        <div className="pointer-events-none relative lg:absolute lg:inset-0 flex-none lg:flex-1 flex items-center justify-center overflow-hidden">
+          <div className="relative aspect-video w-[min(104vw,calc(40dvh*16/9))] sm:w-[min(86vw,calc(44dvh*16/9))] lg:w-[min(82vw,calc(82dvh*16/9),1220px)] lg:translate-x-[5%] lg:-translate-y-[2%] overflow-hidden shrink-0">
             <video
               ref={videoRef}
               src={videoUrl}
@@ -294,14 +330,14 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
             {/* Soft Inset Studio Edge Feathering into Solid #CBDCD7 Canvas */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-[2px] shadow-[inset_0_0_40px_22px_#CBDCD7] sm:shadow-[inset_0_0_64px_34px_#CBDCD7] lg:shadow-[inset_0_0_92px_48px_#CBDCD7]"
+              className="pointer-events-none absolute -inset-[2px] shadow-[inset_0_0_36px_20px_#CBDCD7] sm:shadow-[inset_0_0_58px_32px_#CBDCD7] lg:shadow-[inset_0_0_92px_48px_#CBDCD7]"
             />
           </div>
         </div>
 
-        {/* Scene-by-Scene Typography Anchored Cleanly in Lower-Left Margin */}
-        <div className="relative z-10 shrink-0 lg:flex-1 lg:min-h-0 max-w-[1360px] w-full mx-auto px-5 sm:px-8 pt-2 lg:pt-24 pb-7 sm:pb-10 lg:pb-14 flex items-end">
-          <div className="relative w-full max-w-lg min-h-[210px] sm:min-h-[210px] lg:min-h-[220px]">
+        {/* Scene-by-Scene Typography: Snugly Below Video on Mobile/Tablet, Lower-Left Margin on Desktop */}
+        <div className="relative z-10 shrink-0 lg:flex-1 lg:min-h-0 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:pt-24 lg:pb-14 flex items-start lg:items-end">
+          <div className="relative w-full max-w-lg min-h-[220px] sm:min-h-[210px] lg:min-h-[220px]">
             {VIDEO_SCENES.map((scene, idx) => {
               const { opacity, translateY, active } = getSceneMotion(
                 progress,
@@ -314,7 +350,7 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
                 <div
                   key={scene.id}
                   aria-hidden={!active}
-                  className={`absolute inset-x-0 bottom-0 flex flex-col text-left ${
+                  className={`absolute inset-x-0 top-0 lg:top-auto lg:bottom-0 flex flex-col text-left ${
                     active ? 'pointer-events-auto' : 'pointer-events-none'
                   }`}
                   style={{

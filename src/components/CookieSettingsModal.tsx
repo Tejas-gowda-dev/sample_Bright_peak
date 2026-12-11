@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { SlidersHorizontal, X } from 'lucide-react';
 import type { RoutePath } from '../data/siteData';
 import type { CookiePreferences } from '../utils/cookieConsent';
 import { GlassButton } from './ui/GlassButton';
@@ -21,20 +21,21 @@ export function CookieSettingsModal({
   onClose,
   onNavigate,
 }: CookieSettingsModalProps) {
+  const [expanded, setExpanded] = useState<boolean>(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState<boolean>(
     savedPreferences?.analytics ?? true
   );
   const [marketingEnabled, setMarketingEnabled] = useState<boolean>(
     savedPreferences?.marketing ?? true
   );
-  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (open) {
       setAnalyticsEnabled(savedPreferences ? savedPreferences.analytics : true);
       setMarketingEnabled(savedPreferences ? savedPreferences.marketing : true);
+      setExpanded(hasSavedPreference);
     }
-  }, [open, savedPreferences]);
+  }, [open, savedPreferences, hasSavedPreference]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,41 +52,49 @@ export function CookieSettingsModal({
 
   return (
     <div
-      ref={dialogRef}
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-settings-heading"
       aria-describedby="cookie-settings-description"
-      className="fixed left-3.5 sm:left-6 bottom-3.5 sm:bottom-6 z-50 w-[min(436px,calc(100vw-1.75rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[20px] bg-[#011E25] text-[#F2F8F6] border border-[#123640] shadow-[0_24px_64px_rgba(1,30,37,0.34)] p-5 sm:p-7"
+      className="fixed left-3.5 sm:left-5 bottom-[74px] sm:bottom-5 z-50 w-[min(368px,calc(100vw-1.75rem))] rounded-[22px] bg-white/78 backdrop-blur-2xl backdrop-saturate-[185%] border border-white/85 text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.96),0_18px_46px_-14px_rgba(1,30,37,0.24)] p-4"
     >
-      {/* Header Row */}
-      <div className="flex items-start justify-between gap-4">
+      {/* Compact Header */}
+      <div className="flex items-center justify-between gap-3">
         <h2
           id="cookie-settings-heading"
-          className="font-[Sora] text-[1.45rem] sm:text-[1.6rem] font-semibold tracking-[-0.025em] leading-tight text-white"
+          className="font-[Sora] text-sm font-semibold text-[#011E25]"
         >
-          Your privacy, your choice
+          Cookie preferences
         </h2>
-        {hasSavedPreference && (
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close cookie settings"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#17404B] text-[#9BB4B1] hover:text-white hover:border-[#02998D] transition-colors shrink-0 cursor-pointer"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#28454B] hover:text-[#02998D] transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
+            <span>{expanded ? 'Less' : 'Manage'}</span>
           </button>
-        )}
+          {hasSavedPreference && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close cookie settings"
+              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#526865] hover:text-[#011E25] transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Introductory Explanation */}
+      {/* Concise Single-Sentence Explanation */}
       <p
         id="cookie-settings-description"
-        className="mt-3.5 text-[14px] leading-[1.62] text-[#C8DBD8]"
+        className="mt-1.5 text-xs leading-relaxed text-[#3D5754]"
       >
-        We use essential storage to run this site. With your permission, we&apos;d also like to use
-        analytics cookies to see how BrightPeak is used, and marketing cookies to measure our ads on
-        Google and Meta.{' '}
+        We use cookies to keep BrightPeak fast and measure visits.{' '}
         <a
           href="/privacy"
           onClick={(e) => {
@@ -93,41 +102,29 @@ export function CookieSettingsModal({
             onClose();
             onNavigate('/privacy');
           }}
-          className="text-[#38D3C4] underline underline-offset-4 hover:text-white transition-colors"
+          className="text-[#02998D] font-medium underline underline-offset-2 hover:text-[#011E25] transition-colors"
         >
-          How we use cookies
+          Privacy policy
         </a>
       </p>
 
-      {/* Category Controls */}
-      <div className="mt-5">
-        <p className="font-[Sora] text-[13.5px] font-semibold text-white mb-3">
-          Choose which cookies to allow
-        </p>
-
-        <div className="space-y-3">
-          {/* Essential */}
-          <div className="rounded-xl border border-[#17404B] bg-[#062831]/80 px-4 py-3.5 flex items-center justify-between gap-4">
-            <div className="min-w-0">
-              <p className="font-[Sora] text-[14.5px] font-semibold text-white">Essential</p>
-              <p className="mt-1 text-[13px] leading-[1.5] text-[#B4CAC7]">
-                Keep the site, exploration forms, WhatsApp routing, and this privacy choice working.
-              </p>
+      {/* Optional Expandable Toggles Only When User Clicks Manage */}
+      {expanded && (
+        <div className="mt-3 pt-3 border-t border-[#011E25]/10 space-y-2.5">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p className="font-medium text-[#011E25]">Essential</p>
+              <p className="text-[11px] text-[#526865]">Required for core site features</p>
             </div>
-            <span className="text-[13px] font-semibold text-[#38D3C4] whitespace-nowrap shrink-0">
-              Always on
-            </span>
+            <span className="text-[11px] font-semibold text-[#02998D]">Always on</span>
           </div>
 
-          {/* Analytics */}
-          <div className="rounded-xl border border-[#17404B] bg-[#062831]/80 px-4 py-3.5 flex items-center justify-between gap-4">
-            <div className="min-w-0">
-              <p id="cookie-analytics-label" className="font-[Sora] text-[14.5px] font-semibold text-white">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p id="cookie-analytics-label" className="font-medium text-[#011E25]">
                 Analytics
               </p>
-              <p className="mt-1 text-[13px] leading-[1.5] text-[#B4CAC7]">
-                Count visits and see which pages and services are most useful with Google Analytics.
-              </p>
+              <p className="text-[11px] text-[#526865]">Page performance &amp; traffic insights</p>
             </div>
             <button
               type="button"
@@ -135,29 +132,24 @@ export function CookieSettingsModal({
               aria-checked={analyticsEnabled}
               aria-labelledby="cookie-analytics-label"
               onClick={() => setAnalyticsEnabled((prev) => !prev)}
-              className={`relative inline-flex items-center w-12 h-7 rounded-full transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38D3C4] ${
-                analyticsEnabled ? 'bg-[#02998D]' : 'bg-[#173D47]'
+              className={`relative inline-flex items-center w-10 h-5.5 rounded-full transition-colors duration-200 shrink-0 cursor-pointer ${
+                analyticsEnabled ? 'bg-[#02998D]' : 'bg-[#B9CECA]'
               }`}
             >
               <span
-                className={`inline-block w-5 h-5 rounded-full transition-transform duration-200 shadow-sm ${
-                  analyticsEnabled
-                    ? 'translate-x-6 bg-[#011E25]'
-                    : 'translate-x-1 bg-[#8CA8A5]'
+                className={`inline-block w-4 h-4 rounded-full bg-white transition-transform duration-200 shadow-sm ${
+                  analyticsEnabled ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
           </div>
 
-          {/* Marketing */}
-          <div className="rounded-xl border border-[#17404B] bg-[#062831]/80 px-4 py-3.5 flex items-center justify-between gap-4">
-            <div className="min-w-0">
-              <p id="cookie-marketing-label" className="font-[Sora] text-[14.5px] font-semibold text-white">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p id="cookie-marketing-label" className="font-medium text-[#011E25]">
                 Marketing
               </p>
-              <p className="mt-1 text-[13px] leading-[1.5] text-[#B4CAC7]">
-                Measure our ads on Google and Meta and show them to businesses likely to be interested.
-              </p>
+              <p className="text-[11px] text-[#526865]">Google &amp; Meta ad measurement</p>
             </div>
             <button
               type="button"
@@ -165,50 +157,51 @@ export function CookieSettingsModal({
               aria-checked={marketingEnabled}
               aria-labelledby="cookie-marketing-label"
               onClick={() => setMarketingEnabled((prev) => !prev)}
-              className={`relative inline-flex items-center w-12 h-7 rounded-full transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38D3C4] ${
-                marketingEnabled ? 'bg-[#02998D]' : 'bg-[#173D47]'
+              className={`relative inline-flex items-center w-10 h-5.5 rounded-full transition-colors duration-200 shrink-0 cursor-pointer ${
+                marketingEnabled ? 'bg-[#02998D]' : 'bg-[#B9CECA]'
               }`}
             >
               <span
-                className={`inline-block w-5 h-5 rounded-full transition-transform duration-200 shadow-sm ${
-                  marketingEnabled
-                    ? 'translate-x-6 bg-[#011E25]'
-                    : 'translate-x-1 bg-[#8CA8A5]'
+                className={`inline-block w-4 h-4 rounded-full bg-white transition-transform duration-200 shadow-sm ${
+                  marketingEnabled ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Action Buttons Row with Frosted Glass Pills */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2">
+      {/* Clean Compact Action Row */}
+      <div className="mt-3.5 flex items-center gap-2">
         <GlassButton
-          tone="dark"
+          tone="water"
           size="sm"
           onClick={() => onSave({ analytics: false, marketing: false })}
-          className="w-full"
+          className="flex-1"
         >
-          Reject all
+          Essential only
         </GlassButton>
-        <GlassButton
-          tone="dark"
-          size="sm"
-          onClick={() =>
-            onSave({ analytics: analyticsEnabled, marketing: marketingEnabled })
-          }
-          className="w-full"
-        >
-          Save choices
-        </GlassButton>
-        <GlassButton
-          tone="teal"
-          size="sm"
-          onClick={() => onSave({ analytics: true, marketing: true })}
-          className="w-full"
-        >
-          Accept all
-        </GlassButton>
+        {expanded ? (
+          <GlassButton
+            tone="teal"
+            size="sm"
+            onClick={() =>
+              onSave({ analytics: analyticsEnabled, marketing: marketingEnabled })
+            }
+            className="flex-1"
+          >
+            Save choices
+          </GlassButton>
+        ) : (
+          <GlassButton
+            tone="teal"
+            size="sm"
+            onClick={() => onSave({ analytics: true, marketing: true })}
+            className="flex-1"
+          >
+            Accept all
+          </GlassButton>
+        )}
       </div>
     </div>
   );

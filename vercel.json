@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|api/|sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

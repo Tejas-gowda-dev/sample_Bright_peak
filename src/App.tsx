@@ -23,6 +23,7 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { InsightsPage } from './pages/InsightsPage';
+import { BookCallPage } from './pages/BookCallPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { NotFound4047 } from './components/blocks/NotFound4047';
 
@@ -125,6 +126,14 @@ export default function App() {
           <InsightsPage onNavigate={navigate} reducedMotion={reducedMotion} />
         )}
 
+        {route === '/book-a-call' && (
+          <BookCallPage
+            initialService={preselectedService}
+            onNavigate={navigate}
+            reducedMotion={reducedMotion}
+          />
+        )}
+
         {route === '/privacy' && (
           <PrivacyPage
             cookiePreferences={cookiePreferences}
@@ -143,7 +152,7 @@ export default function App() {
         )}
 
         {/* Persistent 3-Step WhatsApp Inquiry Quiz */}
-        {route !== '/404' && (
+        {route !== '/404' && route !== '/book-a-call' && (
           <ContactCtaSection
             initialService={preselectedService}
             preselectNonce={inquiryFocusNonce}
@@ -153,7 +162,7 @@ export default function App() {
         )}
 
         {/* Conversion Banner ("Ready to Turn Your Website Into Your Best Salesperson?") Directly Above Footer */}
-        {route !== '/404' && (
+        {route !== '/404' && route !== '/book-a-call' && (
           <BuildYourNextProjectSection onNavigate={navigate} reducedMotion={reducedMotion} />
         )}
       </main>

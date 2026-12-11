@@ -5,6 +5,7 @@ export type RoutePath =
   | '/industries'
   | '/insights'
   | '/work'
+  | '/book-a-call'
   | '/privacy'
   | '/404';
 export type NavTarget = RoutePath | '#quick-inquiry';

@@ -45,6 +45,8 @@ export type LiquidNavbarProps = {
   sound?: boolean;
   /** Respect external reduced-motion preference in addition to OS media query */
   reducedMotion?: boolean;
+  /** Layout direction: horizontal pill bar on desktop or vertical liquid-glass menu on tablet/mobile */
+  orientation?: 'horizontal' | 'vertical';
   /** Semantic container mode: navigation landmark or segmented tablist */
   role?: 'navigation' | 'tablist';
   ariaLabel?: string;
@@ -114,6 +116,12 @@ function buildNimbusCss(filterId: string) {
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;
   font-family:inherit;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent
 }
+.nimbus-nav[data-orientation="vertical"]{
+  flex-direction:column;align-items:stretch;gap:4px;padding:8px;border-radius:26px;min-width:248px;
+}
+.nimbus-nav[data-orientation="vertical"] .nimbus-item{
+  width:100%;justify-content:flex-start;height:46px;padding:0 18px;gap:12px;font-size:14.5px;
+}
 .nimbus-nav[data-tone="dark"]{
   --n-tint:rgba(10,18,40,.26);
   --n-fg:#F1F7FF;
@@ -136,7 +144,7 @@ function buildNimbusCss(filterId: string) {
 .nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{
-  display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width,opacity;
+  display:none;position:absolute;top:0;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width,height,opacity;
   opacity:0;transition:opacity .18s ease;
   background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.78),rgba(255,255,255,0) 55%),rgba(255,255,255,.38);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(2,153,141,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(1,30,37,.35)
@@ -191,19 +199,19 @@ function buildNimbusCss(filterId: string) {
 /* ---------- the water shader ---------- */
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FRAG = `precision highp float;
-uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;
+uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;uniform float uRad;
 uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdCap(vec2 p,vec4 B,float sy){p-=B.xy;p.y/=sy;p.x=max(abs(p.x)-B.z,0.);return(length(p)-B.w)*min(1.,sy);}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 float dropD(vec2 p){float d=1e4;for(int i=0;i<6;i++){if(uBlob[i].w>.5){d=smin(d,sdCap(p,uBlob[i],uSy[i]),13.);}}return d;}
-float pillD(vec2 p){vec2 h=uPill.zw*.5;return sdRB(p-uPill.xy-h,h,h.y);}
+float pillD(vec2 p){vec2 h=uPill.zw*.5;return sdRB(p-uPill.xy-h,h,min(uRad,min(h.x,h.y)));}
 float lens(float d,float w){float t=clamp(-d/w,0.,1.);return sqrt(1.-(1.-t)*(1.-t));}
 float waves(vec2 p){float w=0.;
  for(int i=0;i<6;i++){vec4 R=uRip[i];if(R.w>0.){float x=length(p-R.xy)-R.z*240.;w+=R.w*exp(-R.z*1.7)*sin(x*.3)*exp(-x*x/700.);}}
  vec2 m=p-uMouse.xy;w+=uMouse.z*3.6*exp(-dot(m,m)/1000.);
  w+=uAmb*(sin(p.x*.05+uTime*1.2)*.45+sin(p.x*.13-uTime*.85+p.y*.2)*.25);return w;}
-float H(vec2 p){float dp=pillD(p);return lens(dp,uPill.w*.36)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,7.,-dp);}
+float H(vec2 p){float dp=pillD(p);return lens(dp,min(uPill.z,uPill.w)*.36)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,7.,-dp);}
 float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
@@ -234,26 +242,27 @@ void main(){
  gl_FragColor=vec4(c,a);
 }`;
 
-type Body = { x: number; v: number };
+type Body = { x: number; y: number; vx: number; vy: number };
 type Sat = { x: number; y: number; vx: number; vy: number; r: number; k: number };
 type Rip = { x: number; y: number; age: number; amp: number };
 
 function makeState() {
   return {
-    a: { x: 0, v: 0 } as Body,
-    b: { x: 0, v: 0 } as Body,
+    a: { x: 0, y: 0, vx: 0, vy: 0 } as Body,
+    b: { x: 0, y: 0, vx: 0, vy: 0 } as Body,
     sy: { s: 1, v: 0 },
     lead: 0 as 0 | 1,
     lagFrom: 0,
     sats: [] as Sat[],
     rips: [] as Rip[],
-    t: { x: 0, cy: 0, q: 0, r: 20 },
+    t: { x: 0, y: 0, q: 0, r: 20 },
     q: 0,
     mouse: { x: 0, y: 0, s: 0, on: false },
     moving: false,
     split: false,
     ready: false,
     hasActive: false,
+    vertical: false,
     w: 0,
     h: 0,
     visible: true,
@@ -296,7 +305,7 @@ function initGL(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u: Record<string, WebGLUniformLocation | null> = {};
-  for (const n of ['uRes', 'uDpr', 'uTime', 'uPill', 'uBlob', 'uSy', 'uRip', 'uMouse', 'uDark', 'uAmb']) {
+  for (const n of ['uRes', 'uDpr', 'uTime', 'uPill', 'uRad', 'uBlob', 'uSy', 'uRip', 'uMouse', 'uDark', 'uAmb']) {
     u[n] = gl.getUniformLocation(p, n);
   }
   return { gl, u };
@@ -323,11 +332,13 @@ export function LiquidNavbar({
   compact,
   sound = false,
   reducedMotion = false,
+  orientation = 'horizontal',
   role = 'navigation',
   ariaLabel = 'Primary Navigation',
   className,
   style,
 }: LiquidNavbarProps) {
+  const isVertical = orientation === 'vertical';
   const reactId = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const filterId = `nimbus-refract-${reactId}`;
   const cssText = React.useMemo(() => buildNimbusCss(filterId), [filterId]);
@@ -354,7 +365,7 @@ export function LiquidNavbar({
   const draw = React.useCallback(() => {
     const s = st.current;
     const T = s.t;
-    const sep = Math.abs(s.a.x - s.b.x);
+    const sep = Math.hypot(s.a.x - s.b.x, s.a.y - s.b.y);
     const thin = Math.min(sep / (2 * (s.q + T.r) || 1), 1);
     const r = T.r * (1 - 0.3 * thin);
     if (s.glc) {
@@ -365,6 +376,7 @@ export function LiquidNavbar({
       g.uniform1f(u.uDpr, dpr);
       g.uniform1f(u.uTime, s.time);
       g.uniform4f(u.uPill, PAD, PAD, s.w, s.h);
+      g.uniform1f(u.uRad, s.vertical ? 26 : s.h * 0.5);
       const blobs = new Float32Array(24);
       const sy = new Float32Array(6).fill(1);
       if (s.hasActive) {
@@ -373,11 +385,11 @@ export function LiquidNavbar({
         blobs.set(
           [
             head.x,
-            T.cy,
+            head.y,
             s.q * (1 - 0.25 * thin),
             T.r * (1 - 0.12 * thin),
             tail.x,
-            T.cy,
+            tail.y,
             s.q * (1 - 0.8 * thin),
             T.r * (1 - 0.5 * thin),
           ],
@@ -401,11 +413,18 @@ export function LiquidNavbar({
       if (!s.hasActive) {
         dropRef.current.style.opacity = '0';
       } else {
-        const left = Math.min(s.a.x, s.b.x) - s.q - r - PAD;
-        const width = sep + 2 * (s.q + r);
+        const minX = Math.min(s.a.x, s.b.x);
+        const maxX = Math.max(s.a.x, s.b.x);
+        const minY = Math.min(s.a.y, s.b.y);
+        const maxY = Math.max(s.a.y, s.b.y);
+        const left = minX - s.q - r - PAD;
+        const top = minY - T.r - PAD;
+        const width = maxX - minX + 2 * (s.q + r);
+        const height = maxY - minY + 2 * T.r;
         dropRef.current.style.opacity = '1';
         dropRef.current.style.width = `${width}px`;
-        dropRef.current.style.transform = `translateX(${left}px) scaleY(${s.sy.s})`;
+        dropRef.current.style.height = `${height}px`;
+        dropRef.current.style.transform = `translate3d(${left}px, ${top}px, 0) scaleY(${s.sy.s})`;
       }
     }
   }, []);
@@ -421,7 +440,9 @@ export function LiquidNavbar({
       let still = true;
       if (s.reduce) {
         s.a.x = s.b.x = T.x;
-        s.a.v = s.b.v = 0;
+        s.a.y = s.b.y = T.y;
+        s.a.vx = s.b.vx = 0;
+        s.a.vy = s.b.vy = 0;
         s.sy.s = 1;
         s.sats = [];
       } else {
@@ -430,35 +451,52 @@ export function LiquidNavbar({
           const k = lead ? 210 : 72;
           const c = lead ? 25 : 13;
           const f = !lead && now < s.lagFrom ? 0.08 : 1;
-          B.v += (k * (T.x - B.x) - c * B.v) * dt * f;
-          B.x += B.v * dt;
-          const lo = PAD + 5 + s.q + T.r - 3;
-          const hi = PAD + s.w - 5 - s.q - T.r + 3;
-          if (B.x < lo || B.x > hi) {
-            s.sy.v -= Math.min(Math.abs(B.v), 900) * 0.0016;
-            B.x = Math.max(lo, Math.min(hi, B.x));
-            B.v *= -0.25;
+          B.vx += (k * (T.x - B.x) - c * B.vx) * dt * f;
+          B.vy += (k * (T.y - B.y) - c * B.vy) * dt * f;
+          B.x += B.vx * dt;
+          B.y += B.vy * dt;
+          const loX = PAD + 5 + s.q + T.r - 3;
+          const hiX = PAD + s.w - 5 - s.q - T.r + 3;
+          if (loX <= hiX && (B.x < loX || B.x > hiX)) {
+            s.sy.v -= Math.min(Math.abs(B.vx), 900) * 0.0016;
+            B.x = Math.max(loX, Math.min(hiX, B.x));
+            B.vx *= -0.25;
           }
-          if (Math.abs(T.x - B.x) > 0.3 || Math.abs(B.v) > 3) still = false;
+          const loY = PAD + 5 + T.r - 3;
+          const hiY = PAD + s.h - 5 - T.r + 3;
+          if (loY <= hiY && (B.y < loY || B.y > hiY)) {
+            B.y = Math.max(loY, Math.min(hiY, B.y));
+            B.vy *= -0.25;
+          }
+          if (
+            Math.abs(T.x - B.x) > 0.3 ||
+            Math.abs(T.y - B.y) > 0.3 ||
+            Math.abs(B.vx) > 3 ||
+            Math.abs(B.vy) > 3
+          ) {
+            still = false;
+          }
         });
         const L = bodies[s.lead];
-        const syT = 1 - 0.2 * Math.min(Math.abs(L.v) / 1500, 1);
+        const speed = Math.hypot(L.vx, L.vy);
+        const syT = 1 - 0.16 * Math.min(speed / 1500, 1);
         s.sy.v += (280 * (syT - s.sy.s) - 9 * s.sy.v) * dt;
         s.sy.s += s.sy.v * dt;
         if (Math.abs(s.sy.s - 1) > 0.002 || Math.abs(s.sy.v) > 0.02) still = false;
         // break the neck: spawn droplets between head and tail
-        const sep = Math.abs(s.a.x - s.b.x);
+        const sep = Math.hypot(s.a.x - s.b.x, s.a.y - s.b.y);
         const r = T.r * (1 - 0.3 * Math.min(sep / (2 * (T.q + T.r) || 1), 1));
-        if (!s.split && s.moving && sep - 2 * T.q - 2 * r > -6) {
+        const threshold = s.vertical ? 2 * r : 2 * T.q + 2 * r;
+        if (!s.split && s.moving && sep - threshold > -6) {
           s.split = true;
           const lo = bodies[1 - s.lead];
           const hi = bodies[s.lead];
           [0.3, 0.5, 0.72].forEach((t, j) => {
             s.sats.push({
               x: lo.x + (hi.x - lo.x) * t + (Math.random() - 0.5) * 6,
-              y: T.cy + (Math.random() - 0.5) * 10,
-              vx: (lo.v + hi.v) * 0.45,
-              vy: (Math.random() - 0.5) * 60,
+              y: lo.y + (hi.y - lo.y) * t + (Math.random() - 0.5) * 6,
+              vx: (lo.vx + hi.vx) * 0.45,
+              vy: (lo.vy + hi.vy) * 0.45 + (Math.random() - 0.5) * 40,
               r: 5 + Math.random() * 3 - j * 0.5,
               k: 70 + Math.random() * 90,
             });
@@ -466,19 +504,19 @@ export function LiquidNavbar({
         }
         s.sats = s.sats.filter((d) => {
           d.vx += (d.k * (T.x - d.x) - 9 * d.vx) * dt;
-          d.vy += (90 * (T.cy - d.y) - 7 * d.vy) * dt;
+          d.vy += (d.k * (T.y - d.y) - 9 * d.vy) * dt;
           d.x += d.vx * dt;
           d.y += d.vy * dt;
           d.x = Math.max(PAD + 8 + d.r, Math.min(PAD + s.w - 8 - d.r, d.x));
-          d.y = Math.max(T.cy - T.r + d.r, Math.min(T.cy + T.r - d.r, d.y));
-          if (Math.abs(T.x - d.x) < T.q + T.r * 0.5) d.r -= dt * 26;
+          d.y = Math.max(PAD + 8 + d.r, Math.min(PAD + s.h - 8 - d.r, d.y));
+          if (Math.hypot(T.x - d.x, T.y - d.y) < T.q + T.r * 0.6) d.r -= dt * 26;
           return d.r > 0.6;
         });
         if (s.sats.length) still = false;
       }
       if (s.moving && still) {
         s.moving = false;
-        if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.cy, age: 0, amp: s.split ? 1.2 : 0.7 });
+        if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.y, age: 0, amp: s.split ? 1.2 : 0.7 });
       }
     }
     s.rips.forEach((p) => {
@@ -510,6 +548,7 @@ export function LiquidNavbar({
     const nav = navRef.current;
     if (!nav) return;
     const s = st.current;
+    s.vertical = isVertical;
     s.w = nav.offsetWidth;
     s.h = nav.offsetHeight;
     if (s.w === 0 || s.h === 0) return;
@@ -535,7 +574,7 @@ export function LiquidNavbar({
       s.moving = false;
       s.split = false;
       s.sats = [];
-      s.t.cy = PAD + s.h / 2;
+      s.t.y = PAD + s.h / 2;
       draw();
       loop();
       return;
@@ -545,22 +584,26 @@ export function LiquidNavbar({
     const T = s.t;
     T.r = el.offsetHeight / 2;
     T.q = Math.max(0, el.offsetWidth / 2 - T.r);
-    T.cy = PAD + el.offsetTop + el.offsetHeight / 2;
     const nx = PAD + el.offsetLeft + el.offsetWidth / 2;
+    const ny = PAD + el.offsetTop + el.offsetHeight / 2;
     if (!s.ready) {
       s.a.x = s.b.x = nx;
+      s.a.y = s.b.y = ny;
       s.q = T.q;
       s.ready = true;
-    } else if (Math.abs(nx - T.x) > 0.5) {
-      s.lead = Math.abs(nx - s.a.x) <= Math.abs(nx - s.b.x) ? 0 : 1;
+    } else if (Math.hypot(nx - T.x, ny - T.y) > 0.5) {
+      const dA = Math.hypot(nx - s.a.x, ny - s.a.y);
+      const dB = Math.hypot(nx - s.b.x, ny - s.b.y);
+      s.lead = dA <= dB ? 0 : 1;
       s.lagFrom = performance.now() + 70;
       s.moving = true;
       s.split = false;
     }
     T.x = nx;
+    T.y = ny;
     draw();
     loop();
-  }, [activeIdx, draw, items.length, loop]);
+  }, [activeIdx, draw, isVertical, items.length, loop]);
 
   React.useEffect(() => {
     st.current.reduce =
@@ -680,7 +723,7 @@ export function LiquidNavbar({
     plip();
     const c = iconCenter(i);
     if (c && kind === 'drop') {
-      const timerId = window.setTimeout(() => ripple(c.x, st.current.t.cy, 1.4), 430);
+      const timerId = window.setTimeout(() => ripple(c.x, st.current.t.y, 1.4), 430);
       rippleTimers.current.push(timerId);
     }
     if (c && kind === 'plane') ripple(c.x, c.y, 0.6);
@@ -692,15 +735,17 @@ export function LiquidNavbar({
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const nextKey = isVertical ? 'ArrowDown' : 'ArrowRight';
+    const prevKey = isVertical ? 'ArrowUp' : 'ArrowLeft';
+    if (e.key !== nextKey && e.key !== prevKey) return;
     if (items.length === 0) return;
     e.preventDefault();
     const n =
       activeIdx < 0 || activeIdx >= items.length
-        ? e.key === 'ArrowRight'
+        ? e.key === nextKey
           ? 0
           : items.length - 1
-        : (activeIdx + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+        : (activeIdx + (e.key === nextKey ? 1 : -1) + items.length) % items.length;
     select(n);
     itemRefs.current[n]?.focus();
   };
@@ -724,6 +769,7 @@ export function LiquidNavbar({
       role={isTablist ? 'tablist' : undefined}
       className={['nimbus-nav', className].filter(Boolean).join(' ')}
       data-nimbus-id={filterId}
+      data-orientation={orientation}
       data-tone={tone}
       data-gl={gl}
       data-compact={compact === undefined ? undefined : String(compact)}

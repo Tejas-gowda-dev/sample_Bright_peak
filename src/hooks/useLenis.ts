@@ -6,7 +6,11 @@ export function useLenis(disabled: boolean, routeKey: string) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (disabled) {
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches;
+
+    if (disabled || isCoarsePointer) {
       lenisRef.current?.destroy();
       lenisRef.current = null;
       return;

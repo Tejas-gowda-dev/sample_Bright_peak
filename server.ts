@@ -81,6 +81,7 @@ async function createServer() {
       { path: '/services', priority: '0.9', changefreq: 'monthly' },
       { path: '/insights', priority: '0.85', changefreq: 'weekly' },
       { path: '/work', priority: '0.85', changefreq: 'monthly' },
+      { path: '/book-a-call', priority: '0.9', changefreq: 'monthly' },
       { path: '/privacy', priority: '0.4', changefreq: 'yearly' },
     ];
 

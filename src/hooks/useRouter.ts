@@ -10,6 +10,7 @@ const VALID_ROUTES: RoutePath[] = [
   '/industries',
   '/insights',
   '/work',
+  '/book-a-call',
   '/privacy',
   '/404',
 ];
@@ -21,7 +22,7 @@ function isLegacyContactPath(pathname: string): boolean {
 
 function normalizeRoute(pathname: string): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/contact') return '/';
+  if (clean === '/contact') return '/book-a-call';
   return VALID_ROUTES.includes(clean as RoutePath) ? (clean as RoutePath) : '/404';
 }
 
@@ -54,12 +55,10 @@ export function useRouter(): RouterContextValue {
   const [inquiryFocusNonce, setInquiryFocusNonce] = useState<number>(0);
   const [preselectedIndustry, setPreselectedIndustry] = useState<string>('');
 
-  // Redirect any legacy /contact URL visit cleanly to homepage scrolled to #quick-inquiry
+  // Redirect any legacy /contact URL visit cleanly to /book-a-call
   useEffect(() => {
     if (isLegacyContactPath(window.location.pathname)) {
-      window.history.replaceState({}, '', '/#quick-inquiry');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReduced), 120);
+      window.history.replaceState({}, '', '/book-a-call');
     } else if (window.location.hash === '#quick-inquiry') {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReduced), 120);

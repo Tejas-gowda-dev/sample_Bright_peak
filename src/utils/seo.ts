@@ -65,6 +65,14 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
     breadcrumbLabel: 'Capability Previews',
     ogType: 'website',
   },
+  '/book-a-call': {
+    title: 'Book a Strategy Call | BrightPeak',
+    description:
+      'Reserve a free 20-minute strategy call or start a 20-second WhatsApp conversation with BrightPeak about your website, SEO, or Google and Meta ad growth.',
+    path: '/book-a-call',
+    breadcrumbLabel: 'Book a Call',
+    ogType: 'website',
+  },
   '/privacy': {
     title: 'Privacy & Cookie Policy | BrightPeak',
     description:
