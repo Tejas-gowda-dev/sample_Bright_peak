@@ -27,11 +27,9 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bookSelected, setBookSelected] = useState(false);
-  const [navVisible, setNavVisible] = useState(true);
 
   const headerInnerRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-  const lastScrollYRef = useRef<number>(0);
 
   useGSAP(
     () => {
@@ -46,39 +44,6 @@ export function Navbar({
     },
     { scope: headerInnerRef, dependencies: [reducedMotion] }
   );
-
-  // Scroll-direction auto-hide on scroll down, reveal immediately on scroll up
-  useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollYRef.current;
-
-      if (mobileMenuOpen) {
-        setNavVisible(true);
-        lastScrollYRef.current = currentY;
-        return;
-      }
-
-      if (currentY <= 60) {
-        setNavVisible(true);
-        lastScrollYRef.current = currentY;
-        return;
-      }
-
-      if (delta > 6 && currentY > 80) {
-        setNavVisible(false);
-        lastScrollYRef.current = currentY;
-      } else if (delta < -4) {
-        setNavVisible(true);
-        lastScrollYRef.current = currentY;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [mobileMenuOpen]);
 
   // Close mobile menu on Escape, outside click, or resize above mobile breakpoint
   useEffect(() => {
@@ -110,11 +75,10 @@ export function Navbar({
     };
   }, [mobileMenuOpen]);
 
-  // Reset Book a Call droplet state, close mobile menu, and show header on route change
+  // Reset Book a Call droplet state and close mobile menu on route change
   useEffect(() => {
     setBookSelected(false);
     setMobileMenuOpen(false);
-    setNavVisible(true);
   }, [currentRoute]);
 
   // Map current route directly onto the Waterline LiquidNavbar items
@@ -212,8 +176,6 @@ export function Navbar({
     }
   };
 
-  const isHeaderShown = navVisible || mobileMenuOpen;
-
   return (
     <>
       {/* Subtle Top Viewport Scroll Progress Hairline */}
@@ -227,14 +189,8 @@ export function Navbar({
         />
       </div>
 
-      {/* Floating Header: Auto-hides on Scroll Down, Reveals on Scroll Up */}
-      <header
-        className={`pointer-events-none fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 text-[#011E25] transition-[transform,opacity] duration-300 ease-peak ${
-          isHeaderShown
-            ? 'translate-y-0 opacity-100'
-            : '-translate-y-[120%] opacity-0'
-        }`}
-      >
+      {/* Persistent Floating Header */}
+      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 text-[#011E25]">
         <div
           ref={headerInnerRef}
           className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"

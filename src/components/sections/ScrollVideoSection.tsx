@@ -269,30 +269,39 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
       id="scroll-story"
       aria-label="Interactive Scroll-Controlled Digital Growth Sequence"
       ref={containerRef}
-      className="relative w-full bg-[#D7E6E2] text-[#011E25]"
+      className="relative w-full bg-[#CBDCD7] text-[#011E25]"
       style={{ height: '460vh' }}
     >
-      {/* Sticky Full-Viewport Stage with Full-Bleed Background Video */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#D7E6E2]">
-        {/* Full-Screen Background Scroll-Controlled 1080p Video */}
-        <video
-          ref={videoRef}
-          src={videoUrl}
-          poster={VIDEO_POSTER}
-          muted
-          playsInline
-          preload="auto"
-          onLoadedMetadata={syncInitialVideoFrame}
-          onLoadedData={syncInitialVideoFrame}
-          onCanPlay={() => setIsReady(true)}
-          className={`pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
-            isReady ? 'opacity-100' : 'opacity-95'
-          }`}
-        />
+      {/* Sticky Full-Viewport Stage with Pulled-Back, Uncropped 16:9 Scroll Video */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#CBDCD7]">
+        {/* Pulled-Back 1080p Scroll Video Stage (No Zoom-Cropping on Mobile/Tablet, Seamless Edge Blend on Desktop) */}
+        <div className="pointer-events-none relative lg:absolute lg:inset-0 flex-1 flex items-center justify-center pt-16 sm:pt-20 lg:pt-0 overflow-hidden">
+          <div className="relative aspect-video w-[min(106vw,calc(48dvh*16/9))] sm:w-[min(92vw,calc(54dvh*16/9))] lg:w-[min(82vw,calc(82dvh*16/9),1220px)] lg:translate-x-[5%] lg:-translate-y-[2%] overflow-hidden shrink-0">
+            <video
+              ref={videoRef}
+              src={videoUrl}
+              poster={VIDEO_POSTER}
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={syncInitialVideoFrame}
+              onLoadedData={syncInitialVideoFrame}
+              onCanPlay={() => setIsReady(true)}
+              className={`w-full h-full object-contain transition-opacity duration-500 ${
+                isReady ? 'opacity-100' : 'opacity-95'
+              }`}
+            />
+            {/* Soft Inset Studio Edge Feathering into Solid #CBDCD7 Canvas */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-[2px] shadow-[inset_0_0_40px_22px_#CBDCD7] sm:shadow-[inset_0_0_64px_34px_#CBDCD7] lg:shadow-[inset_0_0_92px_48px_#CBDCD7]"
+            />
+          </div>
+        </div>
 
-        {/* Scene-by-Scene Typography Anchored Cleanly in Lower-Left Margin (No White Card Box, Center 3D Visual Unobstructed) */}
-        <div className="relative z-10 flex-1 min-h-0 max-w-[1360px] w-full mx-auto px-5 sm:px-8 pt-24 pb-10 sm:pb-14 flex items-end">
-          <div className="relative w-full max-w-lg min-h-[190px] sm:min-h-[220px]">
+        {/* Scene-by-Scene Typography Anchored Cleanly in Lower-Left Margin */}
+        <div className="relative z-10 shrink-0 lg:flex-1 lg:min-h-0 max-w-[1360px] w-full mx-auto px-5 sm:px-8 pt-2 lg:pt-24 pb-7 sm:pb-10 lg:pb-14 flex items-end">
+          <div className="relative w-full max-w-lg min-h-[210px] sm:min-h-[210px] lg:min-h-[220px]">
             {VIDEO_SCENES.map((scene, idx) => {
               const { opacity, translateY, active } = getSceneMotion(
                 progress,
@@ -317,14 +326,14 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
                   {idx === 0 ? (
                     <h1
                       className="font-[Sora] text-2xl sm:text-4xl lg:text-[40px] font-semibold tracking-normal leading-[1.14] text-[#011E25]"
-                      style={{ textShadow: '0 2px 18px rgba(215, 230, 226, 0.92)' }}
+                      style={{ textShadow: '0 2px 18px rgba(203, 220, 215, 0.94)' }}
                     >
                       {scene.title}
                     </h1>
                   ) : (
                     <h2
                       className="font-[Sora] text-2xl sm:text-3xl lg:text-[36px] font-semibold tracking-normal leading-[1.15] text-[#011E25]"
-                      style={{ textShadow: '0 2px 18px rgba(215, 230, 226, 0.92)' }}
+                      style={{ textShadow: '0 2px 18px rgba(203, 220, 215, 0.94)' }}
                     >
                       {scene.title}
                     </h2>
@@ -332,7 +341,7 @@ export function ScrollVideoSection({ onNavigate, reducedMotion }: ScrollVideoSec
 
                   <p
                     className="mt-3 text-sm sm:text-base leading-relaxed text-[#011E25]/85 max-w-md font-medium"
-                    style={{ textShadow: '0 1px 14px rgba(215, 230, 226, 0.95)' }}
+                    style={{ textShadow: '0 1px 14px rgba(203, 220, 215, 0.96)' }}
                   >
                     {scene.subtitle}
                   </p>
