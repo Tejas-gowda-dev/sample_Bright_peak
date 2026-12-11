@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { cn } from '../lib/utils';
 
 interface TopicSceneIllustrationProps {
@@ -10,7 +11,7 @@ interface TopicSceneIllustrationProps {
  * Custom architectural vector illustrations depicting the exact visual scenes
  * specified for each of the 6 Services and 8 Industries.
  */
-export function TopicSceneIllustration({
+export const TopicSceneIllustration = memo(function TopicSceneIllustration({
   topicId,
   caption,
   className,
@@ -32,7 +33,7 @@ export function TopicSceneIllustration({
       )}
     </figure>
   );
-}
+});
 
 function renderSceneSvg(id: string) {
   switch (id) {

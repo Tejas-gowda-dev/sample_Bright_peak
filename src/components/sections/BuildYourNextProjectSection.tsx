@@ -79,7 +79,7 @@ export function BuildYourNextProjectSection({
                 onClick={() => onNavigate('#quick-inquiry')}
                 className="w-full sm:w-auto"
               >
-                <span>Get a Free Website &amp; Growth Audit</span>
+                <span>Get a Free Audit</span>
                 <ArrowRight className="w-4 h-4 shrink-0 text-white" />
               </GlassButton>
 

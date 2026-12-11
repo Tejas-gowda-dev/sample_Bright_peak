@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,11 +13,8 @@ import {
   ServerCog,
   Target,
 } from 'lucide-react';
-import { useGSAP } from '@gsap/react';
-import { gsap, EASE_PEAK } from '../../animations/gsapSetup';
 import { SERVICES, type NavTarget } from '../../data/siteData';
 import { AnimatedIcon3D } from '../AnimatedIcon3D';
-import { ScrollRevealText } from '../ScrollRevealText';
 import { TopicSceneIllustration } from '../TopicSceneIllustration';
 import { GlassButton } from '../ui/GlassButton';
 import { cn } from '../../lib/utils';
@@ -35,7 +32,6 @@ const SERVICE_ICONS: Record<string, ComponentType<{ className?: string; strokeWi
 };
 
 export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
   // Start with all cards collapsed so only the headline, description, and one button show initially
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
@@ -46,48 +42,9 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
     }));
   };
 
-  // Directional scroll entrance: 2 cards from the left, 2 cards from the right
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      gsap.from('.svc-card-left', {
-        x: -48,
-        y: 20,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.12,
-        ease: EASE_PEAK,
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.services-4card-grid',
-          start: 'top 84%',
-          once: true,
-        },
-      });
-
-      gsap.from('.svc-card-right', {
-        x: 48,
-        y: 20,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.12,
-        ease: EASE_PEAK,
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.services-4card-grid',
-          start: 'top 84%',
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef, dependencies: [reducedMotion] }
-  );
-
   return (
     <section
       id="services"
-      ref={sectionRef}
       aria-labelledby="services-heading"
       className="scroll-mt-28 bg-white text-[#011E25] py-20 sm:py-28 border-b border-[#DCE8E4] overflow-hidden"
     >
@@ -97,14 +54,12 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
           <p className="text-xs sm:text-sm font-semibold text-[#02998D] mb-3">
             04. Core Services · End-to-End Under One Roof
           </p>
-          <ScrollRevealText
+          <h2
             id="services-heading"
-            as="h2"
-            mode="reveal"
-            reducedMotion={reducedMotion}
-            text="Four connected capabilities built to win trust and bring qualified customers."
-            className="font-[Sora] text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.16] text-[#011E25]"
-          />
+            className="font-[Sora] text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-normal leading-[1.16] text-[#011E25]"
+          >
+            Four connected capabilities built to win trust and bring qualified customers
+          </h2>
           <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#526865] max-w-2xl">
             Every capability is engineered for mobile-first speed, 100% client ownership, and direct
             WhatsApp and phone call inquiries. Tap any service button below to inspect what is
@@ -112,20 +67,18 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
           </p>
         </div>
 
-        {/* 4 Elevated Service Cards: Cards 01 & 02 enter from Left, Cards 03 & 04 enter from Right */}
-        <div className="services-4card-grid scroll-3d-wrap mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
+        {/* 4 Elevated Service Cards — Rendered Immediately with Zero Scroll-Trigger Delay */}
+        <div className="services-4card-grid mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
           {SERVICES.map((service, idx) => {
             const IconComp = SERVICE_ICONS[service.id] ?? LayoutTemplate;
             const isExpanded = Boolean(expandedIds[service.id]);
-            const entranceClass = idx < 2 ? 'svc-card-left' : 'svc-card-right';
             const panelId = `service-expand-${service.id}`;
 
             return (
               <article
                 key={service.id}
                 className={cn(
-                  entranceClass,
-                  'group relative flex flex-col justify-between rounded-[24px] bg-white border transition-all duration-200 ease-peak p-5 sm:p-8',
+                  'group relative flex flex-col justify-between rounded-[24px] bg-white border transition-[border-color,box-shadow] duration-200 ease-peak p-5 sm:p-8',
                   isExpanded
                     ? 'border-[#02998D] shadow-[0_18px_46px_-12px_rgba(1,30,37,0.1)]'
                     : 'border-[#DCE8E4] hover:border-[#02998D] shadow-[0_10px_28px_-10px_rgba(1,30,37,0.05)]'

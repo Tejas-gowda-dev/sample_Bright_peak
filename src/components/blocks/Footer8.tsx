@@ -157,7 +157,7 @@ export function Footer8({
             refractionTargetRef={sceneRef}
             refractionOverlay="rgba(242, 248, 246, 0.56)"
             groups={groups}
-            copyright={`© ${year} ${BRAND.name} · 100% Client Ownership · Mobile-First Speed · Direct Lead Focus`}
+            copyright={`© ${year} ${BRAND.name}`}
             subscriptionNote="Enter your email for monthly website speed, Google SEO, and ad conversion playbooks."
             onSubscribe={handleSubscribe}
             bottomLinks={
