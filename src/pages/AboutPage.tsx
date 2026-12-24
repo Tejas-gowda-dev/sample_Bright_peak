@@ -1,7 +1,6 @@
 import { ArrowRight, Compass, LifeBuoy, ShieldCheck, Zap } from 'lucide-react';
 import { BRAND, type NavTarget } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
-import { EditorialImage } from '../components/EditorialImage';
 import { WhatsAppGlyph } from '../components/QuickWhatsAppQuiz';
 import { ScrollRevealText } from '../components/ScrollRevealText';
 import { CardDeal, type DealCard } from '../components/ui/card-deal';
@@ -126,12 +125,12 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-[28px] overflow-hidden bg-[#F2F8F6]">
-                <EditorialImage
+              <div className="aspect-[4/3] rounded-[28px] overflow-hidden bg-[#F2F7F6] shadow-[0_18px_48px_rgba(1,30,37,0.06)]">
+                <img
                   src={BRAND.studioImage}
-                  alt="Brightpeak web development and digital marketing team"
-                  aspectClass="aspect-[4/3]"
-                  fallbackTitle="Brightpeak Digital Studio"
+                  alt="Brightpeak web development and digital marketing ecosystem"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center scale-[1.08]"
                 />
               </div>
             </div>

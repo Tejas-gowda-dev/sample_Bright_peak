@@ -113,7 +113,7 @@ export const BRAND = {
   whatsappNumber: '918197465016',
   whatsappDisplay: 'Direct WhatsApp Desk',
   address: '98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar, Bengaluru, Karnataka 560086',
-  studioImage: '/assets/images/studio_architecture_1796412667790.webp',
+  studioImage: '/assets/aistudio/about_brightpeak.webp',
 };
 
 export const NAV_ITEMS: NavItem[] = [

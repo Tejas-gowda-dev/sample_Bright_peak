@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { BRAND, type NavTarget } from '../../data/siteData';
-import { EditorialImage } from '../EditorialImage';
 import { ScrollRevealText } from '../ScrollRevealText';
 import { GlassButton } from '../ui/GlassButton';
 
@@ -26,14 +25,15 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
       <div className="footer-sage-gradient rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] py-14 sm:py-20 lg:py-24 overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Compact Studio Visual */}
+            {/* About Brightpeak 3D Visual */}
             <div className="lg:col-span-5">
-              <div className="rounded-[24px] overflow-hidden shadow-[0_18px_48px_rgba(1,30,37,0.08)]">
-                <EditorialImage
+              <div className="aspect-[4/3] rounded-[24px] overflow-hidden bg-[#F2F7F6] shadow-[0_18px_48px_rgba(1,30,37,0.08)]">
+                <img
                   src={BRAND.studioImage}
                   alt="Brightpeak Web Development and Digital Growth Studio"
-                  aspectClass="aspect-[4/3]"
-                  fallbackTitle="Brightpeak Digital Growth Studio"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center scale-[1.08]"
                 />
               </div>
             </div>
