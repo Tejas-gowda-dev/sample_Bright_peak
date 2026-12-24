@@ -40,500 +40,764 @@ export interface ServiceDeepDive {
 export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
   'web-design-development': {
     serviceId: 'web-design-development',
-    heroEyebrow: '01 · Website Design & Development',
-    heroTitle: 'Websites that look sharp and work hard.',
+    heroEyebrow: 'Website Design & Development',
+    heroTitle: 'Custom websites that build instant trust and win real inquiries',
     heroSubtitle:
-      'We design and build fast, mobile-friendly websites that show your business clearly and turn visitors into enquiries, orders and bookings.',
-    imageDescription: 'A laptop and phone showing a clean website.',
-    whatWeDoEyebrow: 'WHAT YOU GET',
-    whatWeDoTitle: 'Built for Your Brand, Mobile Screens, and Local Customers.',
+      'We design and build fast, mobile-first websites shaped around your brand and customers—making it effortless for visitors to understand your value and contact you.',
+    imageDescription: 'A laptop and phone showing a clean custom business website.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Built for Your Brand, Mobile Screens, and Local Customers',
     offerings: [
       {
         id: 'custom-brand-design',
-        title: 'Custom design made for your brand',
+        title: 'Custom design tailored to your business',
         description:
-          'We craft a clean, trustworthy layout tailored to your business—never a generic template—so visitors immediately recognize your quality and know how to reach you.',
+          'We align colors, typography, and page flow around your business so visitors recognize your credibility immediately instead of seeing a generic template.',
         includes: [
-          'Tailored Brand Layout',
-          'Clear Service & Offer Pages',
-          'Enquiry, Booking & Order Flows',
-          'Direct WhatsApp & Call Buttons',
+          'Brand-aligned color & font direction',
+          'Clean desktop & mobile page layouts',
+          'Clear headline hierarchy',
+          'Trust-focused service sections',
         ],
       },
       {
-        id: 'mobile-first-speed',
-        title: 'Mobile-first, fast-loading pages',
+        id: 'responsive-build',
+        title: 'Fast, responsive engineering',
         description:
-          'Most customers open your website on their phone first. Every page is engineered to load quickly on mobile networks and feel effortless to tap and scroll.',
+          'Every page is built to load quickly and adapt smoothly across phones, tablets, laptops, and large monitors without broken layouts or slow assets.',
         includes: [
-          'Phone & Tablet First Layouts',
-          'Fast Image & Page Loading',
-          'Thumb-Friendly Navigation',
-          'Smooth Forms & Checkout',
+          'Mobile-first responsive layout',
+          'Optimized images & clean code',
+          'Cross-browser testing',
+          'Smooth accessible navigation',
         ],
       },
       {
-        id: 'kannada-english-versions',
-        title: 'Kannada and English versions',
+        id: 'lead-capture-wiring',
+        title: 'Built-in inquiry & SEO foundations',
         description:
-          'Reach every customer in the language they feel most comfortable reading, with clean bilingual switching between Kannada and English.',
+          'We wire WhatsApp chat, click-to-call, Google Maps, smart forms, and clean technical SEO markup directly into your website from launch day.',
         includes: [
-          'Natural Kannada & English Copy',
-          'One-Tap Language Switcher',
-          'Clear Bilingual Typography',
-          'Local Audience Readiness',
-        ],
-      },
-      {
-        id: 'basic-seo-built-in',
-        title: 'Basic SEO built in so Google can find you',
-        description:
-          'Every website launches with proper page titles, clean headings, mobile speed, and sitemap foundations so Google can index and show your business from day one.',
-        includes: [
-          'Search-Friendly Page Titles',
-          'Clean Heading Structure',
-          'Sitemap & Indexing Setup',
-          'Mobile Core Web Vitals',
+          'WhatsApp & click-to-call buttons',
+          'Smart inquiry forms',
+          'Google Maps embed',
+          'Meta tags & Schema.org markup',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES IT WORK',
-    pillarsTitle: 'Designed to Turn Everyday Visitors Into Enquiries, Orders, and Bookings.',
-    pillarsSubtitle:
-      'Every detail of your website is focused on clarity, speed, and making the next step effortless.',
+    pillarsEyebrow: 'Why It Works',
+    pillarsTitle: 'Focused on Speed, Clarity, and Ownership',
+    pillarsSubtitle: 'Every build prioritizes how real customers discover, judge, and contact your business.',
     pillars: [
       {
-        title: 'First-Impression Clarity',
+        title: 'Mobile-First Experience',
         description:
-          'Visitors see what you offer and how to contact or buy from you within seconds of landing.',
+          'Most local visitors browse on their phones, so layouts, buttons, and forms are engineered for effortless thumb navigation.',
       },
       {
-        title: 'Mobile-First Performance',
+        title: 'Plain-Language Messaging',
         description:
-          'Pages open fast and read cleanly on every smartphone without pinching or zooming.',
+          'Visitors know what you offer, who you help, and how to reach you within the first few seconds on the page.',
       },
       {
-        title: 'Kannada & English Support',
+        title: '100% Client Ownership',
         description:
-          'Speak naturally to both Kannada and English readers so local customers immediately feel at home.',
-      },
-      {
-        title: 'Google-Ready Structure',
-        description:
-          'Basic on-page SEO is built into every page so customers can find your business on Google.',
-      },
-      {
-        title: 'One-Tap Enquiries & Bookings',
-        description:
-          'Simple enquiry forms, appointment slots, UPI/card ordering, and direct WhatsApp triggers.',
-      },
-      {
-        title: '100% Yours to Own',
-        description:
-          'You own your domain, website, and content completely with friendly ongoing support whenever needed.',
+          'Your domain, source code, content, and accounts remain completely in your name with zero lock-in.',
       },
     ],
-    approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'How We Design and Launch Your Website.',
-    approachIntro:
-      'A straightforward 4-step process that takes you from initial idea to a live, hard-working website.',
+    approachEyebrow: 'How We Build',
+    approachTitle: 'From First Conversation to Live Launch',
+    approachIntro: 'A clear, transparent process with milestone approvals at every stage.',
     approachSteps: [
       {
-        step: '01',
-        title: 'Understand your business',
-        description:
-          'We learn what you sell, who your customers are, and whether you need enquiries, bookings, or online orders.',
+        step: 'Step 1',
+        title: 'Plan & Structure',
+        description: 'We map your goals, target audience, page list, timeline, and required features.',
       },
       {
-        step: '02',
-        title: 'Plan pages & languages',
-        description:
-          'We map out your pages and write clear copy in English and Kannada so nothing feels confusing.',
+        step: 'Step 2',
+        title: 'Design Direction',
+        description: 'We align your brand palette, typography, and layout preview before development starts.',
       },
       {
-        step: '03',
-        title: 'Design & build mobile-first',
-        description:
-          'We build a sharp, fast-loading website with basic SEO and direct WhatsApp/enquiry flows built in.',
+        step: 'Step 3',
+        title: 'Build & Connect',
+        description: 'We code your responsive pages, wire forms, WhatsApp, maps, and core SEO structure.',
       },
       {
-        step: '04',
-        title: 'Test & go live',
-        description:
-          'We check speed, forms, and mobile screens before launching and hand over full ownership.',
+        step: 'Step 4',
+        title: 'Test & Launch',
+        description: 'We verify every screen and browser, connect your domain with SSL, and go live cleanly.',
       },
     ],
-    approachClosing:
-      'The result is a website that looks sharp, loads fast, and works hard for your business every day.',
+    approachClosing: 'Ready to launch a fast, modern website that represents your business properly?',
   },
 
-  seo: {
-    serviceId: 'seo',
-    heroEyebrow: '02 · Search Engine Optimization (SEO)',
-    heroTitle: 'Be the business people find first.',
+  'website-redesign': {
+    serviceId: 'website-redesign',
+    heroEyebrow: 'Website Redesign',
+    heroTitle: 'Turn an outdated website into a faster, higher-converting experience',
     heroSubtitle:
-      'We improve your website and Google Business Profile so customers searching in your area find you before your competitors.',
-    trustNote:
-      'Honest note: SEO takes weeks to show results. We focus on steady, lasting rankings rather than overnight tricks—because honesty builds real trust.',
-    imageDescription: 'A magnifying glass over search results or a map pin.',
-    whatWeDoEyebrow: 'WHAT YOU GET',
-    whatWeDoTitle: 'Local and On-Page SEO Built for Your City and Industry.',
+      'We modernize visual design, fix mobile usability, sharpen messaging, and speed up load times—while protecting your existing Google search rankings.',
+    imageDescription: 'Before and after view transforming a dated layout into a modern mobile-first site.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Modern Look, Better Speed, Zero Lost Rankings',
     offerings: [
       {
-        id: 'city-industry-keyword-research',
-        title: 'Keyword research for your city and industry',
+        id: 'redesign-audit',
+        title: 'UX, speed & conversion audit',
         description:
-          'We find the exact words and phrases people in your city type into Google when they are looking for your service or product right now.',
+          'Before changing a single pixel, we review your current site to pinpoint slow pages, confusing navigation, and missed inquiry opportunities.',
         includes: [
-          'City & Area Search Terms',
-          'Industry Buyer Keywords',
-          'Competitor Search Check',
-          'High-Intent Service Phrases',
+          'Mobile usability review',
+          'Page speed bottleneck check',
+          'Content & CTA gap review',
+          'Clear redesign priority plan',
         ],
       },
       {
-        id: 'on-page-optimisation',
-        title: 'On-page optimisation',
+        id: 'visual-modernization',
+        title: 'Fresh visual & structural overhaul',
         description:
-          'We refine your page titles, headings, descriptions, and service copy so Google clearly understands what you offer and who you serve.',
+          'We rebuild your key pages with cleaner typography, generous whitespace, stronger trust signals, and simpler paths to contact your team.',
         includes: [
-          'Page Titles & Meta Descriptions',
-          'Clear Heading Structure',
-          'Helpful Service Page Copy',
-          'Internal Page Linking',
+          'Updated brand UI system',
+          'Restructured service pages',
+          'Crisp mobile navigation',
+          'Refreshed image optimization',
         ],
       },
       {
-        id: 'google-business-profile-setup',
-        title: 'Google Business Profile setup',
+        id: 'seo-migration',
+        title: 'Safe SEO & URL preservation',
         description:
-          'We set up and optimise your Google Business Profile so your map pin, phone number, photos, and reviews stand out when nearby customers search.',
+          'We preserve high-performing page titles, set up clean 301 redirects for changed URLs, and re-verify your site inside Google Search Console.',
         includes: [
-          'Google Maps Pin & Categories',
-          'Business Hours, Photos & Services',
-          'Review Link & Guidance',
-          'Local Call & Direction Tracking',
-        ],
-      },
-      {
-        id: 'speed-and-technical-fixes',
-        title: 'Speed and technical fixes',
-        description:
-          'We fix slow-loading images, broken links, indexing issues, and mobile layout glitches that quietly hold your website back on Google.',
-        includes: [
-          'Mobile Speed Optimisation',
-          'Broken Link & Error Cleanup',
-          'Sitemap & Google Indexing',
-          'Image Compression & Alt Text',
+          '301 redirect mapping',
+          'Meta & heading retention',
+          'Updated XML sitemap',
+          'Search Console checkup',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES IT WORK',
-    pillarsTitle: 'Steady, Honest Search Visibility That Compounds Over Time.',
-    pillarsSubtitle:
-      'SEO takes weeks to show results, so we do the foundational work right and show you real progress every month.',
+    pillarsEyebrow: 'Why Redesign Now',
+    pillarsTitle: 'Keep Your Authority While Fixing First Impressions',
+    pillarsSubtitle: 'A smart redesign keeps what already works on Google and fixes what drives visitors away.',
     pillars: [
       {
-        title: 'Targeted to Your City & Area',
+        title: 'Instant Visual Trust',
         description:
-          'Focused on customers searching right in your neighbourhood, city, or service region.',
+          'Prospects judge credibility in seconds—a polished layout immediately signals that your business is active and reliable.',
       },
       {
-        title: 'Strong Google Maps Presence',
+        title: 'Protected Search Traffic',
         description:
-          'A complete Google Business Profile helps you show up in local map results where people tap to call.',
+          'Careful redirects and semantic markup ensure your hard-earned rankings carry over smoothly to the new site.',
       },
       {
-        title: 'Clear Pages Google Understands',
+        title: 'Higher Inquiry Rates',
         description:
-          'Well-structured service pages that answer customer questions without keyword stuffing.',
-      },
-      {
-        title: 'Fast Mobile Experience',
-        description:
-          'Technical speed fixes help both Google rankings and real visitors browsing on their phones.',
-      },
-      {
-        title: 'Honest Expectations Upfront',
-        description:
-          'We tell you truthfully that SEO takes weeks to build momentum—no fake overnight guarantees.',
-      },
-      {
-        title: 'Lasting Organic Enquiries',
-        description:
-          'Once your pages and map profile rank well, they keep bringing enquiries without paying per click.',
+          'Streamlined navigation and clear WhatsApp, call, and form triggers turn more existing visitors into real leads.',
       },
     ],
-    approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'How We Grow Your Google Presence Step by Step.',
-    approachIntro:
-      'A practical, transparent approach to helping nearby customers find your business first.',
+    approachEyebrow: 'How We Redesign',
+    approachTitle: 'Upgrade Without Downtime',
+    approachIntro: 'Your live site stays online while we build and test your refreshed version safely.',
     approachSteps: [
       {
-        step: '01',
-        title: 'Research your city & industry',
-        description:
-          'We identify the exact search terms customers in your area use when looking for what you offer.',
+        step: 'Step 1',
+        title: 'Review Current Site',
+        description: 'We audit analytics, page speed, top search pages, and customer friction points.',
       },
       {
-        step: '02',
-        title: 'Fix technical speed & on-page SEO',
-        description:
-          'We clean up your titles, headings, page copy, and loading speed across your website.',
+        step: 'Step 2',
+        title: 'Re-Architect & Design',
+        description: 'We craft cleaner layouts and sharper copy around your strongest offers.',
       },
       {
-        step: '03',
-        title: 'Optimise Google Business Profile',
-        description:
-          'We polish your local map listing, services, and photos so local searchers choose you first.',
+        step: 'Step 3',
+        title: 'Rebuild & Test',
+        description: 'We develop the upgraded site on staging and test every link, form, and device.',
       },
       {
-        step: '04',
-        title: 'Track rankings & enquiries',
-        description:
-          'As results build over the coming weeks, we track your search impressions, map calls, and website visits.',
+        step: 'Step 4',
+        title: 'Safe Cutover',
+        description: 'We launch with 301 redirects, SSL verification, and live Search Console checks.',
       },
     ],
-    approachClosing:
-      'Steady, honest SEO that puts your business in front of people actively searching for you.',
-  },
-
-  'ui-ux-design': {
-    serviceId: 'ui-ux-design',
-    heroEyebrow: 'UI/UX Design',
-    heroTitle: 'Interfaces designed to impress and guide every visitor to action.',
-    heroSubtitle:
-      'We craft research-driven wireframes, modular Figma design systems, and responsive prototypes that elevate your brand and make every interaction feel effortless.',
-    trustNote:
-      'Prototype-first clarity: You inspect and approve every desktop and mobile screen interactively before a single line of production code is written.',
-    imageDescription: 'Interactive Figma component canvas with mobile and desktop prototypes.',
-    whatWeDoEyebrow: 'WHAT YOU GET',
-    whatWeDoTitle: 'Design Systems Crafted for Brand Authority and Effortless Clarity.',
-    offerings: [
-      {
-        id: 'ux-architecture-wireframes',
-        title: 'User journeys & wireframe blueprints',
-        description:
-          'We map your customer paths, simplify menus, and lay out conversion-first wireframes so visitors immediately understand your offer and next step.',
-        includes: [
-          'Sitemap & Navigation Flow',
-          'Low-Fidelity Wireframes',
-          'Conversion Hierarchy Mapping',
-          'Mobile Thumb-Zone Planning',
-        ],
-      },
-      {
-        id: 'visual-design-system',
-        title: 'Bespoke Figma design system',
-        description:
-          'We define a clean typography scale, color tokens, and reusable interface components tailored to your brand identity.',
-        includes: [
-          'Color & Typography Tokens',
-          'Reusable UI Components',
-          'Desktop & Mobile Breakpoints',
-          'Brand-Consistent Iconography',
-        ],
-      },
-      {
-        id: 'interactive-prototypes',
-        title: 'Clickable interactive prototypes',
-        description:
-          'Test real page transitions, menus, and inquiry flows on desktop and smartphone before engineering begins.',
-        includes: [
-          'Clickable Figma Prototypes',
-          'Micro-Interaction Specs',
-          'Usability & Flow Walkthrough',
-          'Stakeholder Feedback Rounds',
-        ],
-      },
-      {
-        id: 'accessibility-handoff',
-        title: 'Accessibility & developer handoff',
-        description:
-          'Every component meets WCAG AA contrast standards and ships with organized specs for pixel-accurate engineering.',
-        includes: [
-          'WCAG AA Contrast Audit',
-          'Responsive Spacing Rules',
-          'Asset & SVG Export Kit',
-          'Clean Engineering Handoff',
-        ],
-      },
-    ],
-    pillarsEyebrow: 'WHAT MAKES IT WORK',
-    pillarsTitle: 'Clear Visual Hierarchy That Builds Trust in Three Seconds.',
-    pillarsSubtitle:
-      'Thoughtful design removes friction and elevates how customers perceive your business.',
-    pillars: [
-      {
-        title: 'Distinctive Brand Presence',
-        description: 'No generic templates—every screen reflects your positioning and credibility.',
-      },
-      {
-        title: 'Thumb-First Mobile UX',
-        description: 'Built around comfortable one-handed mobile browsing and clear tap targets.',
-      },
-      {
-        title: 'Reusable Design Tokens',
-        description: 'Consistent typography, spacing, and components make future pages fast to ship.',
-      },
-      {
-        title: 'Conversion Clarity',
-        description: 'Every section guides visitors calmly toward inquiries, bookings, or checkout.',
-      },
-      {
-        title: 'Validated Before Build',
-        description: 'Interactive prototypes eliminate surprises and speed up development.',
-      },
-      {
-        title: 'Accessible by Default',
-        description: 'Readable type scales and crisp color contrast for every visitor.',
-      },
-    ],
-    approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'How We Craft Your Digital Experience.',
-    approachIntro: 'A collaborative four-stage UI/UX workflow from discovery to developer-ready specs.',
-    approachSteps: [
-      {
-        step: '01',
-        title: 'Research & user mapping',
-        description: 'We audit buyer questions, competitors, and core conversion journeys.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe architecture',
-        description: 'We structure each page for scannability, trust proof, and clear actions.',
-      },
-      {
-        step: '03',
-        title: 'Visual UI & design system',
-        description: 'We apply your brand palette, typography, and custom interface components.',
-      },
-      {
-        step: '04',
-        title: 'Prototype & handoff',
-        description: 'We review clickable flows together and finalize clean engineering specs.',
-      },
-    ],
-    approachClosing:
-      'Refined, human-centered UI/UX design that makes your business impossible to ignore.',
+    approachClosing: 'Want to see what holding back your current website looks like?',
   },
 
   'ecommerce-solutions': {
     serviceId: 'ecommerce-solutions',
-    heroEyebrow: 'eCommerce Solutions',
-    heroTitle: 'Online stores engineered to sell seamlessly around the clock.',
+    heroEyebrow: 'E-Commerce Solutions',
+    heroTitle: 'High-speed online stores built to turn browsers into repeat buyers',
     heroSubtitle:
-      'We build fast, mobile-first eCommerce storefronts with intuitive product discovery, frictionless UPI and card checkouts, and automated order workflows.',
-    trustNote:
-      '100% Ownership: Your storefront, customer list, domain, and payment gateway accounts remain completely in your business name.',
-    imageDescription: 'Editorial eCommerce storefront with fast product drawer and mobile UPI checkout.',
-    whatWeDoEyebrow: 'WHAT YOU GET',
-    whatWeDoTitle: 'Fast Merchandising and Frictionless Checkout Built for Mobile Buyers.',
+      'From clean product catalogs to seamless UPI and card checkouts, we build mobile-first online stores that make buying quick, safe, and effortless.',
+    trustNote: 'You retain 100% ownership of your store, customer records, and payment gateway accounts.',
+    imageDescription: 'Modern e-commerce storefront with product cards and fast mobile checkout.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Everything Needed to Sell Reliably Online',
     offerings: [
       {
-        id: 'storefront-merchandising',
-        title: 'Custom storefront & product catalog',
+        id: 'storefront-catalog',
+        title: 'Mobile-first storefront & product pages',
         description:
-          'High-speed category pages, variant selectors, and crisp product galleries that make browsing effortless on every phone.',
+          'Fast collection pages, smart filters, clear variant selectors, and reassuring shipping/return details help shoppers choose confidently.',
         includes: [
-          'Category & Variant Filtering',
-          'High-Speed Product Galleries',
-          'Instant Search & Sorting',
-          'Related Product Cross-Sells',
+          'Category & search filtering',
+          'Size, color & variant options',
+          'Fast product photo galleries',
+          'Clear pricing & trust notes',
         ],
       },
       {
-        id: 'frictionless-checkout',
-        title: 'UPI, card & secure checkout integration',
+        id: 'checkout-payments',
+        title: 'Smooth checkout & payment setup',
         description:
-          'Streamlined checkout flows integrated with trusted payment gateways for UPI, cards, net banking, and cash-on-delivery rules.',
+          'We integrate trusted payment gateways supporting UPI, cards, net banking, and cash-on-delivery rules with clean order confirmations.',
         includes: [
-          'UPI & Card Gateway Setup',
-          'Express Mobile Checkout',
-          'Discount & Coupon Support',
-          'GST & Invoice Generation',
+          'UPI, card & wallet payments',
+          'Shipping & tax configuration',
+          'Automated order receipts',
+          'WhatsApp order alerts',
         ],
       },
       {
-        id: 'orders-inventory',
-        title: 'Inventory, shipping & WhatsApp alerts',
+        id: 'store-growth',
+        title: 'Inventory, SEO & retargeting readiness',
         description:
-          'Manage stock levels, shipping zones, and automated WhatsApp order confirmations from one clean dashboard.',
+          'Manage stock easily from one dashboard while product schema, Meta Pixel, and analytics prepare your store for profitable growth.',
         includes: [
-          'Real-Time Stock Management',
-          'Courier & Shipping Zones',
-          'WhatsApp Order Notifications',
-          'Cart Recovery Flows',
-        ],
-      },
-      {
-        id: 'store-analytics-seo',
-        title: 'Product SEO & conversion tracking',
-        description:
-          'Structured product Schema markup, Meta/Google shopping pixels, and checkout funnel tracking baked in from launch.',
-        includes: [
-          'Product Rich Snippets',
-          'Meta & Google Shopping Feed',
-          'Add-to-Cart & Purchase Pixels',
-          'Conversion Rate Optimization',
+          'Simple inventory control',
+          'Product & category SEO',
+          'Cart abandonment tracking',
+          'Meta & Google pixel setup',
         ],
       },
     ],
-    pillarsEyebrow: 'WHAT MAKES IT WORK',
-    pillarsTitle: 'Built to Lift Checkout Completion and Repeat Orders.',
-    pillarsSubtitle: 'Every millisecond of mobile speed translates directly into higher sales.',
+    pillarsEyebrow: 'Built to Convert',
+    pillarsTitle: 'Designed Around Smartphone Shoppers',
+    pillarsSubtitle: 'Every extra second or confusing form step costs completed orders.',
     pillars: [
       {
-        title: 'Sub-Second Product Browsing',
-        description: 'Fast image delivery and clean filtering keep shoppers engaged.',
+        title: 'Fast Product Discovery',
+        description:
+          'Shoppers reach the exact item they want in just a couple of taps with crisp imagery and intuitive filtering.',
       },
       {
-        title: 'Frictionless Mobile Checkout',
-        description: 'Minimal fields and instant UPI/card options reduce cart abandonment.',
+        title: 'Frictionless Checkout',
+        description:
+          'Clean checkout screens with familiar UPI and card flows reduce drop-offs right before payment.',
       },
       {
-        title: 'Direct Brand Ownership',
-        description: 'Keep 100% of your customer relationships without marketplace commissions.',
-      },
-      {
-        title: 'WhatsApp Order Updates',
-        description: 'Build post-purchase trust with instant order and dispatch alerts.',
-      },
-      {
-        title: 'Ready for Paid Scaling',
-        description: 'Clean pixel attribution prepares your catalog for Google and Meta ads.',
-      },
-      {
-        title: 'Easy Day-to-Day Control',
-        description: 'Add products, adjust offers, and track orders without technical friction.',
+        title: 'Growth-Ready Tracking',
+        description:
+          'Clean conversion tracking ties every ad click and search visit straight to completed revenue.',
       },
     ],
-    approachEyebrow: 'OUR APPROACH',
-    approachTitle: 'How We Launch and Scale Your Online Store.',
-    approachIntro: 'A proven four-stage eCommerce build focused on speed, trust, and checkout conversion.',
+    approachEyebrow: 'Store Launch Plan',
+    approachTitle: 'From Product List to First Order',
+    approachIntro: 'Structured milestones so your team can manage orders confidently from day one.',
     approachSteps: [
       {
-        step: '01',
-        title: 'Catalog & checkout architecture',
-        description: 'We structure categories, product variants, shipping rules, and payment methods.',
+        step: 'Step 1',
+        title: 'Catalog Architecture',
+        description: 'We organize collections, attributes, shipping zones, and payment preferences.',
       },
       {
-        step: '02',
-        title: 'Storefront UI/UX design',
-        description: 'We design clean product cards, galleries, and mobile cart drawers.',
+        step: 'Step 2',
+        title: 'Storefront Build',
+        description: 'We design and develop fast home, category, product, and cart experiences.',
       },
       {
-        step: '03',
-        title: 'Store engineering & payments',
-        description: 'We integrate gateways, inventory controls, and WhatsApp order alerts.',
+        step: 'Step 3',
+        title: 'Payments & Testing',
+        description: 'We run end-to-end test orders across UPI, cards, mobile, and email notifications.',
       },
       {
-        step: '04',
-        title: 'QA testing & live launch',
-        description: 'We test end-to-end payments, mobile speed, and tracking pixels before go-live.',
+        step: 'Step 4',
+        title: 'Launch & Handover',
+        description: 'We go live and walk your team through managing products, discounts, and orders.',
       },
     ],
-    approachClosing:
-      'A fast, reliable online storefront built to grow direct revenue every single day.',
+    approachClosing: 'Planning a new online store or moving off a slow storefront?',
+  },
+
+  'website-maintenance': {
+    serviceId: 'website-maintenance',
+    heroEyebrow: 'Website Maintenance',
+    heroTitle: 'Keep your website secure, fast, and freshly updated all year long',
+    heroSubtitle:
+      'Skip the stress of broken plugins, outdated offers, or surprise downtime. Our team handles routine updates, backups, monitoring, and quick edits for you.',
+    imageDescription: 'Website health dashboard tracking uptime, backups, and security updates.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Proactive Care Behind the Scenes',
+    offerings: [
+      {
+        id: 'security-backups',
+        title: 'Updates, security & backups',
+        description:
+          'We apply routine software and security updates safely, run malware checks, and keep automated off-site backups ready if anything goes wrong.',
+        includes: [
+          'Core & dependency updates',
+          'Scheduled off-site backups',
+          'Security & SSL checks',
+          'Quick rollback protection',
+        ],
+      },
+      {
+        id: 'monitoring-fixes',
+        title: 'Uptime, speed & form checks',
+        description:
+          'We keep an eye on site availability, broken links, page speed, and contact form delivery so customers never hit a dead end.',
+        includes: [
+          'Continuous uptime checks',
+          'Broken link & 404 cleanup',
+          'Contact & WhatsApp tests',
+          'Speed checkups',
+        ],
+      },
+      {
+        id: 'content-updates',
+        title: 'Fast ongoing content edits',
+        description:
+          'Need to update prices, swap a festive banner, add new team photos, or publish an announcement? Just message us on WhatsApp.',
+        includes: [
+          'Text, price & image edits',
+          'Seasonal banner updates',
+          'New service or offer blocks',
+          'Direct WhatsApp support',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'Peace of Mind',
+    pillarsTitle: 'Reliable Care Without Hiring In-House',
+    pillarsSubtitle: 'Launch day is just the beginning—steady upkeep keeps your site performing like new.',
+    pillars: [
+      {
+        title: 'Prevent Issues Early',
+        description:
+          'Proactive patching and monitoring catch small errors long before customers notice them.',
+      },
+      {
+        title: 'Always Up To Date',
+        description:
+          'Your hours, packages, offers, and contact details stay accurate across every page.',
+      },
+      {
+        title: 'Fast Human Support',
+        description:
+          'Reach a real person directly on WhatsApp or phone whenever you need an update.',
+      },
+    ],
+    approachEyebrow: 'Care Rhythm',
+    approachTitle: 'Simple Monthly Upkeep',
+    approachIntro: 'Predictable routines paired with responsive support whenever changes come up.',
+    approachSteps: [
+      {
+        step: 'Step 1',
+        title: 'Health Baseline',
+        description: 'We audit backups, SSL, speed, forms, and software versions on day one.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Safe Updates',
+        description: 'We back up first, apply updates cleanly, and verify key pages render properly.',
+      },
+      {
+        step: 'Step 3',
+        title: 'On-Demand Edits',
+        description: 'Send content, image, or pricing changes anytime over WhatsApp or email.',
+      },
+      {
+        step: 'Step 4',
+        title: 'Monthly Check-In',
+        description: 'Receive a concise note confirming uptime, backups, updates, and next steps.',
+      },
+    ],
+    approachClosing: 'Want dependable ongoing care for your existing website?',
+  },
+
+  seo: {
+    serviceId: 'seo',
+    heroEyebrow: 'Search Engine Optimization (SEO)',
+    heroTitle: 'Show up first on Google when ready-to-buy customers search',
+    heroSubtitle:
+      'We combine clean technical SEO, targeted on-page optimization, and Local Google Maps visibility to drive consistent organic calls, visits, and inquiries.',
+    imageDescription: 'Google search results and local map pin highlighting top-ranked visibility.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Built for Long-Term Organic Visibility',
+    offerings: [
+      {
+        id: 'technical-seo',
+        title: 'Technical SEO & Core Web Vitals',
+        description:
+          'We remove crawl errors, tune page speed, fix mobile issues, and add structured Schema.org data so Google understands and indexes every key page.',
+        includes: [
+          'Crawl & indexation fixes',
+          'Speed & mobile tuning',
+          'XML sitemap & robots.txt',
+          'Schema.org structured data',
+        ],
+      },
+      {
+        id: 'on-page-seo',
+        title: 'Keyword strategy & on-page optimization',
+        description:
+          'We map the exact phrases your customers type into Google and optimize headings, copy, titles, and internal links around real buyer intent.',
+        includes: [
+          'High-intent keyword research',
+          'Service-page content tuning',
+          'Title & meta optimization',
+          'Internal linking structure',
+        ],
+      },
+      {
+        id: 'local-seo',
+        title: 'Local SEO & Google Business Profile',
+        description:
+          'We optimize your Google Maps listing, categories, local service pages, and review flow so nearby searchers find, call, and visit you first.',
+        includes: [
+          'Google Business Profile tuning',
+          'Local "near me" targeting',
+          'NAP consistency check',
+          'Monthly ranking snapshots',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'Compounding Value',
+    pillarsTitle: 'Traffic You Keep Earning Over Time',
+    pillarsSubtitle: 'Unlike ads that stop when spend pauses, strong search rankings keep bringing leads.',
+    pillars: [
+      {
+        title: 'Intent-Driven Focus',
+        description:
+          'We target searches made by people actively looking for your service—not empty vanity traffic.',
+      },
+      {
+        title: 'Local Map Visibility',
+        description:
+          'Strong Google Maps presence captures high-converting calls and direction clicks from nearby buyers.',
+      },
+      {
+        title: 'Honest Plain Reporting',
+        description:
+          'Clear monthly updates show ranking movement, search traffic, and real inquiry actions without jargon.',
+      },
+    ],
+    approachEyebrow: 'SEO Roadmap',
+    approachTitle: 'Steady Steps Toward Page One',
+    approachIntro: 'Clean technical fixes first, followed by focused content and local authority.',
+    approachSteps: [
+      {
+        step: 'Step 1',
+        title: 'Audit & Keywords',
+        description: 'We review competitors, technical gaps, and the search terms worth winning.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Fix Foundations',
+        description: 'We clean speed, indexing, metadata, sitemaps, and structured data.',
+      },
+      {
+        step: 'Step 3',
+        title: 'Optimize Pages & Maps',
+        description: 'We sharpen service pages and tune your Google Business Profile for local searches.',
+      },
+      {
+        step: 'Step 4',
+        title: 'Measure & Refine',
+        description: 'We track Search Console data monthly and expand into new winning keywords.',
+      },
+    ],
+    approachClosing: 'Want to know how easily customers find your business on Google today?',
+  },
+
+  'google-meta-ads': {
+    serviceId: 'google-meta-ads',
+    heroEyebrow: 'Google Ads & Meta Ads',
+    heroTitle: 'Performance campaigns built for qualified calls, chats, and real sales',
+    heroSubtitle:
+      'We plan, launch, and manage targeted Google Search and Instagram/Facebook campaigns tracked directly to inquiries—inside ad accounts owned 100% by you.',
+    trustNote: 'Your ad budget is paid directly to Google and Meta from your own accounts, completely separate from our management fee.',
+    imageDescription: 'Campaign dashboard tracking Google Search and Instagram ad conversions and cost per lead.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Targeted Reach With Honest Conversion Tracking',
+    offerings: [
+      {
+        id: 'google-search-ads',
+        title: 'Google Search & Local Intent Ads',
+        description:
+          'Capture buyers actively searching for your services right now with tightly structured keywords, negative keyword cleanup, and clear call/form extensions.',
+        includes: [
+          'High-intent keyword groups',
+          'Negative keyword filtering',
+          'Call & location extensions',
+          'Dedicated landing alignment',
+        ],
+      },
+      {
+        id: 'meta-ads',
+        title: 'Instagram & Facebook Lead Campaigns',
+        description:
+          'Reach nearby and lookalike audiences with engaging creative direction, clear offers, WhatsApp click-to-message flows, and retargeting.',
+        includes: [
+          'Local & interest targeting',
+          'Ad copy & creative briefs',
+          'WhatsApp & lead-form ads',
+          'Warm audience retargeting',
+        ],
+      },
+      {
+        id: 'conversion-tracking',
+        title: 'End-to-end tracking & weekly tuning',
+        description:
+          'We wire GA4, Meta Pixel, call clicks, and WhatsApp events so every rupee is measured against real inquiries—then optimize budgets every week.',
+        includes: [
+          'GA4 & Meta Pixel setup',
+          'Call & WhatsApp attribution',
+          'Weekly bid & ad tuning',
+          'Clear cost-per-lead reports',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'Performance Discipline',
+    pillarsTitle: 'Focused on Lead Quality, Not Empty Clicks',
+    pillarsSubtitle: 'Smart targeting and tight tracking eliminate wasted spend quickly.',
+    pillars: [
+      {
+        title: 'Your Own Ad Accounts',
+        description:
+          'All campaign data, audiences, and billing live inside accounts owned strictly by your business.',
+      },
+      {
+        title: 'Real Lead Attribution',
+        description:
+          'We optimize around actual calls, WhatsApp messages, forms, and purchases—not just impressions.',
+      },
+      {
+        title: 'Continuous Refinement',
+        description:
+          'Weak ads are paused fast and winning audiences scale steadily each week.',
+      },
+    ],
+    approachEyebrow: 'Campaign Cycle',
+    approachTitle: 'Launch Fast, Learn Faster, Scale What Works',
+    approachIntro: 'Clean setup before a single ad goes live, followed by disciplined weekly tuning.',
+    approachSteps: [
+      {
+        step: 'Step 1',
+        title: 'Goal & Offer Mapping',
+        description: 'We clarify your target customer, service margin, geography, and lead goal.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Tracking & Assets',
+        description: 'We configure conversion tracking, ad copy, creatives, and landing pages.',
+      },
+      {
+        step: 'Step 3',
+        title: 'Launch & Monitor',
+        description: 'Campaigns go live with tight budgets while we watch search terms and lead quality.',
+      },
+      {
+        step: 'Step 4',
+        title: 'Optimize & Report',
+        description: 'We refine targeting weekly and share plain-language cost-per-lead summaries.',
+      },
+    ],
+    approachClosing: 'Ready to turn Google and Instagram attention into steady business inquiries?',
+  },
+
+  'domain-hosting-support': {
+    serviceId: 'domain-hosting-support',
+    heroEyebrow: 'Domain, Hosting & Digital Support',
+    heroTitle: 'Domains, fast SSL hosting, and dependable tech support under one roof',
+    heroSubtitle:
+      'Never worry about DNS mistakes, SSL warnings, business email setup, or missed domain renewals. We handle every technical detail while keeping full ownership in your name.',
+    trustNote: 'Every domain, hosting subscription, and email account stays registered in your name.',
+    imageDescription: 'Secure server stack with SSL lock, custom domain badge, and uptime protection.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Rock-Solid Foundations Without Technical Headaches',
+    offerings: [
+      {
+        id: 'domain-dns',
+        title: 'Domain registration, DNS & renewals',
+        description:
+          'We help pick and register your ideal domain, configure clean DNS records, and track upcoming renewals so your website never drops offline.',
+        includes: [
+          'Domain setup & DNS records',
+          'Renewal tracking & reminders',
+          'Registrar account ownership',
+          'Subdomain configuration',
+        ],
+      },
+      {
+        id: 'cloud-hosting-ssl',
+        title: 'High-speed hosting & SSL security',
+        description:
+          'We deploy your site on reliable, fast hosting with HTTPS SSL protection enabled from day one and smooth zero-downtime migrations when upgrading.',
+        includes: [
+          'Fast cloud hosting setup',
+          'Automatic SSL certificates',
+          'Safe host migrations',
+          'Uptime health checks',
+        ],
+      },
+      {
+        id: 'business-email-support',
+        title: 'Business email & ongoing assistance',
+        description:
+          'Build instant trust with professional email addresses (you@yourbusiness.com) configured cleanly alongside direct support whenever questions arise.',
+        includes: [
+          'Custom domain email setup',
+          'SPF, DKIM & DMARC records',
+          'Mobile email guidance',
+          'Direct WhatsApp tech help',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'Built for Reliability',
+    pillarsTitle: 'Fast, Secure, and Always Accountable',
+    pillarsSubtitle: 'One dependable partner who answers quickly instead of making you chase tickets.',
+    pillars: [
+      {
+        title: '100% Ownership',
+        description:
+          'You hold legal ownership and full login access to your domain and hosting accounts.',
+      },
+      {
+        title: 'Zero Renewal Surprises',
+        description:
+          'Proactive reminders prevent accidental domain or SSL expiration.',
+      },
+      {
+        title: 'Plain-Language Help',
+        description:
+          'We explain issues clearly and resolve technical snags without confusing jargon.',
+      },
+    ],
+    approachEyebrow: 'Setup Flow',
+    approachTitle: 'Configured Cleanly From Day One',
+    approachIntro: 'Fast turnaround with clean documentation of your digital assets.',
+    approachSteps: [
+      {
+        step: 'Step 1',
+        title: 'Audit Accounts',
+        description: 'We review existing domains, DNS, hosting, and email setups safely.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Configure & Secure',
+        description: 'We set up hosting, SSL, DNS, and email authentication records cleanly.',
+      },
+      {
+        step: 'Step 3',
+        title: 'Verify Delivery',
+        description: 'We test HTTPS loading, site speed, redirects, and inbox deliverability.',
+      },
+      {
+        step: 'Step 4',
+        title: 'Handover & Support',
+        description: 'You get organized ownership details backed by ongoing human support.',
+      },
+    ],
+    approachClosing: 'Need help moving your domain, hosting, or business email without downtime?',
+  },
+
+  'whatsapp-lead-routing': {
+    serviceId: 'whatsapp-lead-routing',
+    heroEyebrow: 'WhatsApp Business & Lead Routing',
+    heroTitle: 'Turn every website click into an instant, organized conversation',
+    heroSubtitle:
+      'We set up WhatsApp Business, pre-filled inquiry buttons, and smart form routing so every customer message reaches your team within seconds—with full context.',
+    imageDescription: 'Smart WhatsApp chat flow routing website and ad leads instantly to a business phone and sheet.',
+    whatWeDoEyebrow: 'What You Get',
+    whatWeDoTitle: 'Faster Replies and Zero Missed Inquiries',
+    offerings: [
+      {
+        id: 'whatsapp-business-setup',
+        title: 'WhatsApp Business profile & replies',
+        description:
+          'Make a sharp impression with a complete business profile, catalog items, operating hours, greeting messages, and quick-reply templates.',
+        includes: [
+          'Verified-ready business profile',
+          'Product or service catalog',
+          'Greeting & away messages',
+          'Saved quick-reply scripts',
+        ],
+      },
+      {
+        id: 'contextual-triggers',
+        title: 'One-tap buttons with smart context',
+        description:
+          'Every service, product, or ad landing page launches WhatsApp with a pre-filled message showing exactly what the customer is asking about.',
+        includes: [
+          'Floating & inline chat buttons',
+          'Service-specific pre-filled text',
+          'Mobile-friendly tap targets',
+          'Click-to-call pairing',
+        ],
+      },
+      {
+        id: 'lead-routing-tracking',
+        title: 'Instant form & lead routing',
+        description:
+          'Route website and ad-form submissions straight to WhatsApp, email, or an organized Google Sheet so your team can follow up fast and track sources.',
+        includes: [
+          'Form-to-WhatsApp routing',
+          'Auto-saved Google Sheet log',
+          'Instant email notifications',
+          'Source & campaign tags',
+        ],
+      },
+    ],
+    pillarsEyebrow: 'Speed Wins Deals',
+    pillarsTitle: 'Reply First Before Prospects Move On',
+    pillarsSubtitle: 'Businesses that respond in minutes consistently close more inquiries than those replying a day later.',
+    pillars: [
+      {
+        title: 'Effortless for Customers',
+        description:
+          'Visitors reach you on the app they already use every day without filling long forms.',
+      },
+      {
+        title: 'Context Included',
+        description:
+          'Pre-filled messages tell your team which service, project, or package caught their eye.',
+      },
+      {
+        title: 'Organized Follow-Up',
+        description:
+          'Every inquiry is logged cleanly so nothing gets buried in inbox threads or chats.',
+      },
+    ],
+    approachEyebrow: 'Setup Steps',
+    approachTitle: 'Live and Tested in Days',
+    approachIntro: 'Practical workflows designed around how your team actually answers inquiries.',
+    approachSteps: [
+      {
+        step: 'Step 1',
+        title: 'Map Lead Flow',
+        description: 'We identify who receives inquiries and what details your team needs upfront.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Configure WhatsApp',
+        description: 'We set up your profile, catalog, greeting messages, and quick replies.',
+      },
+      {
+        step: 'Step 3',
+        title: 'Connect Website & Forms',
+        description: 'We wire pre-filled chat triggers, forms, email alerts, and sheet logging.',
+      },
+      {
+        step: 'Step 4',
+        title: 'End-to-End Test',
+        description: 'We submit real test inquiries from mobile and desktop to verify instant delivery.',
+      },
+    ],
+    approachClosing: 'Want every website and ad lead landing straight on your team’s phone?',
   },
 };

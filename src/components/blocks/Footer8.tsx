@@ -23,10 +23,14 @@ const QUICK_LINKS: { label: string; to: NavTarget; hash?: string }[] = [
 ];
 
 const SERVICE_LINKS: { label: string; serviceId: string }[] = [
-  { label: 'Web Design & Development', serviceId: 'web-design-development' },
-  { label: 'SEO', serviceId: 'seo' },
-  { label: 'Google & Meta Ads', serviceId: 'seo' },
-  { label: 'Domain & Hosting Support', serviceId: 'web-design-development' },
+  { label: 'Website Design & Development', serviceId: 'web-design-development' },
+  { label: 'Website Redesign', serviceId: 'website-redesign' },
+  { label: 'E-Commerce Solutions', serviceId: 'ecommerce-solutions' },
+  { label: 'Website Maintenance', serviceId: 'website-maintenance' },
+  { label: 'Search Engine Optimization (SEO)', serviceId: 'seo' },
+  { label: 'Google Ads & Meta Ads', serviceId: 'google-meta-ads' },
+  { label: 'Domain, Hosting & Support', serviceId: 'domain-hosting-support' },
+  { label: 'WhatsApp & Lead Routing', serviceId: 'whatsapp-lead-routing' },
 ];
 
 export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {

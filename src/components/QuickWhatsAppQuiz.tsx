@@ -73,9 +73,13 @@ const COUNTRY_CODES = [
 
 const SERVICE_SHORT_HINTS: Record<string, string> = {
   'web-design-development': 'Fast, custom websites engineered to convert',
-  'ui-ux-design': 'Refined brand interfaces & interactive prototypes',
+  'website-redesign': 'Modernize a slow or outdated website safely',
   'ecommerce-solutions': 'Online stores with seamless UPI & card checkout',
-  seo: 'Google SEO, local maps & ROI-tracked ad growth',
+  'website-maintenance': 'Updates, backups, security & ongoing edits',
+  seo: 'Google rankings & Local Map Pack visibility',
+  'google-meta-ads': 'ROI-tracked Google Search & Meta ad campaigns',
+  'domain-hosting-support': 'Domains, SSL hosting, email & tech support',
+  'whatsapp-lead-routing': 'Instant WhatsApp & smart form lead routing',
 };
 
 function getPageLabel(route?: RoutePath): string {

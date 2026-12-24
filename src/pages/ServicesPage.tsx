@@ -47,7 +47,7 @@ export function ServicesPage({ initialService, onNavigate, reducedMotion }: Serv
       {/* Top Service Header & Capability Switcher */}
       <section className="pt-14 sm:pt-20 pb-12 sm:pb-16">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          {/* Interactive 4-Service Switcher Bar */}
+          {/* Interactive 8-Service Switcher Bar */}
           <div className="mb-10">
             <GlassSegmentedControl
               scrollable
@@ -82,10 +82,26 @@ export function ServicesPage({ initialService, onNavigate, reducedMotion }: Serv
             </div>
 
             <div className="lg:col-span-5">
-              <TopicSceneIllustration
-                topicId={focusedService.id}
-                caption={detail.imageDescription}
-              />
+              {focusedService.image ? (
+                <figure>
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#F2F7F6] shadow-[0_14px_38px_-14px_rgba(1,30,37,0.12)]">
+                    <img
+                      src={focusedService.image}
+                      alt={detail.imageDescription || focusedService.title}
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-center text-xs sm:text-[13px] text-[#607471]">
+                    {detail.imageDescription}
+                  </figcaption>
+                </figure>
+              ) : (
+                <TopicSceneIllustration
+                  topicId={focusedService.id}
+                  caption={detail.imageDescription}
+                />
+              )}
             </div>
           </div>
         </div>

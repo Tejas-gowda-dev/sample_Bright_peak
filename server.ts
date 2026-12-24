@@ -308,7 +308,7 @@ async function createServer() {
       '',
       '## Primary Pages',
       `- [Home](${baseUrl}/): Overview of BrightPeak services, delivery workflow, and industries served.`,
-      `- [Services](${baseUrl}/services): Detailed scope across 4 core capabilities—Website Design & Development, SEO, Google & Meta Ads, and Domain, Hosting & Support.`,
+      `- [Services](${baseUrl}/services): Detailed scope across 8 core services—Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google Ads & Meta Ads, Domain, Hosting & Ongoing Digital Support, and WhatsApp Business & Lead Routing Setup.`,
       `- [Industries](${baseUrl}/industries): Tailored websites, local SEO, and ad strategies across 14 core industries.`,
       `- [About](${baseUrl}/about): Our 5-step workflow, operating principles, and full client ownership approach.`,
       `- [Capability Previews](${baseUrl}/work): Transparent architectural blueprints across websites, SEO, paid ads, and hosting.`,

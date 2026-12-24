@@ -41,7 +41,7 @@ export function HomePage({ onNavigate, reducedMotion }: HomePageProps) {
       <TrustStripSection />
 
       <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" aria-hidden="true" />}>
-        {/* 4. Core Services (4 main offers) */}
+        {/* 4. Core Services (8 main offers) */}
         <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
         {/* 5. 5-Step Web Development Process */}

@@ -29,6 +29,7 @@ export interface ServiceItem {
     includedModules: string[];
   };
   note?: string;
+  image?: string;
   imageDescription: string;
   engagementFormat: string;
   featured?: boolean;
@@ -124,131 +125,267 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'web-design-development',
     index: '01.',
-    title: 'Website Development',
-    headline: 'High-speed websites engineered for performance, reliability, and conversion.',
+    title: 'Website Design & Development',
+    headline: 'Custom mobile-first websites designed to earn trust and convert visitors into inquiries.',
     summary:
-      'Custom, mobile-first websites and web platforms engineered with clean code, sub-second load times, and frictionless inquiry flows.',
+      'Tailored business websites engineered from scratch with crisp UI/UX, fast mobile loading, and simple inquiry paths that turn browsers into real customers.',
     description:
-      'We build fast, scalable, mobile-first websites tailored to your business—never bloated templates—so visitors trust your brand immediately and convert effortlessly.',
+      'We design and build fast, trustworthy websites aligned with your brand—never bloated templates—so customers understand what you offer immediately and reach out without friction.',
     deliverables: [
-      'Custom responsive frontend & full-stack web architecture',
-      'Mobile-first engineering with 95+ PageSpeed optimization',
-      'Direct WhatsApp, click-to-call & high-converting inquiry flows',
-      'Clean semantic markup, security hardening & 100% code ownership',
+      'Custom responsive UI/UX tailored to your brand colors and typography',
+      'Fast, mobile-first development across phones, tablets, and desktops',
+      'Click-to-call, WhatsApp chat, and smart inquiry form integration',
+      'On-page SEO structure, SSL security & 100% ownership of your site',
     ],
     expandedDetails: {
       whoItIsFor:
-        'Businesses launching a flagship digital presence or upgrading a slow site that loses mobile visitors.',
+        'Growing businesses launching a new website or replacing an outdated brochure site that fails to win inquiries.',
       timeline: '1–2 weeks for 5–7 page business sites · 3–4 weeks for custom web platforms',
       keyOutcome:
-        'Sub-second mobile performance, rock-solid reliability, and complete ownership of your source code.',
+        'A modern, fast-loading digital presence that builds instant credibility and converts mobile visitors into leads.',
       includedModules: [
-        'Modern React / TypeScript Architecture',
-        'Schema.org & OpenGraph Technical Markup',
-        'One-Tap WhatsApp & Call Lead Routing',
-        '100% Source Code & Repository Handover',
+        'Sitemap, Brand Direction & Page Layouts',
+        'Mobile-First Engineering & Speed Tuning',
+        'Google Maps, Forms & WhatsApp Integration',
+        'Full Code, Domain & Asset Ownership',
       ],
     },
-    imageDescription: 'Desktop browser and mobile device displaying a fast custom web platform.',
-    engagementFormat: 'Custom Engineering · Mobile-First Speed · 100% Ownership',
+    image: '/assets/aistudio/website_design_development.webp',
+    imageDescription: 'Desktop browser and mobile device displaying a clean custom business website.',
+    engagementFormat: 'Custom Design & Build · Mobile-First Speed · Full Ownership',
     featured: true,
   },
   {
-    id: 'ui-ux-design',
+    id: 'website-redesign',
     index: '02.',
-    title: 'UI/UX Design',
-    headline: 'Interfaces designed to impress and guide users effortlessly to action.',
+    title: 'Website Redesign',
+    headline: 'Transform an outdated, slow website into a modern, lead-generating growth asset.',
     summary:
-      'Research-driven wireframes, brand design systems, and interactive prototypes crafted for clarity, visual authority, and intuitive navigation.',
+      'Visual modernization, mobile UX fixes, speed optimization, and clearer messaging while preserving your existing Google rankings and customer URLs.',
     description:
-      'We craft refined digital interfaces and reusable component systems that elevate your brand perception, remove friction on every screen size, and turn first-time visitors into loyal customers.',
+      'If your current website looks dated, loads slowly on phones, or fails to bring inquiries, we overhaul the design, structure, and performance so visitors stay longer and contact you easily.',
     deliverables: [
-      'User journey mapping, sitemap & low-fidelity wireframe blueprints',
-      'High-fidelity desktop & mobile Figma design systems',
-      'Interactive clickable prototypes tested before development begins',
-      'Accessible typography, visual hierarchy & micro-interaction specs',
+      'UX & speed audit pinpointing why current visitors bounce',
+      'Modern mobile-first redesign aligned with your brand identity',
+      'Clean content restructuring with sharper headlines and clear calls to action',
+      'Safe URL redirects & SEO preservation so rankings stay protected',
     ],
     expandedDetails: {
       whoItIsFor:
-        'Brands and product teams seeking a distinctive, modern look and intuitive customer journeys across desktop and mobile.',
-      timeline: '1–2 weeks for full brand UI/UX system & interactive clickable prototypes',
+        'Established businesses whose existing website feels outdated, hard to navigate on mobile, or weak at generating leads.',
+      timeline: '1–3 weeks depending on existing page count and content updates',
       keyOutcome:
-        'Higher visitor trust, lower bounce rates, and a unified visual language ready for rapid engineering.',
+        'Higher visitor trust, dramatically faster page loads, and a measurable lift in inquiry conversion without losing search traffic.',
       includedModules: [
-        'Wireframe Blueprint & Information Architecture',
-        'Reusable Figma Component Library',
-        'Mobile-First Thumb Navigation Patterns',
-        'WCAG AA Contrast & Accessibility Review',
+        'Before/After Conversion & Mobile Audit',
+        'Refreshed Layout & Brand Typography',
+        '301 Redirect & Search Equity Protection',
+        'Pre-Launch Multi-Device Quality Checks',
       ],
     },
-    imageDescription: 'Interactive UI component system and high-fidelity mobile and desktop prototypes.',
-    engagementFormat: 'Figma Design Systems · Prototyping · Brand Clarity',
+    image: '/assets/aistudio/website_redesign.webp',
+    imageDescription: 'Side-by-side transformation from a cluttered legacy layout to a sharp modern website.',
+    engagementFormat: 'Modern Overhaul · SEO Preservation · Faster Mobile UX',
     featured: true,
   },
   {
     id: 'ecommerce-solutions',
     index: '03.',
-    title: 'eCommerce Solutions',
-    headline: 'Online stores built for frictionless shopping and compounding revenue.',
+    title: 'E-Commerce Solutions',
+    headline: 'High-speed online stores built for effortless shopping and repeat sales.',
     summary:
-      'Conversion-focused eCommerce storefronts with fast product discovery, seamless UPI and card checkouts, and automated order workflows.',
+      'Conversion-focused storefronts with fast product browsing, secure UPI and card checkout, order tracking, and simple inventory control.',
     description:
-      'We engineer high-converting online stores tailored to your catalog—combining rapid mobile browsing, frictionless checkout, and inventory visibility so your store sells reliably around the clock.',
+      'We build fast, mobile-first online stores that make browsing, choosing variants, and completing payment effortless on any smartphone—helping your brand sell around the clock.',
     deliverables: [
-      'Fast product catalogs with smart search, filters & variant galleries',
-      'Frictionless UPI, card & net-banking checkout integration',
-      'Order tracking, WhatsApp notifications & inventory management',
-      'Conversion-optimized product pages built to lift average order value',
+      'Custom storefront, collection & high-converting product pages',
+      'Secure UPI, card, wallet & net-banking checkout integration',
+      'Easy product, variant, pricing & inventory management setup',
+      'Product-level SEO, WhatsApp order alerts & shipping workflow setup',
     ],
     expandedDetails: {
       whoItIsFor:
-        'Retail brands, D2C founders, and wholesalers ready to sell directly online without slow checkouts or platform friction.',
-      timeline: '3–4 weeks from catalog architecture and checkout setup to live launch',
+        'D2C brands, retail shops, and product businesses ready to sell directly online without slow checkouts or platform friction.',
+      timeline: '3–4 weeks from catalog structure and payment integration to live launch',
       keyOutcome:
-        'Faster mobile shopping journeys, higher checkout completion rates, and 24/7 direct revenue.',
+        'Smooth mobile shopping journeys, fewer abandoned carts, and a store built to scale with paid and organic traffic.',
       includedModules: [
-        'Mobile-First Storefront & Product Filtering',
-        'Secure Payment Gateway & UPI Integration',
-        'Cart Recovery & WhatsApp Order Alerts',
+        'Catalog, Search & Smart Filter UX',
+        'Payment Gateway & Shipping Integration',
+        'Abandoned Cart & WhatsApp Order Alerts',
         'Analytics & Conversion Funnel Tracking',
       ],
     },
-    note: 'Built for direct ownership—no hidden transaction markups on top of your payment gateway.',
-    imageDescription: 'Modern eCommerce storefront showcasing product galleries and fast mobile checkout.',
-    engagementFormat: 'Storefront Engineering · UPI & Card Checkout · Conversion UX',
+    note: 'Built for direct ownership—you keep full control of your store, customer list, and payment gateway accounts.',
+    image: '/assets/aistudio/ecommerce_solutions.webp',
+    imageDescription: 'Modern e-commerce storefront showcasing product cards and fast mobile checkout.',
+    engagementFormat: 'Online Store Build · UPI & Card Checkout · Conversion UX',
+    featured: true,
+  },
+  {
+    id: 'website-maintenance',
+    index: '04.',
+    title: 'Website Maintenance',
+    headline: 'Keep your website fast, secure, up to date, and running without downtime.',
+    summary:
+      'Routine security patches, regular backups, uptime checks, broken-link fixes, and quick content updates handled proactively by one reliable team.',
+    description:
+      'Websites need regular care to stay reliable and secure. We handle updates, backups, speed checks, and day-to-day edits so your site keeps working smoothly while you focus on running your business.',
+    deliverables: [
+      'Routine CMS, plugin, framework & security updates',
+      'Automated off-site backups and quick disaster recovery',
+      'Uptime monitoring, broken link checks & form testing',
+      'Ongoing text, banner, image & offer updates via WhatsApp',
+    ],
+    expandedDetails: {
+      whoItIsFor:
+        'Business owners who want peace of mind knowing a dependable team keeps their live site protected, updated, and error-free.',
+      timeline: 'Ongoing monthly care with fast same-day or next-day content updates',
+      keyOutcome:
+        'Zero surprise outages, faster response to issues, and a website that always reflects your latest offers and services.',
+      includedModules: [
+        'Scheduled Backups & Restore Safety',
+        'Security Patching & Malware Scans',
+        'Speed & Core Web Vitals Checkups',
+        'Direct WhatsApp Update Requests',
+      ],
+    },
+    image: '/assets/aistudio/website_maintenance.webp',
+    imageDescription: 'Website health dashboard showing security checks, uptime monitoring, and routine updates.',
+    engagementFormat: 'Proactive Care · Backups & Security · Quick Content Edits',
     featured: true,
   },
   {
     id: 'seo',
-    index: '04.',
-    title: 'SEO and Digital Marketing',
-    headline: 'Be found first on Google and turn targeted campaigns into measurable growth.',
+    index: '05.',
+    title: 'Search Engine Optimization (SEO)',
+    headline: 'Get found first on Google when nearby and high-intent customers search.',
     summary:
-      'Technical SEO, Local Google Maps optimization, and performance-tracked Google and Meta ad campaigns focused on qualified leads and ROI.',
+      'Technical SEO, on-page keyword optimization, Google Business Profile tuning, and Local Map Pack visibility built for steady organic inquiries.',
     description:
-      'We combine compounding technical and local SEO with high-intent Google Search and Meta ad campaigns—tracking every click to real phone calls, WhatsApp inquiries, and revenue.',
+      'We optimize your website structure, content, and local Google presence so real customers actively searching for your services find your business ahead of competitors—month after month.',
     deliverables: [
-      'Technical SEO, Core Web Vitals tuning & Schema.org rich snippets',
-      'Google Business Profile & local search optimization for top rankings',
-      'Targeted Google Search & Meta (Instagram & Facebook) ad campaigns',
-      'End-to-end call, WhatsApp & conversion attribution reporting',
+      'Technical SEO audits, page speed fixes & Schema.org structured data',
+      'Keyword research, service-page optimization & metadata cleanup',
+      'Google Business Profile & Local Map Pack ("near me") optimization',
+      'Clear monthly ranking, traffic & inquiry progress summaries',
     ],
     expandedDetails: {
       whoItIsFor:
-        'Growing businesses ready to capture high-intent Google searchers and scale qualified leads across search and social.',
-      timeline: 'Paid campaigns live in 5–7 days · Organic SEO authority compounding month over month',
+        'Local and growing businesses ready to earn consistent, high-intent leads from Google Search without relying solely on ads.',
+      timeline: 'Foundations fixed in weeks 1–2 · Organic visibility compounding over 3–6 months',
       keyOutcome:
-        'Consistent qualified inquiries, stronger organic rankings, and 100% client-owned ad and analytics accounts.',
+        'Higher search rankings for revenue-driving keywords, stronger local map calls, and lower long-term cost per lead.',
       includedModules: [
-        'Keyword & Competitor Search Gap Mapping',
-        'Google Business Profile & Map Pack Optimization',
-        '100% Client-Owned Google & Meta Ad Accounts',
-        'Plain-Language Monthly Traffic & ROI Reports',
+        'Keyword & Competitor Gap Research',
+        'On-Page & Local Landing Optimization',
+        'Google Search Console & Analytics Setup',
+        'Plain-Language Monthly Growth Reports',
       ],
     },
-    note: 'Your ad budget is paid directly to Google and Meta from your own accounts, completely separate from our management fee.',
-    imageDescription: 'Search ranking growth analytics paired with targeted digital campaign conversion metrics.',
-    engagementFormat: 'Technical & Local SEO · Google & Meta Ads · ROI Tracking',
+    image: '/assets/aistudio/search_engine_optimization_seo.webp',
+    imageDescription: 'Google search results and local map pin highlighting top-ranked business visibility.',
+    engagementFormat: 'Technical & Local SEO · Map Pack Visibility · Organic Leads',
+    featured: true,
+  },
+  {
+    id: 'google-meta-ads',
+    index: '06.',
+    title: 'Google Ads & Meta Ads (Performance Marketing)',
+    headline: 'Targeted ad campaigns built around qualified calls, WhatsApp chats, and real sales.',
+    summary:
+      'High-intent Google Search ads and scroll-stopping Instagram & Facebook campaigns tracked end-to-end to real inquiries and return on spend.',
+    description:
+      'We plan, launch, and optimize focused Google and Meta campaigns aimed at the exact audiences ready to buy—eliminating wasted ad spend with clear conversion tracking and regular optimization.',
+    deliverables: [
+      'Campaign strategy, keyword targeting & local audience segmentation',
+      'Ad copywriting, visual creative direction & dedicated landing pages',
+      'Conversion tracking for calls, WhatsApp clicks, forms & purchases',
+      'Weekly bid optimization, budget pacing & honest performance reporting',
+    ],
+    expandedDetails: {
+      whoItIsFor:
+        'Businesses looking to generate steady daily inquiries, appointments, site visits, or online orders with measurable ROI.',
+      timeline: 'Campaign setup & tracking live within 5–7 days · Ongoing weekly tuning',
+      keyOutcome:
+        'Consistent qualified lead flow backed by transparent cost-per-lead tracking inside your own ad accounts.',
+      includedModules: [
+        'Google Search & Local Intent Campaigns',
+        'Meta (Instagram & Facebook) Lead Ads',
+        'Pixel, GA4 & Conversion Event Setup',
+        '100% Client-Owned Ad Accounts',
+      ],
+    },
+    note: 'Your ad spend goes directly to Google and Meta from your own accounts, completely separate from our management fee.',
+    image: '/assets/aistudio/google_ads_meta_ads.webp',
+    imageDescription: 'Campaign dashboard tracking Google Search and Instagram ad conversions and cost per lead.',
+    engagementFormat: 'Google Search & Meta Ads · Lead Tracking · ROI Focus',
+    featured: true,
+  },
+  {
+    id: 'domain-hosting-support',
+    index: '07.',
+    title: 'Domain, Hosting & Ongoing Digital Support',
+    headline: 'Reliable domains, fast SSL hosting, business email, and worry-free tech support.',
+    summary:
+      'Complete setup and management of your domain name, high-speed cloud hosting, SSL certificates, DNS records, and professional business emails.',
+    description:
+      'Stop juggling confusing registrar logins and unexpected renewal expirations. We configure fast, secure hosting and handle every DNS, SSL, and email detail while keeping full ownership in your name.',
+    deliverables: [
+      'Domain registration, DNS setup & timely renewal reminders',
+      'Fast, secure cloud hosting configuration with HTTPS SSL certificates',
+      'Professional business email setup (you@yourdomain.com)',
+      'Migration support, uptime protection & direct human assistance',
+    ],
+    expandedDetails: {
+      whoItIsFor:
+        'Businesses that want dependable, hassle-free infrastructure and a single point of contact whenever technical questions arise.',
+      timeline: 'Setup or seamless migration completed within 24–72 hours',
+      keyOutcome:
+        'Fast server response, valid SSL protection, uninterrupted email delivery, and zero risk of accidental domain expiry.',
+      includedModules: [
+        'Domain, DNS & Renewal Management',
+        'High-Speed Cloud Hosting & SSL',
+        'Custom Domain Email Configuration',
+        'Full Ownership in Client’s Name',
+      ],
+    },
+    image: '/assets/aistudio/domain_hosting_digital_support.webp',
+    imageDescription: 'Secure server stack with SSL lock, custom domain badge, and uptime protection.',
+    engagementFormat: 'Domain & DNS · Fast SSL Hosting · Business Email Support',
+    featured: true,
+  },
+  {
+    id: 'whatsapp-lead-routing',
+    index: '08.',
+    title: 'WhatsApp Business & Lead Routing Setup',
+    headline: 'Capture every website inquiry instantly and route leads directly to your team.',
+    summary:
+      'One-tap WhatsApp chat flows, pre-filled inquiry messages, automated welcome replies, and instant lead forwarding so no prospect slips through the cracks.',
+    description:
+      'Most customers prefer a quick WhatsApp message over waiting on email. We configure WhatsApp Business, smart website forms, and instant lead routing so inquiries reach the right person in seconds.',
+    deliverables: [
+      'WhatsApp Business profile, catalog, greeting & quick-reply setup',
+      'One-tap website WhatsApp buttons with context-rich pre-filled messages',
+      'Smart inquiry forms routed straight to WhatsApp, email, or Google Sheets',
+      'Click-to-call tracking & response workflow setup for your sales team',
+    ],
+    expandedDetails: {
+      whoItIsFor:
+        'Service businesses, clinics, real estate teams, salons, and retailers who close deals through fast phone and WhatsApp follow-ups.',
+      timeline: 'Complete setup and end-to-end lead testing within 3–5 business days',
+      keyOutcome:
+        'Faster response times, cleaner lead details, and higher conversion from website clicks and ad campaigns into real bookings.',
+      includedModules: [
+        'WhatsApp Business Profile & Quick Replies',
+        'Pre-Filled Page & Service Triggers',
+        'Form-to-Sheet / Email / WhatsApp Routing',
+        'Lead Source & Click Attribution Setup',
+      ],
+    },
+    image: '/assets/aistudio/whatsapp_business_lead_routing.webp',
+    imageDescription: 'Smart WhatsApp chat flow routing website and ad leads instantly to a business phone and sheet.',
+    engagementFormat: 'WhatsApp Business · Instant Alerts · Zero Missed Leads',
     featured: true,
   },
 ];

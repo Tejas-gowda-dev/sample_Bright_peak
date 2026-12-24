@@ -33,9 +33,9 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
     ogType: 'website',
   },
   '/services': {
-    title: 'Services – Websites, SEO, Google & Meta Ads, Hosting & Support | BrightPeak',
+    title: 'Services – Websites, Redesign, E-Commerce, SEO, Ads & Support | BrightPeak',
     description:
-      'Explore BrightPeak services across Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
+      'Explore BrightPeak services: Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google & Meta Ads, Domain & Hosting Support, and WhatsApp Business & Lead Routing Setup.',
     path: '/services',
     breadcrumbLabel: 'Services',
     ogType: 'website',
@@ -146,9 +146,13 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
         'Web development and digital growth agency helping businesses grow online with Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
       knowsAbout: [
         'Website Design & Development',
+        'Website Redesign',
+        'E-Commerce Solutions',
+        'Website Maintenance',
         'Search Engine Optimization (SEO)',
-        'Google Ads & Meta Ads',
-        'Domain, Hosting & Digital Support',
+        'Google Ads & Meta Ads (Performance Marketing)',
+        'Domain, Hosting & Ongoing Digital Support',
+        'WhatsApp Business & Lead Routing Setup',
       ],
       serviceType: SERVICES.map((s) => s.title),
       areaServed: 'Worldwide',

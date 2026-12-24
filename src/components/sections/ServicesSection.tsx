@@ -8,10 +8,14 @@ import {
   ChevronUp,
   Clock,
   LayoutTemplate,
-  Palette,
+  Megaphone,
+  MessageCircle,
+  RefreshCw,
   Search,
+  Server,
   ShoppingBag,
   Target,
+  Wrench,
 } from 'lucide-react';
 import { SERVICES, type NavTarget } from '../../data/siteData';
 import { AnimatedIcon3D } from '../AnimatedIcon3D';
@@ -26,9 +30,13 @@ interface ServicesSectionProps {
 
 const SERVICE_ICONS: Record<string, ComponentType<{ className?: string; strokeWidth?: number }>> = {
   'web-design-development': LayoutTemplate,
-  'ui-ux-design': Palette,
+  'website-redesign': RefreshCw,
   'ecommerce-solutions': ShoppingBag,
+  'website-maintenance': Wrench,
   seo: Search,
+  'google-meta-ads': Megaphone,
+  'domain-hosting-support': Server,
+  'whatsapp-lead-routing': MessageCircle,
 };
 
 export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionProps) {
@@ -57,13 +65,14 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
           >
             Our Services
           </h2>
-          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#354E52] max-w-2xl">
-            Four focused capabilities — Website Development, UI/UX Design, eCommerce Solutions, and
-            SEO and Digital Marketing — engineered for speed, clarity, and measurable growth.
+          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#354E52] max-w-3xl">
+            End-to-end digital execution under one roof—from custom websites, redesigns, online
+            stores, and maintenance to SEO, Google &amp; Meta Ads, hosting, and instant WhatsApp
+            lead routing.
           </p>
         </div>
 
-        {/* 4 Elevated Service Cards — Rendered Immediately with Zero Scroll-Trigger Delay */}
+        {/* 8 Service Cards — Rendered Immediately with Zero Scroll-Trigger Delay */}
         <div className="services-4card-grid mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
           {SERVICES.map((service, idx) => {
             const IconComp = SERVICE_ICONS[service.id] ?? LayoutTemplate;
@@ -97,12 +106,29 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     </div>
                   </div>
 
-                  {/* Mini-UI 3D/Glassmorphic Preview */}
-                  <TopicSceneIllustration
-                    topicId={service.id}
-                    caption={service.engagementFormat}
-                    className="mb-5"
-                  />
+                  {/* Service 3D Illustration Preview */}
+                  {service.image ? (
+                    <figure className="mb-5">
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#F2F7F6]">
+                        <img
+                          src={service.image}
+                          alt={service.imageDescription || service.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-peak group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <figcaption className="mt-2.5 text-center text-xs text-[#607471]">
+                        {service.engagementFormat}
+                      </figcaption>
+                    </figure>
+                  ) : (
+                    <TopicSceneIllustration
+                      topicId={service.id}
+                      caption={service.engagementFormat}
+                      className="mb-5"
+                    />
+                  )}
 
                   {/* Always Visible: Headline + Description */}
                   <h4 className="font-[Sora] text-base sm:text-lg font-semibold text-[#011E25] leading-snug">
@@ -208,7 +234,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                         size="sm"
                         onClick={() => onNavigate('#quick-inquiry', { service: service.title })}
                       >
-                        <span>Get Free Audit for {service.title.split(' ')[0]}</span>
+                        <span>Get a Free Audit</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </GlassButton>
 

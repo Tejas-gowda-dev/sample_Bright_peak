@@ -160,7 +160,9 @@ function renderSceneSvg(id: string) {
         </svg>
       );
 
-    // 5. Ads Management / Digital Support legacy fallbacks
+    // 5. Google & Meta Ads / Domain, Hosting & Ongoing Support
+    case 'google-meta-ads':
+    case 'domain-hosting-support':
     case 'ads-management':
     case 'digital-support':
       return (
@@ -189,6 +191,68 @@ function renderSceneSvg(id: string) {
             strokeLinejoin="round"
           />
           <rect x="221" y="114" width="48" height="8" rx="4" fill="#8BC5B9" fillOpacity="0.35" />
+        </svg>
+      );
+
+    // 6. Website Redesign: Before / After browser comparison
+    case 'website-redesign':
+      return (
+        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
+          <rect x="26" y="32" width="114" height="106" rx="10" fill="#F2F8F6" stroke="#C6DBD5" strokeWidth="1.5" />
+          <rect x="40" y="46" width="54" height="7" rx="3.5" fill="#9BB5AE" />
+          <rect x="40" y="61" width="86" height="22" rx="4" fill="#DCE8E4" />
+          <rect x="40" y="91" width="40" height="32" rx="4" fill="#DCE8E4" />
+          <rect x="86" y="91" width="40" height="32" rx="4" fill="#DCE8E4" />
+          <path d="M148 85H172M166 78L173 85L166 92" stroke="#02998D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="180" y="22" width="114" height="126" rx="12" fill="#FFFFFF" stroke="#02998D" strokeWidth="2" />
+          <rect x="194" y="36" width="38" height="6" rx="3" fill="#02998D" />
+          <rect x="256" y="35" width="24" height="8" rx="4" fill="#011E25" />
+          <rect x="194" y="52" width="86" height="32" rx="6" fill="#011E25" />
+          <rect x="204" y="62" width="50" height="5" rx="2.5" fill="#FFFFFF" />
+          <rect x="204" y="72" width="34" height="5" rx="2.5" fill="#8BC5B9" />
+          <rect x="194" y="92" width="40" height="40" rx="6" fill="#F2F8F6" />
+          <rect x="240" y="92" width="40" height="40" rx="6" fill="#F2F8F6" />
+        </svg>
+      );
+
+    // 7. Website Maintenance: Health checks & uptime shield
+    case 'website-maintenance':
+      return (
+        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
+          <rect x="34" y="22" width="184" height="126" rx="12" fill="#FFFFFF" stroke="#C6DBD5" strokeWidth="2" />
+          <rect x="50" y="38" width="152" height="24" rx="6" fill="#F2F8F6" />
+          <circle cx="66" cy="50" r="6" fill="#02998D" />
+          <rect x="80" y="47" width="86" height="6" rx="3" fill="#011E25" />
+          <rect x="50" y="72" width="152" height="24" rx="6" fill="#F2F8F6" />
+          <circle cx="66" cy="84" r="6" fill="#02998D" />
+          <rect x="80" y="81" width="102" height="6" rx="3" fill="#011E25" />
+          <rect x="50" y="106" width="152" height="24" rx="6" fill="#F2F8F6" />
+          <circle cx="66" cy="118" r="6" fill="#02998D" />
+          <rect x="80" y="115" width="76" height="6" rx="3" fill="#011E25" />
+          <rect x="206" y="40" width="80" height="90" rx="14" fill="#011E25" stroke="#02998D" strokeWidth="2" />
+          <path d="M246 56L264 63V79C264 90 256 100 246 104C236 100 228 90 228 79V63L246 56Z" fill="#02998D" />
+          <path d="M239 80L244 85L254 74" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    // 8. WhatsApp Business & Lead Routing: Chat flow + instant routing
+    case 'whatsapp-lead-routing':
+      return (
+        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
+          <rect x="36" y="20" width="118" height="130" rx="14" fill="#011E25" stroke="#02998D" strokeWidth="2" />
+          <rect x="46" y="34" width="98" height="24" rx="8" fill="#02998D" />
+          <rect x="56" y="43" width="62" height="6" rx="3" fill="#FFFFFF" />
+          <rect x="46" y="68" width="82" height="28" rx="8" fill="#0D333C" />
+          <rect x="56" y="79" width="58" height="6" rx="3" fill="#8BC5B9" />
+          <rect x="62" y="106" width="82" height="28" rx="8" fill="#F2F8F6" />
+          <rect x="72" y="117" width="60" height="6" rx="3" fill="#011E25" />
+          <path d="M162 85H194M188 78L195 85L188 92" stroke="#02998D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="202" y="32" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#02998D" strokeWidth="1.8" />
+          <circle cx="220" cy="54" r="7" fill="#02998D" />
+          <rect x="234" y="51" width="40" height="6" rx="3" fill="#011E25" />
+          <rect x="202" y="92" width="84" height="44" rx="10" fill="#F2F8F6" stroke="#C6DBD5" strokeWidth="1.8" />
+          <circle cx="220" cy="114" r="7" fill="#011E25" />
+          <rect x="234" y="111" width="40" height="6" rx="3" fill="#011E25" />
         </svg>
       );
 
