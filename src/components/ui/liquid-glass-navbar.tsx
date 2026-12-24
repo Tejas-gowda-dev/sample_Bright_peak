@@ -141,7 +141,7 @@ function buildNimbusCss(filterId: string) {
   -webkit-backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.08);
   backdrop-filter:url(#${filterId}) blur(2px) saturate(1.22) brightness(1.08)
 }
-.nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
+.nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;max-width:none;max-height:none;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{
   display:none;position:absolute;top:0;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width,height,opacity;
@@ -199,7 +199,7 @@ function buildNimbusCss(filterId: string) {
 /* ---------- the water shader ---------- */
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FRAG = `precision highp float;
-uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;uniform float uRad;
+uniform vec2 uRes;uniform vec2 uBuf;uniform float uTime;uniform vec4 uPill;uniform float uRad;
 uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdCap(vec2 p,vec4 B,float sy){p-=B.xy;p.y/=sy;p.x=max(abs(p.x)-B.z,0.);return(length(p)-B.w)*min(1.,sy);}
@@ -214,7 +214,7 @@ float waves(vec2 p){float w=0.;
 float H(vec2 p){float dp=pillD(p);return lens(dp,min(uPill.z,uPill.w)*.36)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,7.,-dp);}
 float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
 void main(){
- vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
+ vec2 p=vec2(gl_FragCoord.x/max(uBuf.x,1.),1.-gl_FragCoord.y/max(uBuf.y,1.))*uRes;
  float dp=pillD(p);float dd=dropD(p);
  float h0=H(p);vec3 n=normalize(vec3(h0-H(p+vec2(1.,0.)),h0-H(p+vec2(0.,1.)),1.));
  vec3 V=vec3(0.,0.,1.);
@@ -305,7 +305,7 @@ function initGL(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u: Record<string, WebGLUniformLocation | null> = {};
-  for (const n of ['uRes', 'uDpr', 'uTime', 'uPill', 'uRad', 'uBlob', 'uSy', 'uRip', 'uMouse', 'uDark', 'uAmb']) {
+  for (const n of ['uRes', 'uBuf', 'uTime', 'uPill', 'uRad', 'uBlob', 'uSy', 'uRip', 'uMouse', 'uDark', 'uAmb']) {
     u[n] = gl.getUniformLocation(p, n);
   }
   return { gl, u };
@@ -370,10 +370,25 @@ export function LiquidNavbar({
     const r = T.r * (1 - 0.3 * thin);
     if (s.glc) {
       const { gl: g, u } = s.glc;
+      const cv = canvasRef.current;
+      const W = s.w + PAD * 2;
+      const Hh = s.h + PAD * 2;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (cv && W > PAD * 2 && Hh > PAD * 2) {
+        const bw = Math.round(W * dpr);
+        const bh = Math.round(Hh * dpr);
+        if (cv.width !== bw || cv.height !== bh) {
+          cv.width = bw;
+          cv.height = bh;
+        }
+        const cssW = `${W}px`;
+        const cssH = `${Hh}px`;
+        if (cv.style.width !== cssW) cv.style.width = cssW;
+        if (cv.style.height !== cssH) cv.style.height = cssH;
+      }
       g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight);
-      g.uniform2f(u.uRes, s.w + PAD * 2, s.h + PAD * 2);
-      g.uniform1f(u.uDpr, dpr);
+      g.uniform2f(u.uRes, W, Hh);
+      g.uniform2f(u.uBuf, g.drawingBufferWidth, g.drawingBufferHeight);
       g.uniform1f(u.uTime, s.time);
       g.uniform4f(u.uPill, PAD, PAD, s.w, s.h);
       g.uniform1f(u.uRad, s.vertical ? 26 : s.h * 0.5);
@@ -576,12 +591,14 @@ export function LiquidNavbar({
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = navW + PAD * 2;
       const Hh = navH + PAD * 2;
-      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
-        cv.width = Math.round(W * dpr);
-        cv.height = Math.round(Hh * dpr);
-        cv.style.width = `${W}px`;
-        cv.style.height = `${Hh}px`;
+      const bw = Math.round(W * dpr);
+      const bh = Math.round(Hh * dpr);
+      if (cv.width !== bw || cv.height !== bh) {
+        cv.width = bw;
+        cv.height = bh;
       }
+      cv.style.width = `${W}px`;
+      cv.style.height = `${Hh}px`;
     }
 
     if (!elMetrics) {
@@ -671,22 +688,45 @@ export function LiquidNavbar({
   measureRef.current = measure;
   React.useEffect(() => {
     let lastW = -1;
+    let lastH = -1;
+    let lastDpr = -1;
     let rafId = 0;
+    const scheduleMeasure = (resetReady: boolean) => {
+      if (resetReady) st.current.ready = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        measureRef.current();
+      });
+    };
     const ro = new ResizeObserver((entries) => {
-      const w = Math.round(entries[0]?.contentRect?.width ?? 0);
-      if (w !== lastW && w > 0) {
+      const rect = entries[0]?.contentRect;
+      const w = Math.round(rect?.width ?? 0);
+      const h = Math.round(rect?.height ?? 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if ((w !== lastW || h !== lastH || dpr !== lastDpr) && w > 0 && h > 0) {
         lastW = w;
-        st.current.ready = false;
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-          rafId = 0;
-          measureRef.current();
-        });
+        lastH = h;
+        lastDpr = dpr;
+        scheduleMeasure(true);
       }
     });
     if (navRef.current) ro.observe(navRef.current);
+    const onResize = () => {
+      lastDpr = Math.min(window.devicePixelRatio || 1, 2);
+      scheduleMeasure(true);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) scheduleMeasure(true);
+      });
+    }
     return () => {
+      cancelled = true;
       ro.disconnect();
+      window.removeEventListener('resize', onResize);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);

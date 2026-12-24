@@ -1,22 +1,32 @@
-import type { ComponentType } from 'react';
-import { useRef } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   Briefcase,
   Building2,
+  Camera,
+  Car,
+  CheckCircle2,
+  Dumbbell,
   Flower2,
   GraduationCap,
   HeartPulse,
+  Lightbulb,
+  Plane,
   ShoppingBag,
+  Store,
   Trophy,
+  UserRound,
   UtensilsCrossed,
+  X,
 } from 'lucide-react';
-import { useGSAP } from '@gsap/react';
-import { gsap, EASE_PEAK } from '../../animations/gsapSetup';
 import { INDUSTRIES, type NavTarget } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
 import { AnimatedIcon3D } from '../AnimatedIcon3D';
 import { ScrollRevealText } from '../ScrollRevealText';
+import { GlassButton } from '../ui/GlassButton';
+
+type IndustryItem = (typeof INDUSTRIES)[number];
 
 interface IndustriesSectionProps {
   initialIndustry?: string;
@@ -36,61 +46,70 @@ export const INDUSTRY_ICONS: Record<
   education: GraduationCap,
   ecommerce: ShoppingBag,
   beauty: Flower2,
+  travel: Plane,
+  automotive: Car,
+  events: Camera,
+  gym: Dumbbell,
+  'local-shops': Store,
+  portfolio: UserRound,
 };
 
 export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSectionProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem | null>(null);
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
+  useEffect(() => {
+    if (!selectedIndustry) return;
 
-      gsap.from('.industry-tile', {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.06,
-        ease: EASE_PEAK,
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.industries-tile-grid',
-          start: 'top 84%',
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef, dependencies: [reducedMotion] }
-  );
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedIndustry(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedIndustry]);
+
+  const ActiveModalIcon = selectedIndustry
+    ? INDUSTRY_ICONS[selectedIndustry.id] ?? Briefcase
+    : Briefcase;
 
   return (
     <section
       id="industries"
-      ref={sectionRef}
       aria-labelledby="industries-heading"
-      className="scroll-mt-28 bg-[#F2F8F6] text-[#011E25] py-20 sm:py-28 border-b border-[#DCE8E4]"
+      className="scroll-mt-28 bg-[#FFFFFF] text-[#011E25] py-20 sm:py-28"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Centered Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12">
-          <p className="text-xs sm:text-sm font-semibold text-[#02998D] mb-3">
-            05. Industries We Serve · 8 Specialized Verticals
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12 sm:pb-14">
+          <p className="font-[Sora] text-sm font-semibold text-[#02998D] mb-2.5">
+            Industries We Serve
           </p>
           <ScrollRevealText
             id="industries-heading"
             as="h2"
             mode="reveal"
             reducedMotion={reducedMotion}
-            text="Tailored websites and customer acquisition systems for 8 core industries."
-            className="font-[Sora] text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.16] text-[#011E25]"
+            text="Tailored Websites & Digital Growth for Your Industry"
+            className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.14] text-[#011E25]"
           />
-          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#526865] max-w-2xl">
-            Tap any of the 8 core industries below to open its dedicated industry page and explore
-            the specific buyer challenges, solutions, and deliverables we build.
+          <p className="mt-4 text-sm sm:text-[16px] leading-[1.68] text-[#526865] max-w-3xl">
+            Every industry wins customers differently. A real estate buyer looks for project clarity
+            and location trust; a clinic patient wants fast appointment booking; a retail shopper
+            expects effortless checkout. At Brightpeak, we build custom websites, SEO, and ad
+            campaigns engineered specifically around how your customers search, trust, and buy.
           </p>
         </div>
 
-        {/* 8 Core Industry Cards — Clicking any card goes directly to /industries */}
-        <div className="industries-tile-grid scroll-3d-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {/* 12 Industry Verticals — Responsive 3x4 / 4x3 Grid */}
+        <div className="industries-tile-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {INDUSTRIES.map((industry, idx) => {
             const IconComp = INDUSTRY_ICONS[industry.id] ?? Briefcase;
 
@@ -98,40 +117,157 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
               <button
                 key={industry.id}
                 type="button"
-                onClick={() => onNavigate('/industries', { industry: industry.id })}
-                className="industry-tile group rounded-2xl bg-white border border-[#DCE8E4] hover:border-[#02998D] p-5 sm:p-6 text-left transition-all duration-200 ease-peak hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(1,30,37,0.04)] hover:shadow-[0_14px_34px_rgba(2,153,141,0.14)] cursor-pointer flex flex-col justify-between gap-4"
+                onClick={() => setSelectedIndustry(industry)}
+                className="industry-tile group rounded-[22px] bg-[#F2F8F6] hover:bg-[#E8F2ED] p-6 text-left transition-all duration-200 ease-peak hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
               >
                 <div className="flex items-start gap-3.5">
                   <AnimatedIcon3D
                     icon={IconComp}
                     theme="teal"
                     size="sm"
-                    floatDelay={idx * 0.3}
+                    floatDelay={idx * 0.2}
                     reducedMotion={reducedMotion}
                   />
-                  <div className="min-w-0 flex-1">
-                    <span className="block font-mono text-xs font-semibold tabular-nums text-[#02998D]">
-                      0{idx + 1}.
-                    </span>
-                    <h3 className="mt-0.5 font-[Sora] text-base sm:text-lg font-semibold text-[#011E25] group-hover:text-[#02998D] transition-colors leading-snug">
-                      {industry.name}
-                    </h3>
-                  </div>
+                  <h3 className="font-[Sora] text-base sm:text-[17px] font-semibold text-[#011E25] group-hover:text-[#02998D] transition-colors leading-snug">
+                    {industry.name}
+                  </h3>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#526865] leading-relaxed">
+                <p className="text-sm text-[#526865] leading-[1.6]">
                   {industry.headline}
                 </p>
 
-                <div className="pt-3 border-t border-[#DCE8E4] flex items-center justify-between text-xs font-semibold text-[#02998D]">
-                  <span>View Industry Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                <div className="pt-2 flex items-center justify-between text-xs font-semibold text-[#02998D]">
+                  <span>View Solution &amp; Deliverables</span>
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </div>
               </button>
             );
           })}
         </div>
       </div>
+
+      {/* Challenge -> Solution -> Deliverables Modal */}
+      {selectedIndustry && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="industry-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            className="absolute inset-0 bg-[#011E25]/60"
+            onClick={() => setSelectedIndustry(null)}
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 w-full max-w-[760px] max-h-[88svh] overflow-y-auto rounded-[28px] bg-white text-[#011E25] p-6 sm:p-9 shadow-[0_30px_80px_rgba(1,30,37,0.28)]">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F8F6] text-[#02998D] shrink-0">
+                  <ActiveModalIcon className="w-6 h-6" strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-[#02998D]">
+                    {selectedIndustry.name}
+                  </p>
+                  <h3
+                    id="industry-modal-title"
+                    className="mt-1 font-[Sora] text-xl sm:text-2xl font-semibold text-[#011E25] leading-snug"
+                  >
+                    {selectedIndustry.headline}
+                  </h3>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedIndustry(null)}
+                aria-label="Close industry details"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F6] text-[#011E25] hover:bg-[#02998D] hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <p className="mt-5 text-sm sm:text-[15px] leading-[1.68] text-[#526865]">
+              <span className="font-semibold text-[#011E25]">Who this covers: </span>
+              {selectedIndustry.covers ?? selectedIndustry.overview}
+            </p>
+
+            {/* The Challenge -> How Brightpeak Helps */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-2xl bg-[#F2F8F6] p-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#011E25] mb-2">
+                  <AlertTriangle className="w-4 h-4 text-[#02998D] shrink-0" aria-hidden="true" />
+                  <span>The Challenge</span>
+                </div>
+                <p className="text-sm leading-[1.65] text-[#526865]">
+                  {selectedIndustry.challenge}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-[#011E25] text-[#F2F8F6] p-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#8BC5B9] mb-2">
+                  <Lightbulb className="w-4 h-4 text-[#8BC5B9] shrink-0" aria-hidden="true" />
+                  <span>How Brightpeak Helps</span>
+                </div>
+                <p className="text-sm leading-[1.65] text-[#E6F1EE]">
+                  {selectedIndustry.solution}
+                </p>
+              </div>
+            </div>
+
+            {/* What We Deliver */}
+            <div className="mt-6">
+              <p className="text-xs font-semibold text-[#02998D] mb-3">What We Deliver</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {selectedIndustry.solutions.map((deliverable) => (
+                  <li
+                    key={deliverable}
+                    className="rounded-xl bg-[#F2F8F6] px-4 py-3 flex items-start gap-2.5 text-sm text-[#011E25]"
+                  >
+                    <CheckCircle2
+                      className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug font-medium">{deliverable}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <GlassButton
+                tone="teal"
+                onClick={() => {
+                  const id = selectedIndustry.id;
+                  setSelectedIndustry(null);
+                  onNavigate('/industries', { industry: id });
+                }}
+              >
+                <span>Open Full Industry Page</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </GlassButton>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedIndustry(null);
+                  onNavigate('#quick-inquiry');
+                }}
+                className="text-sm font-semibold text-[#011E25] hover:text-[#02998D] transition-colors px-3 py-2 cursor-pointer"
+              >
+                Request a Free Audit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

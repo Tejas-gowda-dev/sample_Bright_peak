@@ -1,11 +1,9 @@
-import { useRef } from 'react';
-import studioArchitectureImg from '../../assets/images/studio_architecture_1796412667790.webp';
-import { BRAND, INDUSTRIES, SERVICES, type NavTarget } from '../../data/siteData';
+import { useState, type FormEvent } from 'react';
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { BRAND, type NavTarget } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
-import {
-  LiquidGlassWordmarkFooter,
-  type GlassFooterLinkGroup,
-} from '../ui/liquid-glass-wordmark-footer';
+import { BrightPeakLogo } from '../BrightPeakLogo';
+import { WhatsAppGlyph } from '../QuickWhatsAppQuiz';
 
 export interface Footer8Props {
   onNavigate: (to: NavTarget, options?: NavigateOptions) => void;
@@ -14,183 +12,290 @@ export interface Footer8Props {
   reducedMotion: boolean;
 }
 
-const FOOTER_COMPANY_LINKS: { label: string; to: NavTarget }[] = [
+const QUICK_LINKS: { label: string; to: NavTarget; hash?: string }[] = [
   { label: 'Home', to: '/' },
-  { label: 'Core Services', to: '/services' },
-  { label: 'About & Credibility', to: '/about' },
-  { label: 'Capability Previews', to: '/work' },
-  { label: 'Resources & Playbooks', to: '/insights' },
-  { label: 'Book a Call', to: '/book-a-call' },
+  { label: 'Services', to: '/', hash: 'services' },
+  { label: 'Process', to: '/', hash: 'our-process' },
+  { label: 'Industries', to: '/', hash: 'industries' },
+  { label: 'About', to: '/', hash: 'about-brightpeak' },
+  { label: 'FAQs', to: '/', hash: 'faq' },
+  { label: 'Contact', to: '/', hash: 'quick-inquiry' },
 ];
 
-function AscendingPeakPrismMark() {
-  return (
-    <svg
-      width="30"
-      height="26"
-      viewBox="0 0 38 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M2 28L14.8 4.5L23.6 20.4L18.8 28H2Z" fill="#02998D" />
-      <path
-        d="M14.8 4.5L23.6 20.4L18.8 28H11.4L14.8 4.5Z"
-        fill="#011E25"
-        fillOpacity="0.22"
-      />
-      <path d="M18.8 28L26.8 14.2L35.5 28H18.8Z" fill="#38D3C4" fillOpacity="0.85" />
-      <path d="M14.8 4.5L19.4 12.6L14.8 10.2L10.2 12.6L14.8 4.5Z" fill="#011E25" />
-      <path
-        d="M17.5 21.5L32.5 8.5M32.5 8.5H24.8M32.5 8.5V16.2"
-        stroke="#011E25"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const SERVICE_LINKS: { label: string; serviceId: string }[] = [
+  { label: 'Web Design & Development', serviceId: 'web-design-development' },
+  { label: 'SEO', serviceId: 'seo' },
+  { label: 'Google & Meta Ads', serviceId: 'seo' },
+  { label: 'Domain & Hosting Support', serviceId: 'web-design-development' },
+];
 
-export function Footer8({
-  onNavigate,
-  onScrollTop,
-  onOpenCookieSettings,
-  reducedMotion,
-}: Footer8Props) {
-  const sceneRef = useRef<HTMLDivElement | null>(null);
-  const year = new Date().getFullYear();
+export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
+  const [auditEmail, setAuditEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  const groups: GlassFooterLinkGroup[] = [
-    {
-      title: 'Core Services',
-      links: SERVICES.map((svc) => ({
-        label: svc.title,
-        href: '/services',
-        onClick: () => onNavigate('/services', { service: svc.title }),
-      })),
-    },
-    {
-      title: 'Industries (8 Verticals)',
-      links: INDUSTRIES.map((ind) => ({
-        label: ind.name,
-        href: `/industries`,
-        onClick: () => onNavigate('/industries', { industry: ind.id }),
-      })),
-    },
-    {
-      title: 'Quick Links',
-      links: [
-        ...FOOTER_COMPANY_LINKS.map((item) => ({
-          label: item.label,
-          href: item.to,
-          onClick: () => onNavigate(item.to),
-        })),
-        {
-          label: BRAND.email,
-          href: `mailto:${BRAND.email}`,
-        },
-      ],
-    },
-  ];
+  const envWhatsApp =
+    typeof import.meta !== 'undefined' ? import.meta.env?.VITE_WHATSAPP_NUMBER : undefined;
+  const rawWhatsApp =
+    typeof envWhatsApp === 'string' && envWhatsApp.trim()
+      ? envWhatsApp.trim()
+      : BRAND.whatsappNumber;
+  const whatsappDigits = rawWhatsApp.replace(/\D+/g, '') || BRAND.whatsappNumber;
+  const whatsappHref = `https://wa.me/${whatsappDigits}`;
 
-  const handleSubscribe = async (email: string) => {
-    const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      throw new Error('Invalid email');
+  const handleAuditSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = auditEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
     }
-    await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'Footer Subscriber',
-        email: trimmed,
-        company: '',
-        service: 'Website Design & Development',
-        timeline: 'Growth Playbooks',
-        message: 'Subscribed to monthly website speed, Google SEO, and ad conversion playbooks.',
-      }),
-    }).catch(() => undefined);
+
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'audit-signup',
+          email: trimmed,
+          pagePath: window.location.pathname,
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        referenceId?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        setErrorMsg(data?.error || 'Could not send your request. Please try again.');
+        return;
+      }
+
+      setSubmittedRef(data.referenceId || 'SENT');
+      setAuditEmail('');
+    } catch {
+      setErrorMsg('Network error. Please try again or reach us on WhatsApp.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="relative bg-white overflow-x-clip border-t border-[#DCE8E4] pb-16 sm:pb-8">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        {/* Framed Soft Studio Refraction Stage with Ascending Peak Prism Mark, Quick Links & 8 Industry Links */}
-        <div className="relative isolate rounded-[32px] overflow-hidden border border-[#DCE8E4] px-3 py-6 sm:px-10 sm:py-12 shadow-[0_20px_54px_rgba(1,30,37,0.06)]">
-          <div
-            ref={sceneRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center scale-105"
-            style={{ backgroundImage: `url("${studioArchitectureImg}")` }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-white/75"
-          />
+    <div className="bg-[#FFFFFF] px-3 sm:px-5 lg:px-6 pb-3 sm:pb-5 lg:pb-6">
+      <footer className="footer-sage-gradient rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] text-[#011E25] pt-14 sm:pt-20 pb-24 sm:pb-12 overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Column 1: Brand */}
+          <div className="lg:col-span-4 flex flex-col items-start gap-4">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+                onScrollTop();
+              }}
+              aria-label={`${BRAND.name} home`}
+              className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#02998D]"
+            >
+              <BrightPeakLogo variant="dark" compact={false} />
+            </a>
 
-          <LiquidGlassWordmarkFooter
-            wordmark={BRAND.name}
-            brand={BRAND.name}
-            brandHref="/"
-            onBrandClick={() => onNavigate('/')}
-            brandIcon={<AscendingPeakPrismMark />}
-            title={BRAND.tagline}
-            description={BRAND.footerSubcopy}
-            theme="light"
-            accent="#02998D"
-            glass={{
-              blur: 18,
-              opacity: 0.44,
-              saturation: 1.35,
-              edge: 0.88,
-              distortion: 26,
-              tint: '#F2F8F6',
-            }}
-            depth={0.28}
-            motion={!reducedMotion}
-            motionIntensity={reducedMotion ? 0 : 0.9}
-            rippleStrength={reducedMotion ? 0 : 0.85}
-            cursorSize={32}
-            showCursor={!reducedMotion}
-            refractionImage={studioArchitectureImg}
-            refractionTargetRef={sceneRef}
-            refractionOverlay="rgba(242, 248, 246, 0.56)"
-            groups={groups}
-            copyright={`© ${year} ${BRAND.name}`}
-            subscriptionNote="Enter your email for monthly website speed, Google SEO, and ad conversion playbooks."
-            onSubscribe={handleSubscribe}
-            bottomLinks={
-              <>
-                <a
-                  href="/privacy"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/privacy');
-                  }}
-                  className="hover:text-[#02998D] underline underline-offset-4 decoration-[#011E25]/40 hover:decoration-[#02998D] transition-colors"
-                >
-                  Privacy Policy
-                </a>
-                <button
-                  type="button"
-                  onClick={onOpenCookieSettings}
-                  className="hover:text-[#02998D] underline underline-offset-4 decoration-[#011E25]/40 hover:decoration-[#02998D] transition-colors"
-                >
-                  Cookie settings
-                </button>
-                <button
-                  type="button"
-                  onClick={onScrollTop}
-                  className="hover:text-[#02998D] underline underline-offset-4 decoration-[#011E25]/40 hover:decoration-[#02998D] transition-colors"
-                >
-                  Back to top
-                </button>
-              </>
-            }
-          />
+            <p className="text-sm sm:text-[15px] leading-[1.65] text-[#354E52] max-w-[300px]">
+              Custom Web Design, Full-Stack Development, SEO &amp; Digital Growth
+            </p>
+
+            <a
+              href="https://brightpeak.co.in"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+                onScrollTop();
+              }}
+              className="text-sm font-semibold text-[#02998D] hover:text-[#011E25] transition-colors"
+            >
+              Brightpeak.co.in
+            </a>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-2">
+            <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+              Quick Links
+            </h2>
+            <ul className="space-y-2.5">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.hash ? `/#${item.hash}` : item.to}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.to, item.hash ? { hash: item.hash } : undefined);
+                    }}
+                    className="text-sm text-[#354E52] hover:text-[#02998D] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Services */}
+          <div className="lg:col-span-3">
+            <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+              Services
+            </h2>
+            <ul className="space-y-2.5">
+              {SERVICE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={`/services?service=${item.serviceId}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/services', { service: item.serviceId });
+                    }}
+                    className="text-sm text-[#354E52] hover:text-[#02998D] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact + Compact Email / Audit Signup */}
+          <div className="lg:col-span-3 space-y-5">
+            <div>
+              <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+                Contact
+              </h2>
+              <ul className="space-y-3 text-sm text-[#354E52]">
+                <li>
+                  <a
+                    href={BRAND.phoneHref}
+                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#02998D] shrink-0" aria-hidden="true" />
+                    <span>{BRAND.phoneDisplay}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors"
+                  >
+                    <WhatsAppGlyph className="w-4 h-4 text-[#02998D] shrink-0" />
+                    <span>WhatsApp Support</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 text-[#02998D] shrink-0" aria-hidden="true" />
+                    <span>{BRAND.email}</span>
+                  </a>
+                </li>
+                <li className="inline-flex items-start gap-2.5 leading-relaxed">
+                  <MapPin className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{BRAND.address}</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Compact Email / Audit Signup */}
+            <div className="pt-1">
+              <p className="font-[Sora] text-xs font-semibold text-[#011E25] mb-2">
+                Free Website Audit
+              </p>
+
+              {submittedRef ? (
+                <div className="flex items-start gap-2 rounded-xl bg-white px-3.5 py-2.5 text-xs text-[#011E25]">
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Received. We&apos;ll send your audit details shortly.
+                  </span>
+                </div>
+              ) : (
+                <form onSubmit={handleAuditSubmit} noValidate className="space-y-2">
+                  <div className="flex items-center rounded-xl bg-white p-1.5 shadow-[0_6px_18px_rgba(1,30,37,0.06)]">
+                    <label htmlFor="footer-audit-email" className="sr-only">
+                      Email address for a free website audit
+                    </label>
+                    <input
+                      id="footer-audit-email"
+                      type="email"
+                      value={auditEmail}
+                      onChange={(e) => {
+                        setAuditEmail(e.target.value);
+                        if (errorMsg) setErrorMsg(null);
+                      }}
+                      placeholder="Your email for a free audit"
+                      className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 text-sm text-[#011E25] placeholder:text-[#6B827E] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      aria-label="Request free website audit"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#02998D] text-white hover:bg-[#017D75] transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                    >
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  {errorMsg && (
+                    <p className="text-xs text-[#A63A3A]" role="alert">
+                      {errorMsg}
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+
+        {/* Bottom Legal Bar */}
+        <div className="mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#354E52]">
+          <p className="text-center sm:text-left">
+            © 2026 Brightpeak (Brightpeak.co.in). All rights reserved.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/privacy');
+              }}
+              className="hover:text-[#02998D] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+            >
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">|</span>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/privacy');
+              }}
+              className="hover:text-[#02998D] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+            >
+              Terms of Service
+            </a>
+          </div>
+        </div>
+        </div>
+      </footer>
     </div>
   );
 }

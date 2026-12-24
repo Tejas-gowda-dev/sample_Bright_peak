@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Layers, Menu, X } from 'lucide-react';
+import { Layers, Menu, PhoneCall, X } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap, EASE_PEAK } from '../animations/gsapSetup';
 import type { NavTarget, RoutePath } from '../data/siteData';
@@ -83,7 +83,7 @@ export function Navbar({
     };
   }, []);
 
-  // Map current route directly onto the Waterline LiquidNavbar items
+  // Map primary routes onto the centered Waterline LiquidNavbar items
   const activeNavIdx = useMemo(() => {
     switch (currentRoute) {
       case '/':
@@ -94,10 +94,6 @@ export function Navbar({
         return 2;
       case '/about':
         return 3;
-      case '/insights':
-        return 4;
-      case '/book-a-call':
-        return 5;
       default:
         return -1;
     }
@@ -129,20 +125,25 @@ export function Navbar({
         icon: NimbusIcons.user,
         fx: 'wave',
       },
-      {
-        label: 'Resources',
-        href: '/insights',
-        icon: <BookOpen className="w-[18px] h-[18px]" strokeWidth={1.8} />,
-        fx: 'pop',
-      },
+    ],
+    []
+  );
+
+  const bookCallNavItems: LiquidNavItem[] = useMemo(
+    () => [
       {
         label: 'Book a Call',
         href: '/book-a-call',
-        icon: NimbusIcons.plane,
-        fx: 'plane',
+        icon: (
+          <PhoneCall
+            className={`w-[14px] h-[14px] sm:w-[16px] sm:h-[16px] lg:w-[17px] lg:h-[17px] ${reducedMotion ? '' : 'icon-ring-motion'}`}
+            strokeWidth={1.8}
+          />
+        ),
+        fx: 'none',
       },
     ],
-    []
+    [reducedMotion]
   );
 
   const navigateByIndex = (index: number) => {
@@ -158,12 +159,6 @@ export function Navbar({
         break;
       case 3:
         onNavigate('/about');
-        break;
-      case 4:
-        onNavigate('/insights');
-        break;
-      case 5:
-        onNavigate('/book-a-call');
         break;
       default:
         break;
@@ -186,6 +181,13 @@ export function Navbar({
     }, reducedMotion ? 0 : 210);
   };
 
+  const handleBookCallClick = () => {
+    setMobileMenuOpen(false);
+    onNavigate('/book-a-call');
+  };
+
+  const isBookCallActive = currentRoute === '/book-a-call';
+
   return (
     <>
       {/* Subtle Top Viewport Scroll Progress Hairline */}
@@ -200,10 +202,10 @@ export function Navbar({
       </div>
 
       {/* Persistent Floating Header */}
-      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 text-[#011E25]">
+      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 text-[#011E25]">
         <div
           ref={headerInnerRef}
-          className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"
+          className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-1.5 sm:gap-4"
         >
           {/* Company Logo (Left) */}
           <div className="pointer-events-auto flex items-center justify-start shrink-0">
@@ -215,9 +217,9 @@ export function Navbar({
                 onNavigate('/');
               }}
               aria-label="BrightPeak Home"
-              className="inline-flex items-center py-1.5 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02998D] rounded-lg"
+              className="inline-flex items-center py-1.5 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02998D] rounded-lg"
             >
-              <BrightPeakLogo variant="dark" compact={false} />
+              <BrightPeakLogo variant="dark" compact={false} className="scale-[0.9] origin-left min-[390px]:scale-100" />
             </a>
           </div>
 
@@ -237,26 +239,38 @@ export function Navbar({
             />
           </div>
 
-          {/* Right Grid Balance Spacer on Desktop so LiquidNavbar stays dead-center */}
-          <div className="hidden lg:block" aria-hidden="true" />
-
-          {/* Tablet & Mobile 3-Line Liquid-Glass Menu Trigger + Vertical Waterline Liquid-Glass Menu */}
+          {/* Book a Call (All Devices — Identical Active Liquid-Glass Design) + Mobile/Tablet Menu Trigger */}
           <div
             ref={mobileMenuRef}
-            className="lg:hidden pointer-events-auto relative flex items-center justify-end"
+            className="pointer-events-auto relative flex items-center justify-end gap-1.5 sm:gap-2 shrink-0"
           >
+            <div className="book-call-nav">
+              <LiquidNavbar
+                items={bookCallNavItems}
+                active={0}
+                currentIndex={isBookCallActive ? 0 : -1}
+                onChange={handleBookCallClick}
+                orientation="horizontal"
+                tone="light"
+                compact={false}
+                sound={false}
+                reducedMotion={reducedMotion}
+                ariaLabel="Book a Call"
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-liquid-glass-nav"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/18 backdrop-blur-[12px] backdrop-saturate-[1.25] backdrop-brightness-[1.08] text-[#011E25] shadow-[inset_0_1px_1px_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(255,255,255,0.28),0_12px_32px_-14px_rgba(1,30,37,0.42),0_2px_6px_rgba(1,30,37,0.08)] hover:bg-white/30 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              className="lg:hidden relative inline-flex items-center justify-center w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-11 sm:h-11 rounded-full bg-white/18 backdrop-blur-[12px] backdrop-saturate-[1.25] backdrop-brightness-[1.08] text-[#011E25] shadow-[inset_0_1px_1px_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(255,255,255,0.28),0_12px_32px_-14px_rgba(1,30,37,0.42),0_2px_6px_rgba(1,30,37,0.08)] hover:bg-white/30 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5" strokeWidth={2} />
+                <X className="w-[18px] h-[18px] sm:w-5 sm:h-5" strokeWidth={2} />
               ) : (
-                <Menu className="w-5 h-5" strokeWidth={2} />
+                <Menu className="w-[18px] h-[18px] sm:w-5 sm:h-5" strokeWidth={2} />
               )}
             </button>
 
@@ -264,7 +278,7 @@ export function Navbar({
             {mobileMenuOpen && (
               <div
                 id="mobile-liquid-glass-nav"
-                className="absolute right-0 top-[calc(100%+12px)] animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
+                className="lg:hidden absolute right-0 top-[calc(100%+12px)] animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
               >
                 <LiquidNavbar
                   items={liquidNavItems}

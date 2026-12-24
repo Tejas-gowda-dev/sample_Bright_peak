@@ -8,7 +8,6 @@ import {
   BRAND,
   FAQS,
   INDUSTRIES,
-  INSIGHTS,
   PROCESS_PHASES,
   SERVICES,
 } from './src/data/siteData.ts';
@@ -71,6 +70,129 @@ async function createServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
+  // Versioned media & video streaming with strict MIME types and HTTP 206 byte-range support
+  const MEDIA_MIME_TYPES: Record<string, string> = {
+    '.mp4': 'video/mp4',
+    '.webm': 'video/webm',
+    '.webp': 'image/webp',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.png': 'image/png',
+  };
+
+  app.use('/assets/aistudio/:filename', (req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+
+    const safeName = path.basename(req.params.filename || '');
+    const ext = path.extname(safeName).toLowerCase();
+    const mimeType = MEDIA_MIME_TYPES[ext];
+    if (!safeName || !mimeType) {
+      next();
+      return;
+    }
+
+    const mediaRoots = isProduction
+      ? [
+          path.resolve(__dirname, 'dist', 'assets', 'aistudio'),
+          path.resolve(__dirname, 'public', 'assets', 'aistudio'),
+        ]
+      : [path.resolve(__dirname, 'public', 'assets', 'aistudio')];
+
+    let resolvedFile: string | null = null;
+    for (const root of mediaRoots) {
+      const candidate = path.resolve(root, safeName);
+      if (candidate.startsWith(`${root}${path.sep}`) && fs.existsSync(candidate)) {
+        resolvedFile = candidate;
+        break;
+      }
+    }
+
+    if (!resolvedFile) {
+      next();
+      return;
+    }
+
+    const stat = fs.statSync(resolvedFile);
+    const totalSize = stat.size;
+    const isVersioned = /-v\d+\./i.test(safeName) || /_\d{6,}\./.test(safeName);
+    const cacheControl = isVersioned
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=86400';
+
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('Last-Modified', stat.mtime.toUTCString());
+
+    const rangeHeader = req.headers.range;
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+      if (!match || (!match[1] && !match[2])) {
+        res.status(416).setHeader('Content-Range', `bytes */${totalSize}`).end();
+        return;
+      }
+
+      let start: number;
+      let end: number;
+      if (!match[1] && match[2]) {
+        // Suffix byte range: last N bytes
+        const suffixLength = Number.parseInt(match[2], 10);
+        start = Math.max(0, totalSize - suffixLength);
+        end = totalSize - 1;
+      } else {
+        start = Number.parseInt(match[1], 10);
+        end = match[2] ? Number.parseInt(match[2], 10) : totalSize - 1;
+      }
+
+      if (
+        !Number.isFinite(start) ||
+        !Number.isFinite(end) ||
+        start < 0 ||
+        end < start ||
+        start >= totalSize
+      ) {
+        res.status(416).setHeader('Content-Range', `bytes */${totalSize}`).end();
+        return;
+      }
+
+      const clampedEnd = Math.min(end, totalSize - 1);
+      const chunkSize = clampedEnd - start + 1;
+
+      res.status(206);
+      res.setHeader('Content-Range', `bytes ${start}-${clampedEnd}/${totalSize}`);
+      res.setHeader('Content-Length', String(chunkSize));
+
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+
+      const stream = fs.createReadStream(resolvedFile, { start, end: clampedEnd });
+      stream.on('error', () => {
+        if (!res.headersSent) res.status(500).end();
+      });
+      stream.pipe(res);
+      return;
+    }
+
+    res.status(200);
+    res.setHeader('Content-Length', String(totalSize));
+
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+
+    const stream = fs.createReadStream(resolvedFile);
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(500).end();
+    });
+    stream.pipe(res);
+  });
+
   // Technical SEO: XML Sitemap
   app.get('/sitemap.xml', (req, res) => {
     const baseUrl = getBaseUrl(req);
@@ -79,7 +201,7 @@ async function createServer() {
       { path: '/', priority: '1.0', changefreq: 'weekly' },
       { path: '/about', priority: '0.8', changefreq: 'monthly' },
       { path: '/services', priority: '0.9', changefreq: 'monthly' },
-      { path: '/insights', priority: '0.85', changefreq: 'weekly' },
+      { path: '/industries', priority: '0.85', changefreq: 'monthly' },
       { path: '/work', priority: '0.85', changefreq: 'monthly' },
       { path: '/book-a-call', priority: '0.9', changefreq: 'monthly' },
       { path: '/privacy', priority: '0.4', changefreq: 'yearly' },
@@ -126,8 +248,8 @@ async function createServer() {
           type: 'text/html',
           url: `${baseUrl}/services`,
           representativeQueries: [
-            'List BrightPeak web design, SEO, and Google Ads services',
-            'Does BrightPeak build bilingual English and Kannada websites?',
+            'List BrightPeak website design, SEO, Google & Meta ads, and hosting services',
+            'Does BrightPeak provide 100% client ownership of domains, code, and ad accounts?',
             'What industries does BrightPeak serve?',
           ],
         },
@@ -182,21 +304,21 @@ async function createServer() {
     const lines = [
       `# ${BRAND.fullTitle}`,
       '',
-      `> ${BRAND.tagline} Problem-first web development, connected digital systems, branding, RevOps, and practical AI automation built to move startups and established businesses forward.`,
+      `> ${BRAND.tagline} Fast conversion-focused websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support with 100% client ownership.`,
       '',
       '## Primary Pages',
-      `- [Home](${baseUrl}/): Overview of BrightPeak positioning, 3D web engineering showcase, services, process, and industries.`,
-      `- [Services](${baseUrl}/services): Detailed scope across 6 core capabilities—custom tailored, never cookie-cutter packages.`,
-      `- [About](${baseUrl}/about): Problem-first philosophy, operating principles, and open technology stack.`,
-      `- [Resources & Insights](${baseUrl}/insights): Practical playbooks on websites as sales assets, SEO/AEO/GEO, and RevOps automation.`,
-      `- [Capability Previews](${baseUrl}/work): Transparent architectural blueprints across web, 3D, commerce, and systems.`,
-      `- [Quick WhatsApp Inquiry](${baseUrl}/#quick-inquiry): Fast 3-step inquiry flow available on every page, sending answers straight to WhatsApp.`,
+      `- [Home](${baseUrl}/): Overview of BrightPeak services, delivery workflow, and industries served.`,
+      `- [Services](${baseUrl}/services): Detailed scope across 4 core capabilities—Website Design & Development, SEO, Google & Meta Ads, and Domain, Hosting & Support.`,
+      `- [Industries](${baseUrl}/industries): Tailored websites, local SEO, and ad strategies across 14 core industries.`,
+      `- [About](${baseUrl}/about): Our 5-step workflow, operating principles, and full client ownership approach.`,
+      `- [Capability Previews](${baseUrl}/work): Transparent architectural blueprints across websites, SEO, paid ads, and hosting.`,
+      `- [Book a Strategy Call](${baseUrl}/book-a-call): Direct strategy call booking and 20-second WhatsApp conversation.`,
       `- [Privacy & Cookie Policy](${baseUrl}/privacy): Consent preferences and data practices.`,
       '',
       '## Core Services',
       ...SERVICES.map((s) => `- **${s.title}**: ${s.summary}`),
       '',
-      '## 4-Step Methodology',
+      '## 5-Step Web Development Process',
       ...PROCESS_PHASES.map((p) => `- **${p.step}. ${p.title}**: ${p.summary}`),
       '',
       '## Industries Served',
@@ -221,7 +343,7 @@ async function createServer() {
       `Direct Email: ${BRAND.email}`,
       '',
       '## Positioning & Philosophy',
-      'Businesses rarely stall from a lack of services; they stall because disconnected websites, unclear positioning, and broken operational systems hold them back. BrightPeak works problem-first rather than selling rigid cookie-cutter packages, uniting web engineering, branding, search visibility (SEO, AEO, GEO), RevOps, and workflow automation into one accountable system.',
+      'Businesses need websites that load fast on mobile, show up on Google, and make it easy for customers to enquire. BrightPeak unites Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support with 100% client ownership.',
       '',
       '## Detailed Services & Deliverables',
       ...SERVICES.flatMap((s) => [
@@ -231,7 +353,7 @@ async function createServer() {
         ...s.deliverables.map((d) => `- ${d}`),
         '',
       ]),
-      '## Process: Understand -> Identify -> Build -> Improve',
+      '## 5-Step Web Development Process',
       ...PROCESS_PHASES.flatMap((p) => [
         `### Step ${p.step}: ${p.title}`,
         p.summary,
@@ -240,13 +362,6 @@ async function createServer() {
       ]),
       '## Frequently Asked Questions (AEO Direct Answers)',
       ...FAQS.flatMap((f) => [`**Q: ${f.question}**`, `A: ${f.answer}`, '']),
-      '## Insights & Playbooks',
-      ...INSIGHTS.flatMap((a) => [
-        `### ${a.title} (${a.category} · ${a.readTime})`,
-        a.excerpt,
-        ...a.keyTakeaways.map((k) => `- ${k}`),
-        '',
-      ]),
     ];
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(lines.join('\n'));
@@ -292,9 +407,35 @@ async function createServer() {
         receivedAt: new Date().toISOString(),
         summary: {
           mode: 'quick-whatsapp',
-          service: service || 'Web Design & Web Development',
+          service: service || 'Website Design & Development',
           timeline: timeline || 'Start Immediately',
           whatsappNumber,
+          pagePath: pagePath || '/',
+        },
+      });
+      return;
+    }
+
+    // Compact footer email / free website audit signup
+    if (mode === 'audit-signup') {
+      const email = sanitizeText(req.body?.email, 160);
+      const pagePath = sanitizeText(req.body?.pagePath, 100);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        res.status(400).json({
+          ok: false,
+          error: 'Please enter a valid email address.',
+        });
+        return;
+      }
+
+      const referenceId = `BP-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      res.status(200).json({
+        ok: true,
+        referenceId,
+        receivedAt: new Date().toISOString(),
+        summary: {
+          mode: 'audit-signup',
+          email,
           pagePath: pagePath || '/',
         },
       });
@@ -338,7 +479,7 @@ async function createServer() {
         name,
         email,
         company: company || null,
-        service: service || 'Web Design & Web Development',
+        service: service || 'Website Design & Development',
         timeline: timeline || 'Flexible',
       },
     });
@@ -348,16 +489,70 @@ async function createServer() {
 
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
-    const hmrDisabled = process.env.DISABLE_HMR === 'true';
+    const hmrDisabled = process.env.DISABLE_HMR !== 'false' && process.env.ENABLE_HMR !== 'true';
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
         allowedHosts: true,
-        hmr: hmrDisabled ? false : { server: httpServer },
+        ws: hmrDisabled ? false : { server: httpServer },
+        hmr: hmrDisabled ? false : true,
         watch: hmrDisabled ? null : {},
       },
       appType: 'spa',
     });
+    if (hmrDisabled) {
+      app.get('/@vite/client', (_req, res) => {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.send(`
+const sheetsMap = new Map();
+
+export function updateStyle(id, content) {
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('type', 'text/css');
+    style.setAttribute('data-vite-dev-id', id);
+    style.textContent = content;
+    document.head.appendChild(style);
+  } else {
+    style.textContent = content;
+  }
+  sheetsMap.set(id, style);
+}
+
+export function removeStyle(id) {
+  const style = sheetsMap.get(id);
+  if (style) {
+    document.head.removeChild(style);
+    sheetsMap.delete(id);
+  }
+}
+
+export function injectQuery(url) {
+  return url;
+}
+
+export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+
+export class ErrorOverlay extends HTMLElement {
+  close() {}
+}
+`);
+      });
+    }
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');

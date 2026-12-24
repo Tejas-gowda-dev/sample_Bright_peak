@@ -1,15 +1,16 @@
 import { Suspense, lazy } from 'react';
 import type { CapabilityPreview, NavTarget } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
-import { ScrollVideoSection } from '../components/sections/ScrollVideoSection';
+import { ImageHeroSection } from '../components/sections/ImageHeroSection';
+import { TrustStripSection } from '../components/sections/TrustStripSection';
 
-const ProcessSection = lazy(() =>
-  import('../components/sections/ProcessSection').then((m) => ({ default: m.ProcessSection }))
-);
 const ServicesSection = lazy(() =>
   import('../components/sections/ServicesSection').then((m) => ({
     default: m.ServicesSection,
   }))
+);
+const ProcessSection = lazy(() =>
+  import('../components/sections/ProcessSection').then((m) => ({ default: m.ProcessSection }))
 );
 const IndustriesSection = lazy(() =>
   import('../components/sections/IndustriesSection').then((m) => ({
@@ -30,34 +31,29 @@ interface HomePageProps {
   reducedMotion: boolean;
 }
 
-export function HomePage({
-  onNavigate,
-  preselectedIndustry,
-  reducedMotion,
-}: HomePageProps) {
+export function HomePage({ onNavigate, reducedMotion }: HomePageProps) {
   return (
     <>
-      {/* Continuous Scroll-Controlled 3D Video Sequence with Scene-by-Scene Titles */}
-      <ScrollVideoSection reducedMotion={reducedMotion} />
+      {/* 2. Hero Section */}
+      <ImageHeroSection onNavigate={onNavigate} />
 
-      <Suspense fallback={<div className="min-h-screen bg-white" aria-hidden="true" />}>
-        {/* "How We Work" Scroll-Linked 4-Stage Visual Progression */}
-        <ProcessSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+      {/* 3. Trust Strip (4 quick credibility pillars) */}
+      <TrustStripSection />
 
-        {/* "Core Services" 4-Card Interactive Showcase */}
+      <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" aria-hidden="true" />}>
+        {/* 4. Core Services (4 main offers) */}
         <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-        {/* "Industries We Serve" */}
-        <IndustriesSection
-          initialIndustry={preselectedIndustry}
-          onNavigate={onNavigate}
-          reducedMotion={reducedMotion}
-        />
+        {/* 5. 5-Step Web Development Process */}
+        <ProcessSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-        {/* "About & Trust" */}
+        {/* 6. Industries We Serve (All 14 verticals) */}
+        <IndustriesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+
+        {/* 7. About Brightpeak */}
         <AboutSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 
-        {/* "Top 5 FAQs" */}
+        {/* 8. Top 5 FAQs */}
         <FaqSection reducedMotion={reducedMotion} />
       </Suspense>
     </>

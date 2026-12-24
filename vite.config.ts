@@ -32,12 +32,15 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
+      dedupe: ['react', 'react-dom'],
+    },
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     build: {
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/three')) return 'vendor-three';
             if (id.includes('node_modules/gsap') || id.includes('@gsap')) return 'vendor-gsap';
             if (id.includes('node_modules/lenis')) return 'vendor-lenis';
             if (id.includes('node_modules/lucide-react')) return 'vendor-icons';

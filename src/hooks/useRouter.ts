@@ -8,7 +8,6 @@ const VALID_ROUTES: RoutePath[] = [
   '/about',
   '/services',
   '/industries',
-  '/insights',
   '/work',
   '/book-a-call',
   '/privacy',

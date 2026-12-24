@@ -8,9 +8,9 @@ import {
   ChevronUp,
   Clock,
   LayoutTemplate,
-  Megaphone,
+  Palette,
   Search,
-  ServerCog,
+  ShoppingBag,
   Target,
 } from 'lucide-react';
 import { SERVICES, type NavTarget } from '../../data/siteData';
@@ -26,9 +26,9 @@ interface ServicesSectionProps {
 
 const SERVICE_ICONS: Record<string, ComponentType<{ className?: string; strokeWidth?: number }>> = {
   'web-design-development': LayoutTemplate,
+  'ui-ux-design': Palette,
+  'ecommerce-solutions': ShoppingBag,
   seo: Search,
-  'ads-management': Megaphone,
-  'digital-support': ServerCog,
 };
 
 export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionProps) {
@@ -46,24 +46,20 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="scroll-mt-28 bg-white text-[#011E25] py-20 sm:py-28 border-b border-[#DCE8E4] overflow-hidden"
+      className="scroll-mt-28 sage-mint-gradient text-[#011E25] py-20 sm:py-28 overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Centered Editorial Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12 border-b border-[#DCE8E4]">
-          <p className="text-xs sm:text-sm font-semibold text-[#02998D] mb-3">
-            04. Core Services · End-to-End Under One Roof
-          </p>
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12">
           <h2
             id="services-heading"
-            className="font-[Sora] text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-normal leading-[1.16] text-[#011E25]"
+            className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-normal leading-[1.15] text-[#011E25]"
           >
-            Four connected capabilities built to win trust and bring qualified customers
+            Our Services
           </h2>
-          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#526865] max-w-2xl">
-            Every capability is engineered for mobile-first speed, 100% client ownership, and direct
-            WhatsApp and phone call inquiries. Tap any service button below to inspect what is
-            included.
+          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#354E52] max-w-2xl">
+            Four focused capabilities — Website Development, UI/UX Design, eCommerce Solutions, and
+            SEO and Digital Marketing — engineered for speed, clarity, and measurable growth.
           </p>
         </div>
 
@@ -95,10 +91,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                       reducedMotion={reducedMotion}
                     />
                     <div className="min-w-0">
-                      <span className="font-mono text-xs font-semibold tabular-nums text-[#02998D]">
-                        {service.index} CORE CAPABILITY
-                      </span>
-                      <h3 className="font-[Sora] text-lg sm:text-2xl font-semibold tracking-tight text-[#011E25] leading-snug">
+                      <h3 className="font-[Sora] text-lg sm:text-2xl font-semibold text-[#011E25] leading-snug">
                         {service.title}
                       </h3>
                     </div>
@@ -173,9 +166,9 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     <div className="rounded-2xl bg-[#F7FBFA] border border-[#DCE8E4] p-4 space-y-3.5 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="rounded-xl bg-white border border-[#DCE8E4] p-3">
-                          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#02998D]">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02998D]">
                             <Clock className="w-3.5 h-3.5" />
-                            <span>TYPICAL TIMELINE</span>
+                            <span>Typical timeline</span>
                           </p>
                           <p className="mt-1 text-[#011E25] font-medium leading-snug">
                             {service.expandedDetails.timeline}
@@ -183,9 +176,9 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                         </div>
 
                         <div className="rounded-xl bg-white border border-[#DCE8E4] p-3">
-                          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#02998D]">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02998D]">
                             <Target className="w-3.5 h-3.5" />
-                            <span>TARGET OUTCOME</span>
+                            <span>Target outcome</span>
                           </p>
                           <p className="mt-1 text-[#011E25] font-medium leading-snug">
                             {service.expandedDetails.keyOutcome}

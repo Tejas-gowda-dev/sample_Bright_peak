@@ -27,9 +27,6 @@ const WorkPage = lazy(() =>
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
-const InsightsPage = lazy(() =>
-  import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage }))
-);
 const BookCallPage = lazy(() =>
   import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage }))
 );
@@ -42,11 +39,6 @@ const NotFound4047 = lazy(() =>
 const ContactCtaSection = lazy(() =>
   import('./components/sections/ContactCtaSection').then((m) => ({
     default: m.ContactCtaSection,
-  }))
-);
-const BuildYourNextProjectSection = lazy(() =>
-  import('./components/sections/BuildYourNextProjectSection').then((m) => ({
-    default: m.BuildYourNextProjectSection,
   }))
 );
 const CapabilityDrawer = lazy(() =>
@@ -96,7 +88,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#011E25]">
+    <div className="min-h-screen flex flex-col sage-mint-gradient text-[#011E25]">
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
@@ -125,7 +117,7 @@ export default function App() {
           />
         )}
 
-        <Suspense fallback={<div className="min-h-[60vh] bg-white" aria-hidden="true" />}>
+        <Suspense fallback={<div className="min-h-[60vh] sage-mint-gradient" aria-hidden="true" />}>
           {route === '/services' && (
             <ServicesPage
               initialService={preselectedService}
@@ -152,10 +144,6 @@ export default function App() {
 
           {route === '/about' && (
             <AboutPage onNavigate={navigate} reducedMotion={reducedMotion} />
-          )}
-
-          {route === '/insights' && (
-            <InsightsPage onNavigate={navigate} reducedMotion={reducedMotion} />
           )}
 
           {route === '/book-a-call' && (
@@ -191,11 +179,6 @@ export default function App() {
               currentRoute={route}
               reducedMotion={reducedMotion}
             />
-          )}
-
-          {/* Conversion Banner Directly Above Footer */}
-          {route !== '/404' && route !== '/book-a-call' && (
-            <BuildYourNextProjectSection onNavigate={navigate} reducedMotion={reducedMotion} />
           )}
         </Suspense>
       </main>

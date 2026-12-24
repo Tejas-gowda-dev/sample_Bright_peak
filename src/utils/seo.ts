@@ -2,7 +2,6 @@ import {
   BRAND,
   FAQS,
   INDUSTRIES,
-  INSIGHTS,
   PROCESS_PHASES,
   SERVICES,
   type RoutePath,
@@ -18,9 +17,9 @@ export interface RouteSeoMeta {
 
 export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/': {
-    title: 'BrightPeak – Web Design, Social Media, Content, Analytics, SEO & Ads',
+    title: 'BrightPeak – Web Development & Digital Growth Agency',
     description:
-      'BrightPeak builds fast mobile-friendly websites in English and Kannada, runs social media and content creation, sets up analytics tracking, and manages local SEO and Google/Meta ads.',
+      'BrightPeak builds fast mobile-first websites, technical and local SEO, Google and Meta ad campaigns, and reliable domain, hosting, and ongoing digital support.',
     path: '/',
     breadcrumbLabel: 'Home',
     ogType: 'website',
@@ -28,39 +27,31 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/about': {
     title: 'About BrightPeak – Honest Web Design & Digital Growth Partner',
     description:
-      'Learn how BrightPeak works with businesses in plain language to build websites, create Kannada and English content, track enquiries, and grow through SEO and ads.',
+      'Learn how BrightPeak works with businesses in plain language to build fast websites, improve Google rankings, manage paid ads, and provide ongoing digital support with full client ownership.',
     path: '/about',
     breadcrumbLabel: 'About',
     ogType: 'website',
   },
   '/services': {
-    title: 'Services – Web Design, Social Media, Content, Analytics, SEO & Ads',
+    title: 'Services – Websites, SEO, Google & Meta Ads, Hosting & Support | BrightPeak',
     description:
-      'Explore BrightPeak services across Web Design & Web Development, Social Media Marketing, Content Creation, Analytics & Tracking, SEO, and Ads Management.',
+      'Explore BrightPeak services across Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
     path: '/services',
     breadcrumbLabel: 'Services',
     ogType: 'website',
   },
   '/industries': {
-    title: 'Industries We Serve – Tailored Websites & Digital Growth for 8 Core Industries',
+    title: 'Industries We Serve – Tailored Websites & Digital Growth for 14 Core Industries',
     description:
-      'Explore how BrightPeak builds high-converting websites, local SEO, and Google/Meta ad systems for Business & Corporate, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, and Beauty.',
+      'Explore how BrightPeak builds high-converting websites, local SEO, and Google/Meta ad systems across 14 industries including Corporate, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, Beauty, Travel, Automotive, Events, Gym & Fitness, Shops & Local Businesses, and Portfolio & Personal Brand.',
     path: '/industries',
     breadcrumbLabel: 'Industries',
     ogType: 'website',
   },
-  '/insights': {
-    title: 'Resources & Insights – BrightPeak Practical Growth Guides',
-    description:
-      'Plain-English BrightPeak guides on building websites that convert, ranking on Google, growing social media, capturing leads, and running profitable ads.',
-    path: '/insights',
-    breadcrumbLabel: 'Resources',
-    ogType: 'article',
-  },
   '/work': {
     title: 'Capability Previews – BrightPeak Digital Work & Blueprints',
     description:
-      'Preview how BrightPeak designs websites, online stores, SEO foundations, lead funnels, and ad campaigns across eight core industries.',
+      'Preview how BrightPeak designs websites, online stores, SEO foundations, ad campaigns, and hosting architectures across fourteen core industries.',
     path: '/work',
     breadcrumbLabel: 'Capability Previews',
     ogType: 'website',
@@ -68,7 +59,7 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/book-a-call': {
     title: 'Book a Strategy Call | BrightPeak',
     description:
-      'Reserve a free 20-minute strategy call or start a 20-second WhatsApp conversation with BrightPeak about your website, SEO, or Google and Meta ad growth.',
+      'Reserve a free 20-minute strategy call or start a 20-second WhatsApp conversation with BrightPeak about your website, SEO, Google and Meta ads, or hosting.',
     path: '/book-a-call',
     breadcrumbLabel: 'Book a Call',
     ogType: 'website',
@@ -84,7 +75,7 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/404': {
     title: '404 – Page Not Found | BrightPeak',
     description:
-      'This page could not be found on BrightPeak. Use our inline search to jump directly to services, industries, insights, or contact.',
+      'This page could not be found on BrightPeak. Use our inline search to jump directly to services, industries, or contact.',
     path: '/404',
     breadcrumbLabel: '404 Not Found',
     ogType: 'website',
@@ -141,22 +132,29 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
       slogan: BRAND.tagline,
       url: `${origin}/`,
       email: BRAND.email,
+      telephone: BRAND.phoneDisplay,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar',
+        addressLocality: 'Bengaluru',
+        addressRegion: 'Karnataka',
+        postalCode: '560086',
+        addressCountry: 'IN',
+      },
       image: ogImageUrl,
       description:
-        'Digital partner helping businesses grow online with Web Design & Web Development, Social Media Marketing, Content Creation, Analytics & Tracking, SEO, and Ads Management.',
+        'Web development and digital growth agency helping businesses grow online with Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
       knowsAbout: [
-        'Web Design & Web Development',
-        'Social Media Marketing',
-        'Content Creation (Kannada & English)',
-        'Analytics & Tracking',
+        'Website Design & Development',
         'Search Engine Optimization (SEO)',
-        'Ads Management (Google & Meta Ads)',
+        'Google Ads & Meta Ads',
+        'Domain, Hosting & Digital Support',
       ],
       serviceType: SERVICES.map((s) => s.title),
       areaServed: 'Worldwide',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'BrightPeak Web & Digital Solutions',
+        name: 'BrightPeak Web & Digital Growth Services',
         itemListElement: SERVICES.map((service, idx) => ({
           '@type': 'Offer',
           position: idx + 1,
@@ -223,13 +221,13 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
     });
   }
 
-  // AEO: HowTo schema representing BrightPeak's 4-step Understand -> Identify -> Build -> Improve methodology
+  // AEO: HowTo schema representing BrightPeak's 5-step web development process
   if (route === '/' || route === '/services' || route === '/about') {
     graph.push({
       '@type': 'HowTo',
-      name: 'How BrightPeak Diagnoses and Builds Connected Digital Growth Systems',
+      name: 'Our 5-Step Web Development Process',
       description:
-        'BrightPeak’s 4-step methodology—Understand, Identify, Build, Improve—for turning websites and workflows into measurable growth systems.',
+        'BrightPeak’s 5-step process—Meet & Plan, Design, Development, Pre-Launch, and Launch with ongoing support.',
       step: PROCESS_PHASES.map((phase, idx) => ({
         '@type': 'HowToStep',
         position: idx + 1,
@@ -249,26 +247,6 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
         position: idx + 1,
         name: industry.name,
         description: industry.headline,
-      })),
-    });
-  }
-
-  // SEO / GEO: Blog & Article structured data on Insights/Resources page
-  if (route === '/insights') {
-    graph.push({
-      '@type': 'Blog',
-      '@id': `${canonicalUrl}#blog`,
-      name: 'BrightPeak Insights & Playbooks',
-      description: meta.description,
-      publisher: { '@id': orgId },
-      blogPost: INSIGHTS.map((article) => ({
-        '@type': 'BlogPosting',
-        headline: article.title,
-        description: article.excerpt,
-        articleSection: article.category,
-        author: { '@id': orgId },
-        publisher: { '@id': orgId },
-        url: `${canonicalUrl}#${article.id}`,
       })),
     });
   }

@@ -85,7 +85,7 @@ const NF_CSS = `
 .nimbus-faq[data-tone="dark"] .nf-glass{
   box-shadow:inset 0 1px 1px var(--f-rim),inset 0 0 0 1px rgba(255,255,255,.1),0 18px 44px -20px rgba(0,0,0,.7)
 }
-.nf-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
+.nf-water{position:absolute;left:${-PAD}px;top:${-PAD}px;max-width:none;max-height:none;z-index:-1;pointer-events:none}
 .nimbus-faq[data-gl="off"] .nf-water{display:none}
 .nf-pool{
   display:none;position:absolute;left:8px;right:8px;top:0;border-radius:${R}px;z-index:-1;pointer-events:none;
@@ -152,7 +152,7 @@ const NF_CSS = `
 /* ---------- the water shader (Waterline engine, vertical pool) ---------- */
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FRAG = `precision highp float;
-uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uCard;
+uniform vec2 uRes;uniform vec2 uBuf;uniform float uTime;uniform vec4 uCard;
 uniform vec4 uBox[2];uniform float uBoxR[2];uniform vec4 uSat[4];uniform vec4 uRip[6];uniform vec3 uMouse;uniform vec3 uFront;
 uniform float uDark;uniform float uAmb;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
@@ -172,7 +172,7 @@ float waves(vec2 p){float w=0.;
 float H(vec2 p){float dc=cardD(p);return lens(dc,18.)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,9.,-dc);}
 float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
 void main(){
- vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
+ vec2 p=vec2(gl_FragCoord.x/max(uBuf.x,1.),1.-gl_FragCoord.y/max(uBuf.y,1.))*uRes;
  float dp=cardD(p);if(dp>16.){gl_FragColor=vec4(0.);return;}
  float dd=dropD(p);
  float h0=H(p);vec3 n=normalize(vec3(h0-H(p+vec2(1.,0.)),h0-H(p+vec2(0.,1.)),1.));
@@ -264,7 +264,7 @@ function initGL(canvas: HTMLCanvasElement): GLC | null {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u: Record<string, WebGLUniformLocation | null> = {};
-  for (const n of ['uRes', 'uDpr', 'uTime', 'uCard', 'uBox', 'uBoxR', 'uSat', 'uRip', 'uMouse', 'uFront', 'uDark', 'uAmb']) {
+  for (const n of ['uRes', 'uBuf', 'uTime', 'uCard', 'uBox', 'uBoxR', 'uSat', 'uRip', 'uMouse', 'uFront', 'uDark', 'uAmb']) {
     u[n] = gl.getUniformLocation(p, n);
   }
   return { gl, u };
@@ -344,10 +344,24 @@ export function LiquidAccordion({
     const ts = shape(tail, 0.5);
     if (s.glc) {
       const { gl: c, u } = s.glc;
+      const cv = canvasRef.current;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const W = s.w + PAD * 2;
+      if (cv && s.w > 0 && s.ch > 0) {
+        const bw = Math.round(W * dpr);
+        const bh = Math.round(s.ch * dpr);
+        if (cv.width !== bw || cv.height !== bh) {
+          cv.width = bw;
+          cv.height = bh;
+        }
+        const cssW = `${W}px`;
+        const cssH = `${s.ch}px`;
+        if (cv.style.width !== cssW) cv.style.width = cssW;
+        if (cv.style.height !== cssH) cv.style.height = cssH;
+      }
       c.viewport(0, 0, c.drawingBufferWidth, c.drawingBufferHeight);
-      c.uniform2f(u.uRes, s.w + PAD * 2, s.ch);
-      c.uniform1f(u.uDpr, dpr);
+      c.uniform2f(u.uRes, W, s.ch);
+      c.uniform2f(u.uBuf, c.drawingBufferWidth, c.drawingBufferHeight);
       c.uniform1f(u.uTime, s.time);
       c.uniform4f(u.uCard, PAD, PAD, s.w, s.h);
       const on = (B: { w: number; h: number }) => B.w > 1 && B.h > 1;
@@ -501,13 +515,15 @@ export function LiquidAccordion({
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const W = s.w + PAD * 2;
       const Hc = Math.ceil((s.h + PAD * 2) / 96) * 96; // grow in steps, not every frame of an opening answer
-      if (Hc !== s.ch || cv.width !== Math.round(W * dpr)) {
+      const bw = Math.round(W * dpr);
+      const bh = Math.round(Hc * dpr);
+      if (Hc !== s.ch || cv.width !== bw || cv.height !== bh) {
         s.ch = Hc;
-        cv.width = Math.round(W * dpr);
-        cv.height = Math.round(Hc * dpr);
-        cv.style.width = `${W}px`;
-        cv.style.height = `${Hc}px`;
+        cv.width = bw;
+        cv.height = bh;
       }
+      cv.style.width = `${W}px`;
+      cv.style.height = `${Hc}px`;
     }
     if (!s.ready) {
       const T = target();
@@ -551,10 +567,20 @@ export function LiquidAccordion({
     document.addEventListener('visibilitychange', vis);
     const ro = new ResizeObserver(() => resize());
     if (rootRef.current) ro.observe(rootRef.current);
+    const onResize = () => resize();
+    window.addEventListener('resize', onResize, { passive: true });
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) resize();
+      });
+    }
     return () => {
+      cancelled = true;
       cv?.removeEventListener('webglcontextlost', lost);
       io.disconnect();
       ro.disconnect();
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', vis);
       cancelAnimationFrame(s.raf);
       s.raf = 0;

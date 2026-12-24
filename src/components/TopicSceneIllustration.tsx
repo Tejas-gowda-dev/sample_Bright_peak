@@ -8,8 +8,8 @@ interface TopicSceneIllustrationProps {
 }
 
 /**
- * Custom architectural vector illustrations depicting the exact visual scenes
- * specified for each of the 6 Services and 8 Industries.
+ * Custom architectural vector illustrations depicting the visual scenes
+ * for each of BrightPeak's 4 Services and 8 Industries.
  */
 export const TopicSceneIllustration = memo(function TopicSceneIllustration({
   topicId,
@@ -71,113 +71,7 @@ function renderSceneSvg(id: string) {
         </svg>
       );
 
-    // 2. Social Media Marketing: a hand holding a phone with a social feed
-    case 'social-media-marketing':
-      return (
-        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
-          {/* Stylized hand cradle */}
-          <path
-            d="M92 152C94 128 106 112 122 106L122 156H92Z"
-            fill="#C6DBD5"
-          />
-          <path
-            d="M228 152C226 128 214 112 198 106L198 156H228Z"
-            fill="#C6DBD5"
-          />
-          {/* Smartphone frame */}
-          <rect x="114" y="12" width="92" height="146" rx="16" fill="#011E25" />
-          <rect x="121" y="22" width="78" height="126" rx="10" fill="#FFFFFF" />
-          {/* Profile header & story rings */}
-          <circle cx="135" cy="36" r="7" fill="#02998D" />
-          <circle cx="154" cy="36" r="7" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
-          <circle cx="173" cy="36" r="7" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
-          {/* Social feed post card */}
-          <rect x="128" y="50" width="64" height="44" rx="6" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
-          <path d="M154 66L168 72L154 78V66Z" fill="#02998D" />
-          {/* Like / comment / share row */}
-          <circle cx="133" cy="102" r="3.5" fill="#02998D" />
-          <circle cx="143" cy="102" r="3.5" fill="#011E25" fillOpacity="0.4" />
-          <circle cx="153" cy="102" r="3.5" fill="#011E25" fillOpacity="0.4" />
-          {/* Second post preview */}
-          <rect x="128" y="112" width="64" height="28" rx="5" fill="#011E25" fillOpacity="0.06" />
-          <rect x="134" y="119" width="38" height="5" rx="2.5" fill="#011E25" />
-          <rect x="134" y="128" width="26" height="4" rx="2" fill="#02998D" />
-          {/* Floating calendar & reel cards */}
-          <rect x="38" y="42" width="62" height="48" rx="8" fill="#FFFFFF" stroke="#DCE8E4" strokeWidth="1.5" />
-          <rect x="46" y="51" width="46" height="6" rx="3" fill="#02998D" />
-          <rect x="46" y="63" width="12" height="10" rx="2" fill="#F2F8F6" />
-          <rect x="62" y="63" width="12" height="10" rx="2" fill="#02998D" fillOpacity="0.25" />
-          <rect x="78" y="63" width="12" height="10" rx="2" fill="#F2F8F6" />
-          <rect x="220" y="52" width="62" height="48" rx="8" fill="#FFFFFF" stroke="#DCE8E4" strokeWidth="1.5" />
-          <path d="M232 84L245 72L256 77L270 62" stroke="#02998D" strokeWidth="2.5" strokeLinecap="round" />
-        </svg>
-      );
-
-    // 3. Content Creation: a creator's desk with a camera, laptop and notebook
-    case 'content-creation':
-      return (
-        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
-          {/* Desk surface line */}
-          <line x1="20" y1="138" x2="300" y2="138" stroke="#C6DBD5" strokeWidth="2" />
-          {/* Creator laptop in center */}
-          <rect x="102" y="42" width="116" height="76" rx="8" fill="#011E25" />
-          <rect x="109" y="49" width="102" height="62" rx="4" fill="#FFFFFF" />
-          {/* Video timeline & script inside laptop */}
-          <rect x="117" y="56" width="52" height="30" rx="4" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
-          <polygon points="139,66 149,71 139,76" fill="#02998D" />
-          <rect x="175" y="57" width="28" height="5" rx="2.5" fill="#011E25" />
-          <rect x="175" y="66" width="24" height="4" rx="2" fill="#607471" fillOpacity="0.5" />
-          <rect x="175" y="74" width="28" height="10" rx="3" fill="#02998D" fillOpacity="0.2" />
-          <rect x="117" y="93" width="86" height="5" rx="2.5" fill="#02998D" />
-          <rect x="117" y="101" width="64" height="4" rx="2" fill="#DCE8E4" />
-          <path d="M92 118H228L220 128H100L92 118Z" fill="#013640" />
-          {/* Camera on left */}
-          <rect x="30" y="76" width="56" height="42" rx="7" fill="#011E25" />
-          <rect x="42" y="69" width="20" height="7" rx="2" fill="#02998D" />
-          <circle cx="58" cy="97" r="13" fill="#FFFFFF" stroke="#02998D" strokeWidth="3" />
-          <circle cx="58" cy="97" r="5" fill="#011E25" />
-          {/* Notebook & pen on right (Kannada + English script lines) */}
-          <rect x="234" y="64" width="54" height="64" rx="6" fill="#FFFFFF" stroke="#011E25" strokeWidth="2" />
-          <rect x="243" y="76" width="26" height="5" rx="2.5" fill="#02998D" />
-          <rect x="243" y="87" width="36" height="4" rx="2" fill="#011E25" fillOpacity="0.6" />
-          <rect x="243" y="96" width="32" height="4" rx="2" fill="#011E25" fillOpacity="0.6" />
-          <rect x="243" y="105" width="28" height="4" rx="2" fill="#02998D" fillOpacity="0.6" />
-        </svg>
-      );
-
-    // 4. Analytics & Tracking: a dashboard with charts on a screen
-    case 'analytics-tracking':
-      return (
-        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
-          {/* Monitor frame */}
-          <rect x="44" y="16" width="232" height="126" rx="12" fill="#011E25" />
-          <rect x="52" y="24" width="216" height="110" rx="7" fill="#FFFFFF" />
-          {/* Top KPI row */}
-          <rect x="62" y="33" width="58" height="26" rx="5" fill="#F2F8F6" stroke="#C6DBD5" />
-          <rect x="68" y="39" width="24" height="4" rx="2" fill="#607471" />
-          <rect x="68" y="47" width="34" height="6" rx="3" fill="#02998D" />
-          <rect x="128" y="33" width="58" height="26" rx="5" fill="#F2F8F6" stroke="#C6DBD5" />
-          <rect x="134" y="39" width="28" height="4" rx="2" fill="#607471" />
-          <rect x="134" y="47" width="36" height="6" rx="3" fill="#011E25" />
-          <rect x="194" y="33" width="64" height="26" rx="5" fill="#02998D" fillOpacity="0.12" stroke="#02998D" />
-          <rect x="200" y="39" width="36" height="4" rx="2" fill="#02998D" />
-          <rect x="200" y="47" width="42" height="6" rx="3" fill="#011E25" />
-          {/* Bar chart & rising line chart */}
-          <rect x="62" y="67" width="124" height="58" rx="6" fill="#F7FBFA" stroke="#DCE8E4" />
-          <rect x="74" y="102" width="12" height="15" rx="2" fill="#C6DBD5" />
-          <rect x="94" y="94" width="12" height="23" rx="2" fill="#8CCAC2" />
-          <rect x="114" y="86" width="12" height="31" rx="2" fill="#02998D" fillOpacity="0.75" />
-          <rect x="134" y="77" width="12" height="40" rx="2" fill="#02998D" />
-          <rect x="154" y="71" width="12" height="46" rx="2" fill="#011E25" />
-          <path d="M78 98L100 88L120 81L140 72L160 66" stroke="#02998D" strokeWidth="2.5" strokeLinecap="round" />
-          {/* Source donut card */}
-          <rect x="194" y="67" width="64" height="58" rx="6" fill="#F7FBFA" stroke="#DCE8E4" />
-          <circle cx="226" cy="96" r="17" stroke="#DCE8E4" strokeWidth="6" />
-          <path d="M226 79A17 17 0 1 1 210 102" stroke="#02998D" strokeWidth="6" strokeLinecap="round" />
-        </svg>
-      );
-
-    // 5. SEO: a magnifying glass over search results or a map pin
+    // 2. Search Engine Optimization (SEO): search results & local map pin
     case 'seo':
       return (
         <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
@@ -208,62 +102,80 @@ function renderSceneSvg(id: string) {
         </svg>
       );
 
-    // 6. Ads Management: a phone showing an ad with a rising growth arrow
-    case 'ads-management':
+    // 3. UI/UX Design: Component canvas, palette tokens & mobile prototype
+    case 'ui-ux-design':
       return (
         <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
-          {/* Phone displaying sponsored ad */}
-          <rect x="54" y="16" width="88" height="138" rx="14" fill="#011E25" />
-          <rect x="61" y="25" width="74" height="120" rx="9" fill="#FFFFFF" />
-          <rect x="68" y="33" width="36" height="7" rx="3.5" fill="#02998D" fillOpacity="0.2" />
-          <rect x="68" y="45" width="60" height="46" rx="6" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
-          <rect x="76" y="56" width="44" height="6" rx="3" fill="#011E25" />
-          <rect x="76" y="66" width="32" height="5" rx="2.5" fill="#02998D" />
-          <rect x="68" y="98" width="60" height="14" rx="7" fill="#02998D" />
-          <rect x="68" y="119" width="46" height="5" rx="2.5" fill="#DCE8E4" />
-          {/* Rising conversion growth chart */}
-          <rect x="158" y="34" width="122" height="104" rx="12" fill="#FFFFFF" stroke="#DCE8E4" strokeWidth="2" />
-          <rect x="174" y="104" width="14" height="20" rx="3" fill="#DCE8E4" />
-          <rect x="196" y="92" width="14" height="32" rx="3" fill="#8CCAC2" />
-          <rect x="218" y="76" width="14" height="48" rx="3" fill="#02998D" fillOpacity="0.8" />
-          <rect x="240" y="56" width="14" height="68" rx="3" fill="#02998D" />
-          {/* Rising arrow */}
-          <path
-            d="M172 96L198 80L220 68L252 46"
-            stroke="#011E25"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M241 45H253V57"
-            stroke="#011E25"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          {/* Artboard frame */}
+          <rect x="30" y="20" width="176" height="128" rx="10" fill="#FFFFFF" stroke="#8BC5B9" strokeWidth="1.8" />
+          {/* Header & grids */}
+          <rect x="44" y="34" width="64" height="8" rx="4" fill="#011E25" />
+          <rect x="164" y="34" width="28" height="8" rx="4" fill="#02998D" />
+          <rect x="44" y="52" width="148" height="36" rx="6" fill="#F2F8F6" stroke="#8BC5B9" />
+          <rect x="56" y="62" width="76" height="7" rx="3.5" fill="#011E25" />
+          <rect x="56" y="74" width="52" height="5" rx="2.5" fill="#02998D" />
+          <rect x="44" y="98" width="68" height="36" rx="6" fill="#011E25" />
+          <circle cx="62" cy="116" r="8" fill="#02998D" />
+          <rect x="76" y="110" width="26" height="5" rx="2.5" fill="#F2F8F6" />
+          <rect x="76" y="119" width="20" height="4" rx="2" fill="#8BC5B9" />
+          <rect x="122" y="98" width="70" height="36" rx="6" fill="#F2F8F6" stroke="#8BC5B9" />
+          <rect x="132" y="109" width="48" height="6" rx="3" fill="#011E25" />
+          <rect x="132" y="120" width="32" height="5" rx="2.5" fill="#02998D" />
+          {/* Floating Color & Token Inspector */}
+          <rect x="218" y="30" width="72" height="110" rx="12" fill="#011E25" stroke="#02998D" strokeWidth="1.8" />
+          <rect x="230" y="44" width="48" height="16" rx="4" fill="#F2F8F6" />
+          <rect x="230" y="68" width="48" height="16" rx="4" fill="#02998D" />
+          <rect x="230" y="92" width="48" height="16" rx="4" fill="#8BC5B9" />
+          <rect x="230" y="116" width="32" height="8" rx="4" fill="#02998D" fillOpacity="0.45" />
         </svg>
       );
 
-    // 7. Domain, Hosting & Digital Support: Cloud server, SSL shield lock, and 99.98% uptime monitor
+    // 4. eCommerce Solutions: Storefront grid + checkout card
+    case 'ecommerce-solutions':
+      return (
+        <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
+          {/* Storefront window */}
+          <rect x="30" y="20" width="176" height="128" rx="10" fill="#FFFFFF" stroke="#8BC5B9" strokeWidth="1.8" />
+          <rect x="44" y="32" width="148" height="16" rx="5" fill="#F2F8F6" />
+          <rect x="52" y="37" width="42" height="6" rx="3" fill="#011E25" />
+          <rect x="152" y="36" width="32" height="8" rx="4" fill="#02998D" />
+          {/* Product Cards */}
+          <rect x="44" y="58" width="68" height="76" rx="7" fill="#F2F8F6" stroke="#8BC5B9" />
+          <rect x="52" y="66" width="52" height="34" rx="5" fill="#FFFFFF" />
+          <circle cx="78" cy="83" r="10" fill="#02998D" fillOpacity="0.85" />
+          <rect x="52" y="108" width="36" height="5" rx="2.5" fill="#011E25" />
+          <rect x="52" y="118" width="52" height="9" rx="4.5" fill="#02998D" />
+          <rect x="124" y="58" width="68" height="76" rx="7" fill="#F2F8F6" stroke="#8BC5B9" />
+          <rect x="132" y="66" width="52" height="34" rx="5" fill="#FFFFFF" />
+          <rect x="148" y="74" width="20" height="18" rx="4" fill="#011E25" />
+          <rect x="132" y="108" width="36" height="5" rx="2.5" fill="#011E25" />
+          <rect x="132" y="118" width="52" height="9" rx="4.5" fill="#011E25" />
+          {/* Express Checkout Card */}
+          <rect x="218" y="32" width="72" height="106" rx="12" fill="#011E25" stroke="#02998D" strokeWidth="1.8" />
+          <rect x="230" y="46" width="48" height="8" rx="4" fill="#8BC5B9" />
+          <rect x="230" y="62" width="48" height="26" rx="5" fill="#02998D" fillOpacity="0.22" stroke="#02998D" />
+          <rect x="238" y="72" width="32" height="6" rx="3" fill="#F2F8F6" />
+          <rect x="230" y="98" width="48" height="14" rx="7" fill="#02998D" />
+          <rect x="238" y="119" width="32" height="5" rx="2.5" fill="#8BC5B9" fillOpacity="0.6" />
+        </svg>
+      );
+
+    // 5. Ads Management / Digital Support legacy fallbacks
+    case 'ads-management':
     case 'digital-support':
       return (
         <svg viewBox="0 0 320 170" fill="none" className="w-full h-full" aria-hidden="true">
-          {/* Cloud infrastructure & domain bar */}
-          <rect x="34" y="20" width="184" height="128" rx="10" fill="#FFFFFF" stroke="#DCE8E4" strokeWidth="2" />
-          {/* HTTPS SSL URL bar */}
+          <rect x="34" y="20" width="184" height="128" rx="10" fill="#FFFFFF" stroke="#8BC5B9" strokeWidth="2" />
           <rect x="48" y="32" width="156" height="22" rx="11" fill="#F2F8F6" stroke="#02998D" strokeWidth="1.5" />
           <rect x="57" y="38" width="10" height="10" rx="2.5" fill="#02998D" />
           <rect x="74" y="40" width="96" height="6" rx="3" fill="#011E25" />
-          {/* Server & backup racks */}
           <rect x="48" y="64" width="156" height="32" rx="6" fill="#011E25" />
-          <circle cx="62" cy="80" r="4" fill="#38D3C4" />
+          <circle cx="62" cy="80" r="4" fill="#8BC5B9" />
           <circle cx="74" cy="80" r="4" fill="#02998D" />
           <rect x="90" y="77" width="84" height="6" rx="3" fill="#F2F8F6" fillOpacity="0.85" />
-          <rect x="48" y="104" width="156" height="32" rx="6" fill="#F2F8F6" stroke="#C6DBD5" />
+          <rect x="48" y="104" width="156" height="32" rx="6" fill="#F2F8F6" stroke="#8BC5B9" />
           <circle cx="62" cy="120" r="4" fill="#02998D" />
           <rect x="76" y="117" width="92" height="6" rx="3" fill="#011E25" />
-          {/* SSL Shield & Uptime badge */}
           <rect x="204" y="34" width="82" height="100" rx="12" fill="#011E25" stroke="#02998D" strokeWidth="2" />
           <path
             d="M245 50L265 58V76C265 90 256 101 245 106C234 101 225 90 225 76V58L245 50Z"
@@ -276,7 +188,7 @@ function renderSceneSvg(id: string) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <rect x="221" y="114" width="48" height="8" rx="4" fill="#38D3C4" fillOpacity="0.3" />
+          <rect x="221" y="114" width="48" height="8" rx="4" fill="#8BC5B9" fillOpacity="0.35" />
         </svg>
       );
 

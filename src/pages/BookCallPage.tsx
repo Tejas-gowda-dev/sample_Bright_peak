@@ -1,4 +1,4 @@
-import { Mail, PhoneCall } from 'lucide-react';
+import { Mail, MapPin, PhoneCall } from 'lucide-react';
 import { BRAND, SERVICES, type NavTarget } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
 import { buildDirectWhatsAppHref, openExternalLinkSafely } from '../utils/contact';
@@ -29,9 +29,9 @@ export function BookCallPage({
   };
 
   return (
-    <div className="bg-white text-[#011E25]">
+    <div className="sage-mint-gradient text-[#011E25]">
       {/* Page Intro Header */}
-      <section className="bg-[#F2F8F6] pt-32 sm:pt-36 pb-12 sm:pb-16">
+      <section className="sage-mint-gradient pt-32 sm:pt-36 pb-10 sm:pb-14">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
             <h1 className="font-[Sora] text-3xl sm:text-5xl font-semibold leading-[1.12] text-[#011E25]">
@@ -62,19 +62,19 @@ export function BookCallPage({
                 <span>{BRAND.email}</span>
               </GlassButton>
             </div>
+
+            <p className="mt-5 inline-flex items-start gap-2 text-sm text-[#526865] leading-relaxed max-w-xl">
+              <MapPin className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{BRAND.address}</span>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Main Liquid-Glass 20-Second WhatsApp Conversation Section */}
-      <section className="relative overflow-hidden bg-[#DCECE8] py-14 sm:py-20">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-24 -left-16 w-[380px] h-[380px] rounded-full bg-[#38D3C4]/35 blur-[90px]" />
-          <div className="absolute bottom-[-18%] right-[-8%] w-[420px] h-[420px] rounded-full bg-[#02998D]/28 blur-[100px]" />
-        </div>
-
-        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[32px] bg-white/36 backdrop-blur-2xl backdrop-saturate-[185%] border border-white/80 p-6 sm:p-10 lg:p-12 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_26px_64px_-22px_rgba(1,30,37,0.22)]">
+      {/* Main 20-Second WhatsApp Conversation Section */}
+      <section className="bg-transparent py-10 sm:py-16">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+          <div className="rounded-[28px] bg-white border border-[#DCE8E4] p-6 sm:p-10 lg:p-12 shadow-[0_18px_48px_-24px_rgba(1,30,37,0.12)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5">
                 <h2 className="font-[Sora] text-2xl sm:text-3xl font-semibold leading-[1.15] text-[#011E25]">
@@ -101,7 +101,7 @@ export function BookCallPage({
               <div className="lg:col-span-7">
                 <QuickWhatsAppQuiz
                   variant="inline"
-                  surface="glass"
+                  surface="default"
                   preselectedService={initialService}
                   currentRoute="/book-a-call"
                   reducedMotion={reducedMotion}
@@ -113,7 +113,7 @@ export function BookCallPage({
       </section>
 
       {/* Open Typographic Expectations Breakdown */}
-      <section className="bg-white py-16 sm:py-24">
+      <section className="sage-mint-gradient py-16 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <h2 className="font-[Sora] text-2xl sm:text-3xl font-semibold text-[#011E25] max-w-2xl">
             What happens on your 20-minute strategy call

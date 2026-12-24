@@ -72,13 +72,10 @@ const COUNTRY_CODES = [
 ];
 
 const SERVICE_SHORT_HINTS: Record<string, string> = {
-  'web-design-development': 'Websites that look sharp, load fast & convert',
-  'social-media-marketing': 'Show up where your customers scroll',
-  'content-creation': 'Words, photos and videos that sound like you',
-  'analytics-tracking': "Know what's working. Stop guessing.",
-  seo: 'Be the first business people find on Google',
-  'ads-management': 'Immediate leads from Google & Meta Ads',
-  'digital-support': 'Domain, cloud hosting, SSL & ongoing updates',
+  'web-design-development': 'Fast, custom websites engineered to convert',
+  'ui-ux-design': 'Refined brand interfaces & interactive prototypes',
+  'ecommerce-solutions': 'Online stores with seamless UPI & card checkout',
+  seo: 'Google SEO, local maps & ROI-tracked ad growth',
 };
 
 function getPageLabel(route?: RoutePath): string {
@@ -89,8 +86,6 @@ function getPageLabel(route?: RoutePath): string {
       return 'About';
     case '/work':
       return 'Capability Previews';
-    case '/insights':
-      return 'Resources';
     case '/privacy':
       return 'Privacy';
     default:

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import type { NavTarget, RoutePath } from '../../data/siteData';
 import { GlassButton } from '../ui/GlassButton';
 import { cn } from '../../lib/utils';
@@ -18,43 +17,43 @@ export interface WorkStageSlide {
 export const BRIGHTPEAK_WORK_STAGES: WorkStageSlide[] = [
   {
     step: '01',
-    title: 'Understand',
-    subtitle: 'Business Goals & Digital Audit',
+    title: 'Discovery',
+    subtitle: 'Strategy & Conversion Audit',
     description:
-      'We start by mapping your audience, positioning, existing website experience, and operational friction before recommending a build.',
-    outputLabel: 'Current-state audit',
-    image: '/src/assets/images/studio_architecture_1796412667790.jpg',
-    imageAlt: 'BrightPeak architectural studio space representing business discovery and alignment',
+      'We audit your business goals, target buyers, and local competitors—mapping a clear wireframe blueprint before writing a single line of code.',
+    outputLabel: 'Wireframe blueprint',
+    image: '/assets/images/studio_architecture_1796412667790.webp',
+    imageAlt: 'BrightPeak architectural studio space representing discovery and strategy alignment',
   },
   {
     step: '02',
-    title: 'Identify',
-    subtitle: 'Bottlenecks & Experience Architecture',
+    title: 'Design',
+    subtitle: 'UI/UX & Content Structure',
     description:
-      'We pinpoint what holds growth back and plan the exact grid structure, user flows, messaging hierarchy, and priorities.',
-    outputLabel: 'Prioritized roadmap',
-    image: '/src/assets/images/preview_design_system_1796412670736.jpg',
-    imageAlt: 'Swiss grid typography specimens, aluminum ruler, and design system swatches',
+      'We design mobile-first Figma layouts paired with clear, trust-building copy and one-tap WhatsApp and phone call actions.',
+    outputLabel: 'Figma UI system',
+    image: '/assets/images/preview_design_system_1796412670736.webp',
+    imageAlt: 'Design system grid and typography specimens',
   },
   {
     step: '03',
     title: 'Build',
-    subtitle: 'Design, Code & Connected Systems',
+    subtitle: 'Speed & Technical SEO Setup',
     description:
-      'We engineer fast, responsive websites, web applications, and connected CRM and marketing systems with full code ownership.',
+      'We build fast, responsive websites with 95+ PageSpeed optimization, on-page SEO tags, Schema.org markup, and full source code ownership.',
     outputLabel: 'Production web build',
-    image: '/src/assets/images/preview_web_platform_1796412668442.jpg',
-    imageAlt: 'Minimalist studio workstation displaying a dark-teal and mineral-white web architecture interface',
+    image: '/assets/images/preview_web_platform_1796412668442.webp',
+    imageAlt: 'Minimalist studio workstation displaying a fast web architecture interface',
   },
   {
     step: '04',
-    title: 'Improve',
-    subtitle: 'Launch, Measure & Scale',
+    title: 'Launch',
+    subtitle: 'Ads, Hosting & Ongoing Support',
     description:
-      'We verify cross-device performance, SEO/AEO/GEO readiness, and conversion signals so your digital presence keeps compounding.',
-    outputLabel: 'Measured growth',
-    image: '/src/assets/images/preview_spatial_3d_1796412668867.jpg',
-    imageAlt: 'Sculpted dark basalt and aqua-teal architectural monolith symbolizing ongoing digital refinement',
+      'We deploy on secure cloud hosting with SSL, launch targeted Google and Meta ad campaigns, and keep your site backed up and updated.',
+    outputLabel: 'Live leads & support',
+    image: '/assets/images/preview_spatial_3d_1796412668867.webp',
+    imageAlt: 'Visual representation of live search visibility and ongoing growth',
   },
 ];
 
@@ -79,11 +78,11 @@ interface Hero40Props {
  */
 export function Hero40({
   id,
-  eyebrow = 'How BrightPeak Works · 4 Stages',
-  heading = 'Understand. Identify. Build. Improve.',
+  eyebrow = 'How BrightPeak Works',
+  heading = 'Discovery. Design. Build. Launch',
   headingLevel = 'h2',
-  description = 'Instead of pushing fixed packages, we diagnose where your business stands today, pinpoint real bottlenecks, engineer connected websites and apps, and measure what changes after launch.',
-  primaryCtaLabel = 'Book a Free Exploration Call',
+  description = 'From initial wireframe strategy to high-speed launch, SEO setup, Google and Meta ads, and ongoing hosting support—everything stays connected under one accountable team.',
+  primaryCtaLabel = 'Book a Call',
   secondaryCtaLabel = 'Explore Services',
   secondaryCtaRoute = '/services',
   stages = BRIGHTPEAK_WORK_STAGES,
@@ -99,7 +98,7 @@ export function Hero40({
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
       className={cn(
-        'bg-white text-[#011E25] py-20 sm:py-28 border-b border-[#DCE8E4]',
+        'sage-mint-gradient text-[#011E25] py-20 sm:py-28 border-b border-[#8BC5B9]/40',
         className
       )}
     >
@@ -132,7 +131,7 @@ export function Hero40({
             <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <GlassButton
                 tone="teal"
-                onClick={() => onNavigate('#quick-inquiry')}
+                onClick={() => onNavigate('/book-a-call')}
                 className="w-full sm:w-auto"
               >
                 <span>{primaryCtaLabel}</span>
@@ -301,26 +300,23 @@ export function Hero40({
                             </span>
                           </div>
                         ) : (
-                          <AnimatePresence mode="wait">
-                            <motion.div
-                              key={stage.step}
-                              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={reducedMotion ? undefined : { opacity: 0, y: 8 }}
-                              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                              className="max-w-md"
-                            >
-                              <p className="font-[Sora] text-[11px] font-semibold tracking-[0.16em] uppercase text-[#38D3C4]">
-                                Stage {stage.step} · {stage.subtitle}
-                              </p>
-                              <h3 className="mt-1.5 font-[Sora] text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-white">
-                                {stage.title}
-                              </h3>
-                              <p className="mt-2.5 text-[13.5px] sm:text-sm leading-relaxed text-[#D2E2DF]">
-                                {stage.description}
-                              </p>
-                            </motion.div>
-                          </AnimatePresence>
+                          <div
+                            key={stage.step}
+                            className={cn(
+                              'max-w-md',
+                              !reducedMotion && 'animate-[heroStageFade_320ms_cubic-bezier(0.16,1,0.3,1)]'
+                            )}
+                          >
+                            <p className="font-[Sora] text-[11px] font-semibold tracking-[0.16em] uppercase text-[#38D3C4]">
+                              Stage {stage.step} · {stage.subtitle}
+                            </p>
+                            <h3 className="mt-1.5 font-[Sora] text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-white">
+                              {stage.title}
+                            </h3>
+                            <p className="mt-2.5 text-[13.5px] sm:text-sm leading-relaxed text-[#D2E2DF]">
+                              {stage.description}
+                            </p>
+                          </div>
                         )}
                       </div>
                     </div>
