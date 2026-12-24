@@ -108,7 +108,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
           </p>
         </div>
 
-        {/* 12 Industry Verticals — Responsive 3x4 / 4x3 Grid */}
+        {/* 14 Industry Verticals — Responsive Grid */}
         <div className="industries-tile-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {INDUSTRIES.map((industry, idx) => {
             const IconComp = INDUSTRY_ICONS[industry.id] ?? Briefcase;
@@ -118,26 +118,43 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                 key={industry.id}
                 type="button"
                 onClick={() => setSelectedIndustry(industry)}
-                className="industry-tile group rounded-[22px] bg-[#F2F8F6] hover:bg-[#E8F2ED] p-6 text-left transition-all duration-200 ease-peak hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                className="industry-tile group rounded-[22px] bg-[#F2F8F6] hover:bg-[#E8F2ED] p-4 sm:p-5 text-left transition-all duration-200 ease-peak hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
               >
-                <div className="flex items-start gap-3.5">
-                  <AnimatedIcon3D
-                    icon={IconComp}
-                    theme="teal"
-                    size="sm"
-                    floatDelay={idx * 0.2}
-                    reducedMotion={reducedMotion}
-                  />
-                  <h3 className="font-[Sora] text-base sm:text-[17px] font-semibold text-[#011E25] group-hover:text-[#02998D] transition-colors leading-snug">
-                    {industry.name}
-                  </h3>
+                <div className="space-y-4">
+                  {/* Crisp WebP Industry Illustration */}
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#F2F7F6]">
+                    {industry.image ? (
+                      <img
+                        src={industry.image}
+                        alt={industry.imageDescription || industry.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-peak group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#E8F2EE]">
+                        <AnimatedIcon3D
+                          icon={IconComp}
+                          theme="teal"
+                          size="md"
+                          floatDelay={idx * 0.2}
+                          reducedMotion={reducedMotion}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="px-1 space-y-2">
+                    <h3 className="font-[Sora] text-base sm:text-[17px] font-semibold text-[#011E25] group-hover:text-[#02998D] transition-colors leading-snug">
+                      {industry.name}
+                    </h3>
+                    <p className="text-sm text-[#526865] leading-[1.58]">
+                      {industry.headline}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="text-sm text-[#526865] leading-[1.6]">
-                  {industry.headline}
-                </p>
-
-                <div className="pt-2 flex items-center justify-between text-xs font-semibold text-[#02998D]">
+                <div className="px-1 pt-1 flex items-center justify-between text-xs font-semibold text-[#02998D]">
                   <span>View Solution &amp; Deliverables</span>
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1"
@@ -192,6 +209,17 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
+
+            {selectedIndustry.image && (
+              <div className="mt-5 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#F2F7F6]">
+                <img
+                  src={selectedIndustry.image}
+                  alt={selectedIndustry.imageDescription || selectedIndustry.name}
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            )}
 
             <p className="mt-5 text-sm sm:text-[15px] leading-[1.68] text-[#526865]">
               <span className="font-semibold text-[#011E25]">Who this covers: </span>

@@ -227,10 +227,26 @@ export function IndustriesPage({
                 <p className="text-xs font-semibold text-[#526865] mb-3">
                   Industry website and funnel preview
                 </p>
-                <TopicSceneIllustration
-                  topicId={activeIndustry.id}
-                  caption={activeIndustry.typicalStack}
-                />
+                {activeIndustry.image ? (
+                  <figure>
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#F2F7F6]">
+                      <img
+                        src={activeIndustry.image}
+                        alt={activeIndustry.imageDescription || activeIndustry.name}
+                        decoding="async"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                    <figcaption className="mt-2.5 text-center text-xs text-[#607471]">
+                      {activeIndustry.typicalStack}
+                    </figcaption>
+                  </figure>
+                ) : (
+                  <TopicSceneIllustration
+                    topicId={activeIndustry.id}
+                    caption={activeIndustry.typicalStack}
+                  />
+                )}
               </div>
 
               <div className="rounded-2xl bg-[#F2F8F6] p-5 sm:p-6 space-y-4">
