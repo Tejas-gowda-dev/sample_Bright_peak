@@ -46,8 +46,13 @@ export function PrivacyPage({
               <Cookie className="w-4 h-4" />
               <span>Manage Cookie Settings</span>
             </GlassButton>
-            <GlassButton as="a" tone="light" href={`mailto:${BRAND.email}`}>
-              <span>Privacy inquiries: {BRAND.email}</span>
+            <GlassButton
+              as="a"
+              tone="light"
+              href={`mailto:${BRAND.email}`}
+              className="max-w-full"
+            >
+              <span className="truncate">Privacy inquiries: {BRAND.email}</span>
             </GlassButton>
           </div>
         </div>

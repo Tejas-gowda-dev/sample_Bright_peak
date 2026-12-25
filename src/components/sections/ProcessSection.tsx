@@ -35,38 +35,38 @@ const STEP_ICONS = [Compass, Palette, Code2, ShieldCheck, Rocket];
 function StepArtifactVisual({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <div className="space-y-6">
-        <div className="rounded-[20px] bg-[#F2F8F6] p-6">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#F2F8F6] p-4 sm:p-6">
           <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
             Approved Page Plan
           </p>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm font-medium text-[#011E25]">
+          <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 text-xs sm:text-sm font-medium text-[#011E25]">
             {['Home', 'Services', 'Portfolio', 'About', 'FAQ', 'Contact'].map((page) => (
               <div
                 key={page}
-                className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5"
+                className="flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5"
               >
                 <Check className="w-3.5 h-3.5 text-[#02998D] shrink-0" strokeWidth={2.5} />
-                <span>{page}</span>
+                <span className="truncate">{page}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-4 sm:p-6">
           <p className="font-[Sora] text-sm font-semibold text-[#F2F8F6]">
             Project Clarity Before Kickoff
           </p>
-          <div className="mt-4 space-y-3 text-sm text-[#CDE2DC]">
-            <div className="flex items-center justify-between gap-4">
+          <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-[#CDE2DC]">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Primary Goal</span>
               <span className="font-medium text-[#8BC5B9]">Leads, Showcase, or Store</span>
             </div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Key Features</span>
               <span className="font-medium text-[#8BC5B9]">Scoped &amp; Agreed</span>
             </div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Timeline &amp; Budget</span>
               <span className="font-medium text-[#8BC5B9]">Locked Together</span>
             </div>
@@ -78,38 +78,38 @@ function StepArtifactVisual({ index }: { index: number }) {
 
   if (index === 1) {
     return (
-      <div className="space-y-6">
-        <div className="rounded-[20px] bg-[#F2F8F6] p-6">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#F2F8F6] p-4 sm:p-6">
           <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
             Brand Color Direction
           </p>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
             {[
               { name: 'Mint White', hex: '#F2F8F6', bg: 'bg-[#F2F8F6]' },
               { name: 'Midnight Teal', hex: '#011E25', bg: 'bg-[#011E25]' },
               { name: 'Bright Aqua', hex: '#02998D', bg: 'bg-[#02998D]' },
               { name: 'Soft Mint', hex: '#8BC5B9', bg: 'bg-[#8BC5B9]' },
             ].map((swatch) => (
-              <div key={swatch.hex} className="rounded-xl bg-white p-2.5">
-                <div className={cn('h-14 w-full rounded-lg', swatch.bg)} />
-                <p className="mt-2 font-[Sora] text-xs font-semibold text-[#011E25]">
+              <div key={swatch.hex} className="rounded-xl bg-white p-2 sm:p-2.5">
+                <div className={cn('h-11 sm:h-14 w-full rounded-lg', swatch.bg)} />
+                <p className="mt-2 font-[Sora] text-[11px] sm:text-xs font-semibold text-[#011E25] leading-tight">
                   {swatch.name}
                 </p>
-                <p className="text-[11px] font-mono text-[#526865]">{swatch.hex}</p>
+                <p className="text-[10.5px] sm:text-[11px] font-mono text-[#526865]">{swatch.hex}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-4 sm:p-6">
           <div className="flex items-center gap-2.5 text-[#8BC5B9]">
             <Type className="w-4 h-4 shrink-0" />
             <span className="text-xs font-medium">Typography &amp; Layout Approval</span>
           </div>
-          <p className="mt-4 font-[Sora] text-2xl font-semibold text-[#F2F8F6] leading-tight">
+          <p className="mt-3 sm:mt-4 font-[Sora] text-xl sm:text-2xl font-semibold text-[#F2F8F6] leading-tight">
             Reach Your Digital Peak
           </p>
-          <p className="mt-2 text-sm text-[#CDE2DC] leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-[#CDE2DC] leading-relaxed">
             Clear display headings paired with comfortable reading copy, approved across desktop and
             mobile before a single line of code is written.
           </p>
@@ -120,12 +120,12 @@ function StepArtifactVisual({ index }: { index: number }) {
 
   if (index === 2) {
     return (
-      <div className="space-y-6">
-        <div className="rounded-[20px] bg-[#F2F8F6] p-6">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#F2F8F6] p-4 sm:p-6">
           <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
             Built Into Every Page
           </p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3">
             {[
               { icon: Code2, title: 'Clean, Modern Responsive Code', note: 'Scales smoothly on every screen' },
               { icon: MessageCircle, title: 'WhatsApp & Contact Forms', note: 'Direct customer inquiries' },
@@ -136,16 +136,16 @@ function StepArtifactVisual({ index }: { index: number }) {
               return (
                 <div
                   key={item.title}
-                  className="flex items-center gap-3.5 rounded-xl bg-white px-4 py-3"
+                  className="flex items-start sm:items-center gap-3 rounded-xl bg-white px-3 sm:px-4 py-2.5 sm:py-3"
                 >
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#E5F2EE] text-[#02998D] shrink-0">
+                  <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#E5F2EE] text-[#02998D] shrink-0">
                     <Icon className="w-4 h-4" strokeWidth={1.9} />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-[Sora] text-sm font-semibold text-[#011E25] leading-snug">
+                    <p className="font-[Sora] text-xs sm:text-sm font-semibold text-[#011E25] leading-snug">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#526865]">{item.note}</p>
+                    <p className="text-[11px] sm:text-xs text-[#526865]">{item.note}</p>
                   </div>
                 </div>
               );
@@ -153,9 +153,9 @@ function StepArtifactVisual({ index }: { index: number }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-[20px] bg-[#011E25] text-[#F2F8F6] px-6 py-4">
-          <MapPin className="w-4 h-4 text-[#02998D] shrink-0" />
-          <p className="text-sm text-[#CDE2DC]">
+        <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 rounded-[18px] sm:rounded-[20px] bg-[#011E25] text-[#F2F8F6] px-4 sm:px-6 py-3.5 sm:py-4">
+          <MapPin className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5 sm:mt-0" />
+          <p className="text-xs sm:text-sm text-[#CDE2DC]">
             Every form, map pin, and call button is wired cleanly for real customer inquiries.
           </p>
         </div>
@@ -165,12 +165,12 @@ function StepArtifactVisual({ index }: { index: number }) {
 
   if (index === 3) {
     return (
-      <div className="space-y-6">
-        <div className="rounded-[20px] bg-[#F2F8F6] p-6">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#F2F8F6] p-4 sm:p-6">
           <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
             Tested Devices
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-3 sm:mt-4 grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 sm:gap-3">
             {[
               { icon: Smartphone, label: 'Mobile Phones' },
               { icon: Tablet, label: 'Tablets' },
@@ -180,13 +180,15 @@ function StepArtifactVisual({ index }: { index: number }) {
               return (
                 <div
                   key={device.label}
-                  className="flex flex-col items-center text-center rounded-xl bg-white px-3 py-4 gap-2"
+                  className="flex min-[420px]:flex-col items-center justify-between min-[420px]:justify-center min-[420px]:text-center rounded-xl bg-white px-3 py-3 sm:py-4 gap-2"
                 >
-                  <Icon className="w-5 h-5 text-[#02998D]" strokeWidth={1.9} />
-                  <span className="font-[Sora] text-xs font-semibold text-[#011E25]">
-                    {device.label}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#02998D]">
+                  <div className="flex min-[420px]:flex-col items-center gap-2">
+                    <Icon className="w-5 h-5 text-[#02998D] shrink-0" strokeWidth={1.9} />
+                    <span className="font-[Sora] text-xs font-semibold text-[#011E25]">
+                      {device.label}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#02998D] shrink-0">
                     <Check className="w-3 h-3" strokeWidth={2.5} />
                     <span>Passed</span>
                   </span>
@@ -196,25 +198,25 @@ function StepArtifactVisual({ index }: { index: number }) {
           </div>
         </div>
 
-        <div className="rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-6 space-y-5">
+        <div className="rounded-[18px] sm:rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div>
             <p className="font-[Sora] text-sm font-semibold text-[#F2F8F6]">
               Major Browsers Verified
             </p>
-            <div className="mt-3 grid grid-cols-3 gap-3 text-center text-xs font-medium text-[#8BC5B9]">
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs font-medium text-[#8BC5B9]">
               {['Chrome', 'Safari', 'Edge'].map((browser) => (
-                <div key={browser} className="rounded-xl bg-[#062831] py-2.5 px-3 text-[#F2F8F6]">
+                <div key={browser} className="rounded-xl bg-[#062831] py-2 sm:py-2.5 px-2 sm:px-3 text-[#F2F8F6]">
                   {browser}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="space-y-2.5 text-sm text-[#CDE2DC]">
+          <div className="space-y-2.5 text-xs sm:text-sm text-[#CDE2DC]">
             {['Page loading speed verified', 'Layout alignment checked on every size', 'Every link, button, and form tested'].map(
               (check) => (
-                <div key={check} className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#02998D] shrink-0" strokeWidth={2.4} />
+                <div key={check} className="flex items-start sm:items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5 sm:mt-0" strokeWidth={2.4} />
                   <span>{check}</span>
                 </div>
               )
@@ -226,14 +228,14 @@ function StepArtifactVisual({ index }: { index: number }) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-6">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#02998D] text-white shrink-0">
-            <Lock className="w-5 h-5" strokeWidth={1.9} />
+    <div className="space-y-4 sm:space-y-6">
+      <div className="rounded-[18px] sm:rounded-[20px] bg-[#011E25] text-[#F2F8F6] p-4 sm:p-6">
+        <div className="flex items-start sm:items-center gap-3">
+          <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#02998D] text-white shrink-0">
+            <Lock className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.9} />
           </span>
-          <div>
-            <p className="font-[Sora] text-base font-semibold text-[#F2F8F6]">
+          <div className="min-w-0">
+            <p className="font-[Sora] text-sm sm:text-base font-semibold text-[#F2F8F6]">
               Live on Your Own Domain
             </p>
             <p className="text-xs text-[#8BC5B9]">
@@ -242,7 +244,7 @@ function StepArtifactVisual({ index }: { index: number }) {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-sm">
           {[
             { icon: Globe, label: 'Custom Domain' },
             { icon: ShieldCheck, label: 'SSL Security' },
@@ -252,7 +254,7 @@ function StepArtifactVisual({ index }: { index: number }) {
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-2.5 rounded-xl bg-[#062831] px-3.5 py-3 text-[#F2F8F6]"
+                className="flex items-center gap-2.5 rounded-xl bg-[#062831] px-3 sm:px-3.5 py-2.5 sm:py-3 text-[#F2F8F6]"
               >
                 <Icon className="w-4 h-4 text-[#8BC5B9] shrink-0" strokeWidth={1.9} />
                 <span className="font-medium text-xs sm:text-[13px]">{item.label}</span>
@@ -262,11 +264,11 @@ function StepArtifactVisual({ index }: { index: number }) {
         </div>
       </div>
 
-      <div className="rounded-[20px] bg-[#F2F8F6] p-6">
+      <div className="rounded-[18px] sm:rounded-[20px] bg-[#F2F8F6] p-4 sm:p-6">
         <p className="font-[Sora] text-sm font-semibold text-[#011E25]">
           Ongoing Support After Launch
         </p>
-        <div className="mt-4 space-y-3">
+        <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3">
           {[
             { icon: RefreshCw, label: 'Domain renewals & hosting management' },
             { icon: ShieldCheck, label: 'Proactive security updates & backups' },
@@ -276,7 +278,7 @@ function StepArtifactVisual({ index }: { index: number }) {
             return (
               <div
                 key={support.label}
-                className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-[#011E25]"
+                className="flex items-center gap-2.5 sm:gap-3 rounded-xl bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[#011E25]"
               >
                 <Icon className="w-4 h-4 text-[#02998D] shrink-0" strokeWidth={1.9} />
                 <span className="font-medium">{support.label}</span>
@@ -372,7 +374,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
             {/* Continuous Vertical Rail Line */}
             <span
               aria-hidden="true"
-              className="absolute left-[21px] top-6 bottom-6 w-[2px] bg-[#C6DBD5]"
+              className="absolute left-[17px] sm:left-[21px] top-6 bottom-6 w-[2px] bg-[#C6DBD5]"
             />
 
             <ol className="space-y-8 sm:space-y-10">
@@ -382,14 +384,14 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                 const isCompleted = idx < activeIdx;
 
                 return (
-                  <li key={phase.step} data-step-item className="relative pl-16">
+                  <li key={phase.step} data-step-item className="relative pl-12 sm:pl-16">
                     {/* Rail Node */}
                     <button
                       type="button"
                       onClick={() => setActiveIdx(idx)}
                       aria-label={`View step: ${phase.title}`}
                       className={cn(
-                        'absolute left-0 top-0 inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors duration-200 ease-peak cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
+                        'absolute left-0 top-0 inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-full transition-colors duration-200 ease-peak cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
                         isActive
                           ? 'bg-[#02998D] text-white'
                           : isCompleted
@@ -397,7 +399,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                             : 'bg-white text-[#011E25] hover:bg-[#E5F2EE]'
                       )}
                     >
-                      <IconComp className="w-[18px] h-[18px]" strokeWidth={1.9} />
+                      <IconComp className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.9} />
                     </button>
 
                     {/* Clickable Step Narrative */}
@@ -406,21 +408,21 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                       onClick={() => setActiveIdx(idx)}
                       onMouseEnter={() => setActiveIdx(idx)}
                       className={cn(
-                        'block w-full text-left rounded-[22px] p-5 sm:p-6 transition-colors duration-200 ease-peak cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
-                        isActive ? 'bg-white' : 'bg-transparent hover:bg-white/60'
+                        'block w-full text-left rounded-[20px] sm:rounded-[22px] p-4 sm:p-6 transition-colors duration-200 ease-peak cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
+                        isActive ? 'bg-white' : 'bg-transparent hover:bg-white'
                       )}
                     >
-                      <h3 className="font-[Sora] text-lg sm:text-xl font-semibold leading-snug text-[#011E25]">
+                      <h3 className="font-[Sora] text-base sm:text-xl font-semibold leading-snug text-[#011E25]">
                         {phase.title}
                       </h3>
 
-                      <p className="mt-2.5 text-sm sm:text-[15px] leading-[1.68] text-[#354E52]">
+                      <p className="mt-2 sm:mt-2.5 text-sm sm:text-[15px] leading-[1.68] text-[#354E52]">
                         {phase.summary}
                       </p>
 
                       <p
                         className={cn(
-                          'mt-4 text-xs font-semibold transition-colors duration-200',
+                          'mt-3 sm:mt-4 text-xs font-semibold transition-colors duration-200',
                           isActive ? 'text-[#02998D]' : 'text-[#526865]'
                         )}
                       >
@@ -429,7 +431,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                     </button>
 
                     {/* Mobile / Tablet Inline Artifact Preview */}
-                    <div className="lg:hidden mt-4 rounded-[24px] bg-white p-5">
+                    <div className="lg:hidden mt-3.5 rounded-[20px] sm:rounded-[24px] bg-white p-3 sm:p-5">
                       <StepArtifactVisual index={idx} />
                     </div>
                   </li>

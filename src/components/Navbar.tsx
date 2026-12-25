@@ -202,13 +202,13 @@ export function Navbar({
       </div>
 
       {/* Persistent Floating Header */}
-      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 text-[#011E25]">
+      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2 min-[380px]:px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 text-[#011E25]">
         <div
           ref={headerInnerRef}
-          className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-1.5 sm:gap-4"
+          className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-1 min-[380px]:gap-2 sm:gap-4"
         >
           {/* Company Logo (Left) */}
-          <div className="pointer-events-auto flex items-center justify-start shrink-0">
+          <div className="pointer-events-auto flex items-center justify-start shrink-0 min-w-0">
             <a
               href="/"
               onClick={(e) => {
@@ -217,9 +217,13 @@ export function Navbar({
                 onNavigate('/');
               }}
               aria-label="BrightPeak Home"
-              className="inline-flex items-center py-1.5 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02998D] rounded-lg"
+              className="inline-flex items-center py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02998D] rounded-lg"
             >
-              <BrightPeakLogo variant="dark" compact={false} className="scale-[0.9] origin-left min-[390px]:scale-100" />
+              <BrightPeakLogo
+                variant="dark"
+                compact={false}
+                className="scale-[0.8] origin-left min-[360px]:scale-[0.9] min-[420px]:scale-100"
+              />
             </a>
           </div>
 

@@ -56,11 +56,11 @@ export function ContactCtaSection({
 
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F2F8F6] hover:bg-[#E5F2EE] border border-[#DCE8E4] text-xs font-medium text-[#011E25] hover:text-[#02998D] transition-colors"
+                  className="group inline-flex max-w-full flex-wrap items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F2F8F6] hover:bg-[#E5F2EE] border border-[#DCE8E4] text-xs font-medium text-[#011E25] hover:text-[#02998D] transition-colors break-all sm:break-normal"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#02998D]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[#02998D] shrink-0" aria-hidden="true" />
                   <span>Prefer email? {BRAND.email}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>

@@ -98,7 +98,7 @@ export function IndustriesPage({
           <div
             role="tablist"
             aria-label="Select an industry"
-            className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5"
+            className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5"
           >
             {INDUSTRIES.map((ind) => {
               const IconComp = INDUSTRY_ICONS[ind.id] ?? Briefcase;
@@ -142,14 +142,14 @@ export function IndustriesPage({
             {/* Left Column: Challenge, Solution & Deliverables */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
-                <div className="flex items-start sm:items-center gap-3.5">
+                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
                   <AnimatedIcon3D
                     icon={ActiveIcon}
                     theme="teal"
                     size="md"
                     reducedMotion={reducedMotion}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-[#02998D]">{activeIndustry.name}</p>
                     <h2 className="font-[Sora] text-xl sm:text-3xl font-semibold text-[#011E25] mt-1 leading-snug">
                       {activeIndustry.headline}

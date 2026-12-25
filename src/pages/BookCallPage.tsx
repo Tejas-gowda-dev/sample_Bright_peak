@@ -57,9 +57,15 @@ export function BookCallPage({
                 />
                 <span>Chat on WhatsApp</span>
               </GlassButton>
-              <GlassButton as="a" tone="water" size="md" href={`mailto:${BRAND.email}`}>
+              <GlassButton
+                as="a"
+                tone="water"
+                size="md"
+                href={`mailto:${BRAND.email}`}
+                className="max-w-full"
+              >
                 <Mail className="w-4 h-4 text-[#02998D] shrink-0" />
-                <span>{BRAND.email}</span>
+                <span className="truncate">{BRAND.email}</span>
               </GlassButton>
             </div>
 

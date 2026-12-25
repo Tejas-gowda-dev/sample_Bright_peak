@@ -90,10 +90,10 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
   };
 
   return (
-    <div className="bg-[#FFFFFF] px-3 sm:px-5 lg:px-6 pb-3 sm:pb-5 lg:pb-6">
-      <footer className="footer-sage-gradient rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] text-[#011E25] pt-14 sm:pt-20 pb-24 sm:pb-12 overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+    <div className="bg-[#FFFFFF] px-2.5 sm:px-5 lg:px-6 pb-2.5 sm:pb-5 lg:pb-6">
+      <footer className="footer-sage-gradient rounded-[24px] sm:rounded-[36px] lg:rounded-[44px] text-[#011E25] pt-12 sm:pt-20 pb-28 sm:pb-24 lg:pb-14 overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 lg:gap-8">
           {/* Column 1: Brand */}
           <div className="lg:col-span-4 flex flex-col items-start gap-4">
             <a

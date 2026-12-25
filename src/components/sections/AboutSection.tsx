@@ -61,7 +61,7 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
                 and a website focused on turning visitors into real inquiries.
               </p>
 
-              <div className="mt-7 w-full grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="mt-7 w-full grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
                 {ABOUT_HIGHLIGHTS.map((item) => (
                   <div
                     key={item}

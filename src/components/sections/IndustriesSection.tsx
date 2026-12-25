@@ -181,19 +181,19 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full max-w-[760px] max-h-[88svh] overflow-y-auto rounded-[28px] bg-white text-[#011E25] p-6 sm:p-9 shadow-[0_30px_80px_rgba(1,30,37,0.28)]">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F8F6] text-[#02998D] shrink-0">
-                  <ActiveModalIcon className="w-6 h-6" strokeWidth={1.9} aria-hidden="true" />
+          <div className="relative z-10 w-full max-w-[760px] max-h-[90svh] overflow-y-auto rounded-[24px] sm:rounded-[28px] bg-white text-[#011E25] p-5 sm:p-9 shadow-[0_30px_80px_rgba(1,30,37,0.28)]">
+            <div className="flex items-start justify-between gap-3 sm:gap-4">
+              <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-[#F2F8F6] text-[#02998D] shrink-0">
+                  <ActiveModalIcon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.9} aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#02998D]">
                     {selectedIndustry.name}
                   </p>
                   <h3
                     id="industry-modal-title"
-                    className="mt-1 font-[Sora] text-xl sm:text-2xl font-semibold text-[#011E25] leading-snug"
+                    className="mt-1 font-[Sora] text-lg sm:text-2xl font-semibold text-[#011E25] leading-snug"
                   >
                     {selectedIndustry.headline}
                   </h3>
@@ -204,7 +204,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                 type="button"
                 onClick={() => setSelectedIndustry(null)}
                 aria-label="Close industry details"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F6] text-[#011E25] hover:bg-[#02998D] hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#F2F8F6] text-[#011E25] hover:bg-[#02998D] hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
