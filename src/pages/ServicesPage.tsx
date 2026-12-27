@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { SERVICES, type NavTarget } from '../data/siteData';
+import { SERVICES, getServiceRoute, type NavTarget } from '../data/siteData';
 import { SERVICE_DEEP_DIVES } from '../data/serviceDetails';
 import { buildWhatsAppHref } from '../utils/contact';
 import { ScrollRevealText } from '../components/ScrollRevealText';
@@ -53,7 +53,10 @@ export function ServicesPage({ initialService, onNavigate, reducedMotion }: Serv
               scrollable
               ariaLabel="BrightPeak Services"
               value={focusedService.id}
-              onChange={setSelectedServiceId}
+              onChange={(serviceId) => {
+                setSelectedServiceId(serviceId);
+                onNavigate(getServiceRoute(serviceId));
+              }}
               items={SERVICES.map((service) => ({
                 value: service.id,
                 label: service.title,

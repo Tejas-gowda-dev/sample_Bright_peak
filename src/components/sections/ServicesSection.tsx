@@ -17,7 +17,7 @@ import {
   Target,
   Wrench,
 } from 'lucide-react';
-import { SERVICES, type NavTarget } from '../../data/siteData';
+import { SERVICES, getServiceRoute, type NavTarget } from '../../data/siteData';
 import { AnimatedIcon3D } from '../AnimatedIcon3D';
 import { TopicSceneIllustration } from '../TopicSceneIllustration';
 import { GlassButton } from '../ui/GlassButton';
@@ -241,7 +241,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                       <GlassButton
                         tone="water"
                         size="sm"
-                        onClick={() => onNavigate('/services', { service: service.title })}
+                        onClick={() => onNavigate(getServiceRoute(service.id))}
                       >
                         <span>Full Service Page</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#00B8A9]" />

@@ -7,7 +7,7 @@ import {
   Check,
   RotateCcw,
 } from 'lucide-react';
-import { SERVICES, type RoutePath } from '../data/siteData';
+import { isServiceRoute, SERVICES, type RoutePath } from '../data/siteData';
 import {
   buildQuizWhatsAppHref,
   formatFullPhone,
@@ -83,15 +83,18 @@ const SERVICE_SHORT_HINTS: Record<string, string> = {
 };
 
 function getPageLabel(route?: RoutePath): string {
+  if (route && isServiceRoute(route)) return 'Services';
   switch (route) {
-    case '/services':
-      return 'Services';
+    case '/industries':
+      return 'Industries';
     case '/about':
       return 'About';
     case '/work':
       return 'Capability Previews';
     case '/privacy':
       return 'Privacy';
+    case '/terms':
+      return 'Terms';
     default:
       return 'Home';
   }
@@ -140,7 +143,10 @@ export function QuickWhatsAppQuiz({
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [whatsappNumber, setWhatsappNumber] = useState<string>('');
   const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submittedHref, setSubmittedHref] = useState<string>('');
+  const [referenceId, setReferenceId] = useState<string>('');
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
 
@@ -217,7 +223,7 @@ export function QuickWhatsAppQuiz({
     );
   };
 
-  const handleSubmitWhatsApp = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmitWhatsApp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const err = validateWhatsAppPhone(whatsappNumber);
     if (err) {
@@ -238,24 +244,46 @@ export function QuickWhatsAppQuiz({
     });
 
     setPhoneError(null);
+    setSubmitError(null);
     setSubmittedHref(waHref);
-    setStep('done');
+    setIsSubmitting(true);
 
-    // Non-blocking server log so BrightPeak captures every completed lead cleanly
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        mode: 'quick-whatsapp',
-        service: chosenNeed,
-        timeline: chosenTimeline,
-        whatsappNumber: formatFullPhone(countryCode, whatsappNumber),
-        pagePath: currentRoute ?? '/',
-      }),
-    }).catch(() => undefined);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'quick-whatsapp',
+          service: chosenNeed,
+          timeline: chosenTimeline,
+          whatsappNumber: formatFullPhone(countryCode, whatsappNumber),
+          pagePath: currentRoute ?? '/',
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        referenceId?: string;
+      } | null;
 
-    openExternalLinkSafely(waHref);
-    onComplete?.();
+      if (!response.ok || !data?.ok) {
+        setSubmitError(
+          data?.error || 'Could not save your inquiry right now. You can still message us directly on WhatsApp.'
+        );
+        return;
+      }
+
+      setReferenceId(data.referenceId || '');
+      setStep('done');
+      openExternalLinkSafely(waHref);
+      onComplete?.();
+    } catch {
+      setSubmitError(
+        'Network error while saving your inquiry. Please try again or continue directly on WhatsApp.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -264,6 +292,8 @@ export function QuickWhatsAppQuiz({
     setTimeline('');
     setWhatsappNumber('');
     setPhoneError(null);
+    setSubmitError(null);
+    setReferenceId('');
     setSubmittedHref('');
   };
 
@@ -577,15 +607,39 @@ export function QuickWhatsAppQuiz({
             )}
           </div>
 
-          <div className="mt-5">
+          <div className="mt-5 space-y-3">
+            {submitError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-[#F0B4AE] bg-[#FEF2F2] px-3.5 py-3 text-xs text-[#991B1B] space-y-2"
+              >
+                <p className="flex items-start gap-2 font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{submitError}</span>
+                </p>
+                {submittedHref && (
+                  <a
+                    href={submittedHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#18864B] underline underline-offset-2"
+                  >
+                    <span>Continue on WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
+
             <GlassButton
               type="submit"
               tone="whatsapp"
               size={isCompact ? 'md' : 'lg'}
+              disabled={isSubmitting}
               className="w-full"
             >
               <WhatsAppGlyph className="w-4 h-4 shrink-0" />
-              <span>Send on WhatsApp</span>
+              <span>{isSubmitting ? 'Saving...' : 'Send on WhatsApp'}</span>
               <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/glass:translate-x-0.5" />
             </GlassButton>
           </div>
@@ -631,6 +685,14 @@ export function QuickWhatsAppQuiz({
                 {formatFullPhone(countryCode, whatsappNumber)}
               </dd>
             </div>
+            {referenceId && (
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-[#334155]">Reference</dt>
+                <dd className="font-medium text-[#081A33] text-right tabular-nums">
+                  {referenceId}
+                </dd>
+              </div>
+            )}
           </dl>
 
           <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">

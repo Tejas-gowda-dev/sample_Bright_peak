@@ -2,6 +2,7 @@ import express from 'express';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import {
@@ -10,12 +11,16 @@ import {
   INDUSTRIES,
   PROCESS_PHASES,
   SERVICES,
+  SERVICE_ROUTES,
+  SITE_ORIGIN,
+  getServiceRoute,
 } from './src/data/siteData.ts';
 
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 function resolvePort(): number {
   const portFlagIdx = process.argv.indexOf('--port');
   if (portFlagIdx !== -1 && process.argv[portFlagIdx + 1]) {
@@ -30,6 +35,27 @@ function resolvePort(): number {
 const PORT = resolvePort();
 const isProduction = process.env.NODE_ENV === 'production';
 
+const DATA_DIR = path.resolve(__dirname, 'data');
+const LEADS_FILE = path.resolve(DATA_DIR, 'leads.jsonl');
+
+const CANONICAL_ROUTES = new Set<string>([
+  '/',
+  '/about',
+  '/services',
+  ...SERVICE_ROUTES,
+  '/industries',
+  '/work',
+  '/book-a-call',
+  '/privacy',
+  '/terms',
+]);
+
+function normalizeRoutePath(rawPath: string): string {
+  const clean = rawPath.split('?')[0].split('#')[0] || '/';
+  if (clean === '/') return '/';
+  return clean.replace(/\/+$/, '') || '/';
+}
+
 // Simple in-memory per-IP sliding window rate limiter for contact submissions
 const submissionLog = new Map<string, number[]>();
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -37,6 +63,18 @@ const MAX_SUBMISSIONS_PER_WINDOW = 8;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Prune stale keys periodically so memory stays bounded
+  if (submissionLog.size > 500) {
+    for (const [key, list] of submissionLog.entries()) {
+      const fresh = list.filter((ts) => now - ts < RATE_WINDOW_MS);
+      if (fresh.length === 0) {
+        submissionLog.delete(key);
+      } else {
+        submissionLog.set(key, fresh);
+      }
+    }
+  }
+
   const timestamps = (submissionLog.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
   if (timestamps.length >= MAX_SUBMISSIONS_PER_WINDOW) {
     submissionLog.set(ip, timestamps);
@@ -55,20 +93,163 @@ function sanitizeText(value: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
-function getBaseUrl(req: express.Request): string {
-  const envUrl = process.env.APP_URL?.trim();
-  if (envUrl && /^https?:\/\//i.test(envUrl) && !envUrl.includes('MY_APP_URL')) {
-    return envUrl.replace(/\/+$/, '');
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function createReferenceId(): string {
+  const timePart = Date.now().toString(36).toUpperCase().slice(-4);
+  const randPart = crypto.randomBytes(2).toString('hex').toUpperCase();
+  return `BP-${timePart}${randPart}`;
+}
+
+interface LeadRecord {
+  referenceId: string;
+  receivedAt: string;
+  mode: 'quick-whatsapp' | 'audit-signup' | 'contact';
+  name?: string;
+  email?: string;
+  company?: string | null;
+  whatsappNumber?: string;
+  service?: string;
+  timeline?: string;
+  message?: string;
+  pagePath: string;
+}
+
+function saveLeadRecord(record: LeadRecord): void {
+  if (!LEADS_FILE.startsWith(`${DATA_DIR}${path.sep}`)) {
+    throw new Error('Unsafe leads storage path');
   }
-  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
-  const host = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim() || req.get('host') || `localhost:${PORT}`;
-  return `${proto}://${host}`;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const line = `${JSON.stringify(record)}\n`;
+  fs.appendFileSync(LEADS_FILE, line, { encoding: 'utf8', mode: 0o600 });
+}
+
+async function sendLeadEmail(record: LeadRecord): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim();
+  if (!apiKey || !toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(toEmail)) {
+    return false;
+  }
+
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL?.trim() || 'BrightPeak <onboarding@resend.dev>';
+
+  const modeLabel =
+    record.mode === 'quick-whatsapp'
+      ? 'Quick WhatsApp Enquiry'
+      : record.mode === 'audit-signup'
+        ? 'Free Website Audit Request'
+        : 'Strategy Call / Contact Enquiry';
+
+  const rows: Array<[string, string]> = [
+    ['Reference', record.referenceId],
+    ['Type', modeLabel],
+    ['Received', record.receivedAt],
+    ['Page', record.pagePath],
+  ];
+  if (record.name) rows.push(['Name', record.name]);
+  if (record.email) rows.push(['Email', record.email]);
+  if (record.company) rows.push(['Company', record.company]);
+  if (record.whatsappNumber) rows.push(['WhatsApp', record.whatsappNumber]);
+  if (record.service) rows.push(['Service', record.service]);
+  if (record.timeline) rows.push(['Timeline', record.timeline]);
+  if (record.message) rows.push(['Message', record.message]);
+
+  const html = [
+    `<h2 style="font-family:Arial,sans-serif;color:#081A33;">New BrightPeak Lead (${escapeHtml(record.referenceId)})</h2>`,
+    '<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;color:#334155;">',
+    ...rows.map(
+      ([label, value]) =>
+        `<tr><td style="padding:6px 12px 6px 0;font-weight:bold;color:#081A33;vertical-align:top;">${escapeHtml(label)}</td><td style="padding:6px 0;">${escapeHtml(value)}</td></tr>`
+    ),
+    '</table>',
+  ].join('');
+
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join('\n');
+
+  const payload: Record<string, unknown> = {
+    from: fromEmail,
+    to: [toEmail],
+    subject: `[BrightPeak] ${modeLabel} (${record.referenceId})`,
+    html,
+    text,
+  };
+
+  if (record.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(record.email)) {
+    payload.reply_to = record.email;
+  }
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      console.warn(`BrightPeak lead email notification returned HTTP ${response.status}.`);
+      return false;
+    }
+    return true;
+  } catch {
+    console.warn('BrightPeak lead email notification could not be sent.');
+    return false;
+  }
 }
 
 async function createServer() {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
+
+  // Enforce single-hop 301 canonical host/protocol redirect for live brightpeak.co.in traffic
+  app.use((req, res, next) => {
+    const forwardedHost = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim();
+    const rawHost = (forwardedHost || req.get('host') || '').toLowerCase();
+    const hostNoPort = rawHost.split(':')[0];
+    const forwardedProto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim().toLowerCase();
+    const proto = forwardedProto || req.protocol;
+
+    if (hostNoPort === 'www.brightpeak.co.in') {
+      res.redirect(301, `${SITE_ORIGIN}${req.originalUrl}`);
+      return;
+    }
+    if (hostNoPort === 'brightpeak.co.in' && proto === 'http') {
+      res.redirect(301, `${SITE_ORIGIN}${req.originalUrl}`);
+      return;
+    }
+    next();
+  });
+
+  // Canonical 301 redirects for legacy routes
+  app.get('/contact', (_req, res) => {
+    res.redirect(301, '/book-a-call');
+  });
+
+  app.get('/services', (req, res, next) => {
+    const rawService = req.query.service;
+    if (typeof rawService === 'string' && rawService.trim().length > 0) {
+      const target = getServiceRoute(rawService);
+      if (target !== '/services') {
+        res.redirect(301, target);
+        return;
+      }
+      res.redirect(301, '/services');
+      return;
+    }
+    next();
+  });
 
   // Versioned media & video streaming with strict MIME types and HTTP 206 byte-range support
   const MEDIA_MIME_TYPES: Record<string, string> = {
@@ -138,7 +319,6 @@ async function createServer() {
       let start: number;
       let end: number;
       if (!match[1] && match[2]) {
-        // Suffix byte range: last N bytes
         const suffixLength = Number.parseInt(match[2], 10);
         start = Math.max(0, totalSize - suffixLength);
         end = totalSize - 1;
@@ -193,18 +373,23 @@ async function createServer() {
     stream.pipe(res);
   });
 
-  // Technical SEO: XML Sitemap
-  app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  // Technical SEO: XML Sitemap (live canonical routes only)
+  app.get('/sitemap.xml', (_req, res) => {
     const today = new Date().toISOString().split('T')[0];
     const routes = [
       { path: '/', priority: '1.0', changefreq: 'weekly' },
-      { path: '/about', priority: '0.8', changefreq: 'monthly' },
       { path: '/services', priority: '0.9', changefreq: 'monthly' },
+      ...SERVICE_ROUTES.map((routePath) => ({
+        path: routePath,
+        priority: '0.85',
+        changefreq: 'monthly',
+      })),
       { path: '/industries', priority: '0.85', changefreq: 'monthly' },
-      { path: '/work', priority: '0.85', changefreq: 'monthly' },
+      { path: '/work', priority: '0.8', changefreq: 'monthly' },
+      { path: '/about', priority: '0.8', changefreq: 'monthly' },
       { path: '/book-a-call', priority: '0.9', changefreq: 'monthly' },
       { path: '/privacy', priority: '0.4', changefreq: 'yearly' },
+      { path: '/terms', priority: '0.3', changefreq: 'yearly' },
     ];
 
     const xml = [
@@ -212,7 +397,7 @@ async function createServer() {
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       ...routes.map(
         (route) =>
-          `  <url>\n    <loc>${baseUrl}${route.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
+          `  <url>\n    <loc>${SITE_ORIGIN}${route.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
       ),
       '</urlset>',
     ].join('\n');
@@ -222,8 +407,7 @@ async function createServer() {
   });
 
   // Agentic Resource Discovery (ARD v0.91) Manifest
-  app.get('/.well-known/ard.json', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  app.get('/.well-known/ard.json', (_req, res) => {
     const manifest = {
       specVersion: '0.91',
       host: {
@@ -235,7 +419,7 @@ async function createServer() {
           identifier: 'urn:air:brightpeak.co.in:docs:llms-index',
           displayName: 'BrightPeak AI Knowledge Index',
           type: 'text/markdown',
-          url: `${baseUrl}/llms.txt`,
+          url: `${SITE_ORIGIN}/llms.txt`,
           representativeQueries: [
             'What web development and SEO services does BrightPeak offer?',
             'How does BrightPeak build websites and growth systems for businesses?',
@@ -246,7 +430,7 @@ async function createServer() {
           identifier: 'urn:air:brightpeak.co.in:docs:services-catalog',
           displayName: 'BrightPeak Services & Deliverables Reference',
           type: 'text/html',
-          url: `${baseUrl}/services`,
+          url: `${SITE_ORIGIN}/services`,
           representativeQueries: [
             'List BrightPeak website design, SEO, Google & Meta ads, and hosting services',
             'Does BrightPeak provide 100% client ownership of domains, code, and ad accounts?',
@@ -260,14 +444,15 @@ async function createServer() {
     res.send(JSON.stringify(manifest, null, 2));
   });
 
-  // Technical SEO & GEO: Robots.txt welcoming Search & Generative AI Crawlers
-  app.get('/robots.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  // Technical SEO & GEO: plain-text robots.txt
+  app.get('/robots.txt', (_req, res) => {
     const body = [
       'User-agent: *',
       'Allow: /',
       '',
-      '# Generative Engine & Answer Engine Crawlers (GEO / AEO)',
+      'Sitemap: https://brightpeak.co.in/sitemap.xml',
+      '',
+      '# Generative Engine & Answer Engine Crawlers',
       'User-agent: GPTBot',
       'Allow: /',
       '',
@@ -289,56 +474,54 @@ async function createServer() {
       'User-agent: Applebot-Extended',
       'Allow: /',
       '',
-      `Sitemap: ${baseUrl}/sitemap.xml`,
-      `Agentmap: ${baseUrl}/.well-known/ard.json`,
-      `# LLMs.txt AI Index: ${baseUrl}/llms.txt`,
-      `# Full AI Reference: ${baseUrl}/llms-full.txt`,
+      `Agentmap: ${SITE_ORIGIN}/.well-known/ard.json`,
+      `# LLMs.txt AI Index: ${SITE_ORIGIN}/llms.txt`,
+      `# Full AI Reference: ${SITE_ORIGIN}/llms-full.txt`,
     ].join('\n');
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(body);
   });
 
-  // GEO (Generative Engine Optimization): Concise llms.txt index
-  app.get('/llms.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  // GEO: Concise llms.txt index listing all live canonical pages
+  app.get('/llms.txt', (_req, res) => {
     const lines = [
       `# ${BRAND.fullTitle}`,
       '',
       `> ${BRAND.tagline} Fast conversion-focused websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support with 100% client ownership.`,
       '',
       '## Primary Pages',
-      `- [Home](${baseUrl}/): Overview of BrightPeak services, delivery workflow, and industries served.`,
-      `- [Services](${baseUrl}/services): Detailed scope across 8 core services—Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google Ads & Meta Ads, Domain, Hosting & Ongoing Digital Support, and WhatsApp Business & Lead Routing Setup.`,
-      `- [Industries](${baseUrl}/industries): Tailored websites, local SEO, and ad strategies across 14 core industries.`,
-      `- [About](${baseUrl}/about): Our 5-step workflow, operating principles, and full client ownership approach.`,
-      `- [Capability Previews](${baseUrl}/work): Transparent architectural blueprints across websites, SEO, paid ads, and hosting.`,
-      `- [Book a Strategy Call](${baseUrl}/book-a-call): Direct strategy call booking and 20-second WhatsApp conversation.`,
-      `- [Privacy & Cookie Policy](${baseUrl}/privacy): Consent preferences and data practices.`,
+      `- [Home](${SITE_ORIGIN}/): Overview of BrightPeak services, delivery workflow, and industries served.`,
+      `- [Services](${SITE_ORIGIN}/services): Detailed scope across all 8 core services.`,
+      `- [Industries](${SITE_ORIGIN}/industries): Tailored websites, local SEO, and ad strategies across 14 core industries.`,
+      `- [Capability Previews](${SITE_ORIGIN}/work): Transparent architectural blueprints across websites, SEO, paid ads, and hosting.`,
+      `- [About](${SITE_ORIGIN}/about): Our 5-step workflow, operating principles, and full client ownership approach.`,
+      `- [Book a Strategy Call](${SITE_ORIGIN}/book-a-call): Direct strategy call booking and quick WhatsApp enquiry.`,
+      `- [Privacy & Cookie Policy](${SITE_ORIGIN}/privacy): Consent preferences and data practices.`,
+      `- [Terms of Service](${SITE_ORIGIN}/terms): Terms of Service placeholder for BrightPeak engagements.`,
       '',
       '## Core Services',
-      ...SERVICES.map((s) => `- **${s.title}**: ${s.summary}`),
+      ...SERVICES.map((s) => `- [${s.title}](${SITE_ORIGIN}${getServiceRoute(s.id)}): ${s.summary}`),
       '',
       '## 5-Step Web Development Process',
-      ...PROCESS_PHASES.map((p) => `- **${p.step}. ${p.title}**: ${p.summary}`),
+      ...PROCESS_PHASES.map((p) => `- **${p.title}**: ${p.summary}`),
       '',
       '## Industries Served',
       ...INDUSTRIES.map((i) => `- **${i.name}**: ${i.headline}`),
       '',
       '## Extended Machine-Readable Reference',
-      `- [Full Knowledge Base (llms-full.txt)](${baseUrl}/llms-full.txt)`,
-      `- [XML Sitemap](${baseUrl}/sitemap.xml)`,
+      `- [Full Knowledge Base (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt)`,
+      `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml)`,
       `- Contact Email: ${BRAND.email}`,
     ];
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(lines.join('\n'));
   });
 
-  // GEO (Generative Engine Optimization): Full structured knowledge base
-  app.get('/llms-full.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  // GEO: Full structured knowledge base
+  app.get('/llms-full.txt', (_req, res) => {
     const lines = [
       `# ${BRAND.fullTitle} — Full Reference`,
-      `Canonical URL: ${baseUrl}/`,
+      `Canonical URL: ${SITE_ORIGIN}/`,
       `Tagline: ${BRAND.tagline}`,
       `Direct Email: ${BRAND.email}`,
       '',
@@ -347,7 +530,8 @@ async function createServer() {
       '',
       '## Detailed Services & Deliverables',
       ...SERVICES.flatMap((s) => [
-        `### ${s.index} ${s.title} (${s.engagementFormat})`,
+        `### ${s.title} (${s.engagementFormat})`,
+        `URL: ${SITE_ORIGIN}${getServiceRoute(s.id)}`,
         s.description,
         'Deliverables:',
         ...s.deliverables.map((d) => `- ${d}`),
@@ -355,20 +539,20 @@ async function createServer() {
       ]),
       '## 5-Step Web Development Process',
       ...PROCESS_PHASES.flatMap((p) => [
-        `### Step ${p.step}: ${p.title}`,
+        `### ${p.title}`,
         p.summary,
         `Key Outputs: ${p.outputs.join(', ')}`,
         '',
       ]),
-      '## Frequently Asked Questions (AEO Direct Answers)',
+      '## Frequently Asked Questions',
       ...FAQS.flatMap((f) => [`**Q: ${f.question}**`, `A: ${f.answer}`, '']),
     ];
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(lines.join('\n'));
   });
 
-  // Validated Contact Form Submission API
-  app.post('/api/contact', (req, res) => {
+  // Validated Contact Form Submission API with persistent JSONL storage and optional Resend email
+  app.post('/api/contact', async (req, res) => {
     const clientIp =
       (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
       req.socket.remoteAddress ||
@@ -383,13 +567,15 @@ async function createServer() {
     }
 
     const mode = sanitizeText(req.body?.mode, 40);
+    const referenceId = createReferenceId();
+    const receivedAt = new Date().toISOString();
 
     // Quick 3-step WhatsApp quiz submission
     if (mode === 'quick-whatsapp') {
-      const service = sanitizeText(req.body?.service, 100);
-      const timeline = sanitizeText(req.body?.timeline, 80);
+      const service = sanitizeText(req.body?.service, 100) || 'Website Design & Development';
+      const timeline = sanitizeText(req.body?.timeline, 80) || 'Start Immediately';
       const whatsappNumber = sanitizeText(req.body?.whatsappNumber, 40);
-      const pagePath = sanitizeText(req.body?.pagePath, 100);
+      const pagePath = sanitizeText(req.body?.pagePath, 120) || '/';
       const digits = whatsappNumber.replace(/[^\d]/g, '');
 
       if (digits.length < 7 || digits.length > 15) {
@@ -400,17 +586,41 @@ async function createServer() {
         return;
       }
 
-      const referenceId = `BP-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      const record: LeadRecord = {
+        referenceId,
+        receivedAt,
+        mode: 'quick-whatsapp',
+        service,
+        timeline,
+        whatsappNumber,
+        pagePath,
+      };
+
+      try {
+        saveLeadRecord(record);
+      } catch {
+        console.error('Failed to persist quick-whatsapp lead.');
+        res.status(500).json({
+          ok: false,
+          error: 'We could not save your enquiry right now. Please continue directly on WhatsApp.',
+        });
+        return;
+      }
+
+      const emailSent = await sendLeadEmail(record);
+
       res.status(200).json({
         ok: true,
         referenceId,
-        receivedAt: new Date().toISOString(),
+        receivedAt,
+        saved: true,
+        emailSent,
         summary: {
           mode: 'quick-whatsapp',
-          service: service || 'Website Design & Development',
-          timeline: timeline || 'Start Immediately',
+          service,
+          timeline,
           whatsappNumber,
-          pagePath: pagePath || '/',
+          pagePath,
         },
       });
       return;
@@ -419,7 +629,7 @@ async function createServer() {
     // Compact footer email / free website audit signup
     if (mode === 'audit-signup') {
       const email = sanitizeText(req.body?.email, 160);
-      const pagePath = sanitizeText(req.body?.pagePath, 100);
+      const pagePath = sanitizeText(req.body?.pagePath, 120) || '/';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         res.status(400).json({
           ok: false,
@@ -428,26 +638,50 @@ async function createServer() {
         return;
       }
 
-      const referenceId = `BP-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      const record: LeadRecord = {
+        referenceId,
+        receivedAt,
+        mode: 'audit-signup',
+        email,
+        pagePath,
+      };
+
+      try {
+        saveLeadRecord(record);
+      } catch {
+        console.error('Failed to persist audit-signup lead.');
+        res.status(500).json({
+          ok: false,
+          error: 'We could not save your request right now. Please message us directly on WhatsApp.',
+        });
+        return;
+      }
+
+      const emailSent = await sendLeadEmail(record);
+
       res.status(200).json({
         ok: true,
         referenceId,
-        receivedAt: new Date().toISOString(),
+        receivedAt,
+        saved: true,
+        emailSent,
         summary: {
           mode: 'audit-signup',
           email,
-          pagePath: pagePath || '/',
+          pagePath,
         },
       });
       return;
     }
 
+    // Full contact / strategy call form
     const name = sanitizeText(req.body?.name, 120);
     const email = sanitizeText(req.body?.email, 160);
     const company = sanitizeText(req.body?.company, 120);
-    const service = sanitizeText(req.body?.service, 100);
-    const timeline = sanitizeText(req.body?.timeline, 80);
+    const service = sanitizeText(req.body?.service, 100) || 'Website Design & Development';
+    const timeline = sanitizeText(req.body?.timeline, 80) || 'Flexible';
     const message = sanitizeText(req.body?.message, 2500);
+    const pagePath = sanitizeText(req.body?.pagePath, 120) || '/book-a-call';
 
     const fieldErrors: Record<string, string> = {};
     if (name.length < 2) {
@@ -469,20 +703,51 @@ async function createServer() {
       return;
     }
 
-    const referenceId = `BP-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const record: LeadRecord = {
+      referenceId,
+      receivedAt,
+      mode: 'contact',
+      name,
+      email,
+      company: company || null,
+      service,
+      timeline,
+      message,
+      pagePath,
+    };
+
+    try {
+      saveLeadRecord(record);
+    } catch {
+      console.error('Failed to persist contact lead.');
+      res.status(500).json({
+        ok: false,
+        error: 'We could not save your enquiry right now. Please message us directly on WhatsApp.',
+      });
+      return;
+    }
+
+    const emailSent = await sendLeadEmail(record);
 
     res.status(200).json({
       ok: true,
       referenceId,
-      receivedAt: new Date().toISOString(),
+      receivedAt,
+      saved: true,
+      emailSent,
       summary: {
         name,
         email,
         company: company || null,
-        service: service || 'Website Design & Development',
-        timeline: timeline || 'Flexible',
+        service,
+        timeline,
       },
     });
+  });
+
+  // Unknown API endpoints return JSON 404
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ ok: false, error: 'Endpoint not found.' });
   });
 
   const httpServer = http.createServer(app);
@@ -500,6 +765,7 @@ async function createServer() {
       },
       appType: 'spa',
     });
+
     if (hmrDisabled) {
       app.get('/@vite/client', (_req, res) => {
         res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
@@ -553,17 +819,68 @@ export class ErrorOverlay extends HTMLElement {
 `);
       });
     }
+
+    // Serve real HTTP 404 status for unknown HTML page paths in development
+    app.use(async (req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        next();
+        return;
+      }
+      const pathname = normalizeRoutePath(req.path || '/');
+      if (
+        pathname.startsWith('/api/') ||
+        pathname.startsWith('/@') ||
+        pathname.startsWith('/src/') ||
+        pathname.startsWith('/node_modules/') ||
+        pathname.startsWith('/assets/') ||
+        pathname.startsWith('/.well-known/') ||
+        path.extname(pathname) !== ''
+      ) {
+        next();
+        return;
+      }
+
+      if (!CANONICAL_ROUTES.has(pathname) && req.headers.accept?.includes('text/html')) {
+        try {
+          const indexPath = path.resolve(__dirname, 'index.html');
+          const template = fs.readFileSync(indexPath, 'utf8');
+          const html = await vite.transformIndexHtml(req.originalUrl, template);
+          res
+            .status(404)
+            .setHeader('Content-Type', 'text/html; charset=utf-8')
+            .end(req.method === 'HEAD' ? undefined : html);
+          return;
+        } catch {
+          res.status(404).send('Page not found.');
+          return;
+        }
+      }
+
+      next();
+    });
+
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { index: false }));
-    app.get('*', (_req, res) => {
-      const indexPath = path.resolve(distDir, 'index.html');
-      if (fs.existsSync(indexPath)) {
-        res.sendFile(indexPath);
-      } else {
-        res.status(404).send('Build artifacts not found.');
+
+    app.get('*', (req, res) => {
+      const normalized = normalizeRoutePath(req.path || '/');
+      if (CANONICAL_ROUTES.has(normalized)) {
+        const relFile = normalized === '/' ? 'index.html' : path.join(normalized.slice(1), 'index.html');
+        const targetFile = path.resolve(distDir, relFile);
+        if (targetFile.startsWith(`${distDir}${path.sep}`) && fs.existsSync(targetFile)) {
+          res.status(200).sendFile(targetFile);
+          return;
+        }
       }
+
+      const notFoundPath = path.resolve(distDir, '404.html');
+      if (notFoundPath.startsWith(`${distDir}${path.sep}`) && fs.existsSync(notFoundPath)) {
+        res.status(404).sendFile(notFoundPath);
+        return;
+      }
+      res.status(404).send('Page not found.');
     });
   }
 

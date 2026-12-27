@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { NavTarget, RoutePath } from '../data/siteData';
+import {
+  SERVICE_ROUTES,
+  getServiceIdFromRoute,
+  getServiceRoute,
+  type NavTarget,
+  type RoutePath,
+} from '../data/siteData';
 import { applyRouteSeo } from '../utils/seo';
 import { trackConsentAwarePageView } from '../utils/cookieConsent';
 
@@ -7,10 +13,12 @@ const VALID_ROUTES: RoutePath[] = [
   '/',
   '/about',
   '/services',
+  ...SERVICE_ROUTES,
   '/industries',
   '/work',
   '/book-a-call',
   '/privacy',
+  '/terms',
   '/404',
 ];
 const NAVBAR_OFFSET_PX = 96;
@@ -19,9 +27,21 @@ function isLegacyContactPath(pathname: string): boolean {
   return pathname.replace(/\/+$/, '') === '/contact';
 }
 
-function normalizeRoute(pathname: string): RoutePath {
+function resolveLegacyServiceRedirect(pathname: string, search: string): RoutePath | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean !== '/services' || !search) return null;
+  const params = new URLSearchParams(search);
+  const serviceParam = params.get('service');
+  if (!serviceParam) return null;
+  const target = getServiceRoute(serviceParam);
+  return target !== '/services' ? target : null;
+}
+
+function normalizeRoute(pathname: string, search = ''): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/contact') return '/book-a-call';
+  const legacyService = resolveLegacyServiceRedirect(clean, search);
+  if (legacyService) return legacyService;
   return VALID_ROUTES.includes(clean as RoutePath) ? (clean as RoutePath) : '/404';
 }
 
@@ -48,21 +68,41 @@ export interface RouterContextValue {
 }
 
 export function useRouter(): RouterContextValue {
-  const [route, setRoute] = useState<RoutePath>(() => normalizeRoute(window.location.pathname));
+  const [route, setRoute] = useState<RoutePath>(() =>
+    normalizeRoute(window.location.pathname, window.location.search)
+  );
   const [attemptedPath, setAttemptedPath] = useState<string>(() => window.location.pathname);
-  const [preselectedService, setPreselectedService] = useState<string>('');
+  const [preselectedService, setPreselectedService] = useState<string>(() => {
+    const legacy = resolveLegacyServiceRedirect(window.location.pathname, window.location.search);
+    if (legacy) return getServiceIdFromRoute(legacy) ?? '';
+    return getServiceIdFromRoute(window.location.pathname) ?? '';
+  });
   const [inquiryFocusNonce, setInquiryFocusNonce] = useState<number>(0);
   const [preselectedIndustry, setPreselectedIndustry] = useState<string>('');
 
-  // Redirect any legacy /contact URL visit cleanly to /book-a-call
+  // Redirect legacy /contact and /services?service=<id> URLs cleanly in place
   useEffect(() => {
+    const legacyServiceTarget = resolveLegacyServiceRedirect(
+      window.location.pathname,
+      window.location.search
+    );
     if (isLegacyContactPath(window.location.pathname)) {
       window.history.replaceState({}, '', '/book-a-call');
+    } else if (legacyServiceTarget) {
+      window.history.replaceState({}, '', legacyServiceTarget);
     } else if (window.location.hash === '#quick-inquiry') {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReduced), 120);
     }
   }, []);
+
+  // Keep selected service synced whenever navigating directly to a /services/<slug> URL
+  useEffect(() => {
+    const slug = getServiceIdFromRoute(route);
+    if (slug) {
+      setPreselectedService(slug);
+    }
+  }, [route]);
 
   useEffect(() => {
     applyRouteSeo(route);
@@ -73,8 +113,20 @@ export function useRouter(): RouterContextValue {
 
   useEffect(() => {
     const onPopState = () => {
+      const legacyService = resolveLegacyServiceRedirect(
+        window.location.pathname,
+        window.location.search
+      );
+      if (legacyService) {
+        window.history.replaceState({}, '', legacyService);
+      }
+      const nextRoute = normalizeRoute(window.location.pathname, window.location.search);
       setAttemptedPath(window.location.pathname);
-      setRoute(normalizeRoute(window.location.pathname));
+      setRoute(nextRoute);
+      const slug = getServiceIdFromRoute(nextRoute);
+      if (slug) {
+        setPreselectedService(slug);
+      }
       const hashId = isLegacyContactPath(window.location.pathname)
         ? 'quick-inquiry'
         : window.location.hash.replace(/^#/, '');
@@ -103,7 +155,7 @@ export function useRouter(): RouterContextValue {
       if (options?.service) {
         setInquiryFocusNonce((n) => n + 1);
       }
-      const currentClean = normalizeRoute(window.location.pathname);
+      const currentClean = normalizeRoute(window.location.pathname, window.location.search);
       if (currentClean === '/404') {
         window.history.pushState({}, '', '/#quick-inquiry');
         setAttemptedPath('/');
@@ -115,16 +167,25 @@ export function useRouter(): RouterContextValue {
       return;
     }
 
+    // Automatically resolve /services + { service } to its canonical /services/<slug> route
+    let resolvedTarget: RoutePath = to;
+    if (to === '/services' && options?.service) {
+      const slugRoute = getServiceRoute(options.service);
+      if (slugRoute !== '/services') {
+        resolvedTarget = slugRoute;
+      }
+    }
+
     const cleanHash = options?.hash?.replace(/^#/, '');
-    const targetPath = cleanHash ? `${to}#${cleanHash}` : to;
-    const isSameRoute = window.location.pathname === to;
+    const targetPath = cleanHash ? `${resolvedTarget}#${cleanHash}` : resolvedTarget;
+    const isSameRoute = window.location.pathname === resolvedTarget;
 
     if (!isSameRoute || window.location.hash !== (cleanHash ? `#${cleanHash}` : '')) {
       window.history.pushState({}, '', targetPath);
     }
 
-    setAttemptedPath(to);
-    setRoute(to);
+    setAttemptedPath(resolvedTarget);
+    setRoute(resolvedTarget);
 
     if (cleanHash) {
       window.setTimeout(

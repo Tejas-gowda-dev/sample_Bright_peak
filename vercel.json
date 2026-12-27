@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/.well-known/ard.json",
@@ -13,12 +15,37 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/((?!\\.well-known/|assets/|api/|sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt).*)",
-      "destination": "/index.html"
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.brightpeak.co.in" }],
+      "destination": "https://brightpeak.co.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/book-a-call",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "has": [{ "type": "query", "key": "service", "value": "(?<slug>web-design-development|website-redesign|ecommerce-solutions|website-maintenance|seo|google-meta-ads|domain-hosting-support|whatsapp-lead-routing)" }],
+      "destination": "/services/:slug",
+      "permanent": true
     }
   ]
 }

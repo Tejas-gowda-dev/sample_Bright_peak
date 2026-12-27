@@ -2,10 +2,13 @@ import {
   BRAND,
   FAQS,
   INDUSTRIES,
-  PROCESS_PHASES,
   SERVICES,
+  SITE_ORIGIN,
+  getServiceIdFromRoute,
   type RoutePath,
 } from '../data/siteData';
+
+export const OG_IMAGE_PATH = '/assets/aistudio/image-MAHe8N02yuU_12c9111e.png';
 
 export interface RouteSeoMeta {
   title: string;
@@ -13,7 +16,83 @@ export interface RouteSeoMeta {
   path: RoutePath;
   breadcrumbLabel: string;
   ogType: 'website' | 'article';
+  serviceId?: string;
 }
+
+const SERVICE_SEO_ENTRIES: Record<string, RouteSeoMeta> = {
+  '/services/web-design-development': {
+    title: 'Website Design & Development | BrightPeak',
+    description:
+      'Custom mobile-first website design and development in Bengaluru and Karnataka. Fast load speeds, clear inquiry paths, SSL security, and 100% client ownership.',
+    path: '/services/web-design-development',
+    breadcrumbLabel: 'Website Design & Development',
+    ogType: 'website',
+    serviceId: 'web-design-development',
+  },
+  '/services/website-redesign': {
+    title: 'Website Redesign Services | BrightPeak',
+    description:
+      'Modernize a slow or outdated website with mobile-first UX, faster speed, sharper copy, and 301 redirect protection to preserve your Google rankings.',
+    path: '/services/website-redesign',
+    breadcrumbLabel: 'Website Redesign',
+    ogType: 'website',
+    serviceId: 'website-redesign',
+  },
+  '/services/ecommerce-solutions': {
+    title: 'E-Commerce Website Solutions | BrightPeak',
+    description:
+      'Fast online stores with smooth product browsing, UPI and card checkout, inventory control, WhatsApp order alerts, and product-level SEO.',
+    path: '/services/ecommerce-solutions',
+    breadcrumbLabel: 'E-Commerce Solutions',
+    ogType: 'website',
+    serviceId: 'ecommerce-solutions',
+  },
+  '/services/website-maintenance': {
+    title: 'Website Maintenance & Care | BrightPeak',
+    description:
+      'Proactive website updates, automated backups, uptime monitoring, security patches, and fast content edits via WhatsApp to keep your site reliable.',
+    path: '/services/website-maintenance',
+    breadcrumbLabel: 'Website Maintenance',
+    ogType: 'website',
+    serviceId: 'website-maintenance',
+  },
+  '/services/seo': {
+    title: 'Search Engine Optimization (SEO) | BrightPeak',
+    description:
+      'Technical SEO, on-page keyword optimization, Google Business Profile tuning, and Local Map Pack visibility built for steady organic inquiries.',
+    path: '/services/seo',
+    breadcrumbLabel: 'Search Engine Optimization (SEO)',
+    ogType: 'website',
+    serviceId: 'seo',
+  },
+  '/services/google-meta-ads': {
+    title: 'Google Ads & Meta Ads Management | BrightPeak',
+    description:
+      'Targeted Google Search, Instagram, and Facebook ad campaigns with conversion tracking inside 100% client-owned ad accounts.',
+    path: '/services/google-meta-ads',
+    breadcrumbLabel: 'Google Ads & Meta Ads',
+    ogType: 'website',
+    serviceId: 'google-meta-ads',
+  },
+  '/services/domain-hosting-support': {
+    title: 'Domain, Hosting & Digital Support | BrightPeak',
+    description:
+      'Domain setup, DNS configuration, fast SSL cloud hosting, custom business email, and dependable ongoing technical support in your name.',
+    path: '/services/domain-hosting-support',
+    breadcrumbLabel: 'Domain, Hosting & Support',
+    ogType: 'website',
+    serviceId: 'domain-hosting-support',
+  },
+  '/services/whatsapp-lead-routing': {
+    title: 'WhatsApp Business & Lead Routing Setup | BrightPeak',
+    description:
+      'One-tap WhatsApp chat buttons, pre-filled inquiry messages, smart forms, and instant lead forwarding so no prospect is missed.',
+    path: '/services/whatsapp-lead-routing',
+    breadcrumbLabel: 'WhatsApp & Lead Routing',
+    ogType: 'website',
+    serviceId: 'whatsapp-lead-routing',
+  },
+};
 
 export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/': {
@@ -25,33 +104,37 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
     ogType: 'website',
   },
   '/about': {
-    title: 'About BrightPeak – Honest Web Design & Digital Growth Partner',
+    title: 'About BrightPeak – Web Design & Digital Growth Partner',
     description:
-      'Learn how BrightPeak works with businesses in plain language to build fast websites, improve Google rankings, manage paid ads, and provide ongoing digital support with full client ownership.',
+      'Learn how BrightPeak works with businesses in plain language to build fast websites, improve Google rankings, manage paid ads, and provide ongoing support.',
     path: '/about',
     breadcrumbLabel: 'About',
     ogType: 'website',
   },
   '/services': {
-    title: 'Services – Websites, Redesign, E-Commerce, SEO, Ads & Support | BrightPeak',
+    title: 'Services – Websites, SEO, Ads & Support | BrightPeak',
     description:
-      'Explore BrightPeak services: Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google & Meta Ads, Domain & Hosting Support, and WhatsApp Business & Lead Routing Setup.',
+      'Explore all 8 BrightPeak services: Website Design, Redesign, E-Commerce, Maintenance, SEO, Google & Meta Ads, Domain & Hosting, and WhatsApp Lead Routing.',
     path: '/services',
     breadcrumbLabel: 'Services',
     ogType: 'website',
   },
+  ...(SERVICE_SEO_ENTRIES as Record<
+    Exclude<RoutePath, '/' | '/about' | '/services' | '/industries' | '/work' | '/book-a-call' | '/privacy' | '/terms' | '/404'>,
+    RouteSeoMeta
+  >),
   '/industries': {
-    title: 'Industries We Serve – Tailored Websites & Digital Growth for 14 Core Industries',
+    title: 'Industries We Serve – 14 Business Sectors | BrightPeak',
     description:
-      'Explore how BrightPeak builds high-converting websites, local SEO, and Google/Meta ad systems across 14 industries including Corporate, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, Beauty, Travel, Automotive, Events, Gym & Fitness, Shops & Local Businesses, and Portfolio & Personal Brand.',
+      'Explore how BrightPeak builds tailored websites, local SEO, and Google/Meta ad systems across 14 industries in Bengaluru and Karnataka.',
     path: '/industries',
     breadcrumbLabel: 'Industries',
     ogType: 'website',
   },
   '/work': {
-    title: 'Capability Previews – BrightPeak Digital Work & Blueprints',
+    title: 'Capability Previews – Work & Blueprints | BrightPeak',
     description:
-      'Preview how BrightPeak designs websites, online stores, SEO foundations, ad campaigns, and hosting architectures across fourteen core industries.',
+      'Preview how BrightPeak designs websites, online stores, SEO foundations, ad campaigns, and hosting architectures across core industries.',
     path: '/work',
     breadcrumbLabel: 'Capability Previews',
     ogType: 'website',
@@ -59,7 +142,7 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
   '/book-a-call': {
     title: 'Book a Strategy Call | BrightPeak',
     description:
-      'Reserve a free 20-minute strategy call or start a 20-second WhatsApp conversation with BrightPeak about your website, SEO, Google and Meta ads, or hosting.',
+      'Reserve a free 20-minute strategy call or start a quick WhatsApp conversation with BrightPeak about your website, SEO, Google and Meta ads, or hosting.',
     path: '/book-a-call',
     breadcrumbLabel: 'Book a Call',
     ogType: 'website',
@@ -72,10 +155,18 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
     breadcrumbLabel: 'Privacy Policy',
     ogType: 'website',
   },
+  '/terms': {
+    title: 'Terms of Service | BrightPeak',
+    description:
+      'Read the Terms of Service placeholder for BrightPeak web development, SEO, advertising, hosting, and ongoing digital support engagements.',
+    path: '/terms',
+    breadcrumbLabel: 'Terms of Service',
+    ogType: 'website',
+  },
   '/404': {
     title: '404 – Page Not Found | BrightPeak',
     description:
-      'This page could not be found on BrightPeak. Use our inline search to jump directly to services, industries, or contact.',
+      'This page could not be found on BrightPeak. Search or navigate directly to our services, industries, or contact pages.',
     path: '/404',
     breadcrumbLabel: '404 Not Found',
     ogType: 'website',
@@ -92,36 +183,50 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string): vo
   tag.setAttribute('content', content);
 }
 
-function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string, meta: RouteSeoMeta) {
-  const ogImageUrl = `${origin}${BRAND.studioImage}`;
+export function buildRouteJsonLd(route: RoutePath, meta: RouteSeoMeta) {
+  const origin = SITE_ORIGIN;
+  const canonicalUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
+  const ogImageUrl = `${origin}${OG_IMAGE_PATH}`;
   const orgId = `${origin}/#organization`;
   const websiteId = `${origin}/#website`;
   const pageId = `${canonicalUrl}#webpage`;
+  const activeServiceId = getServiceIdFromRoute(route);
+  const activeService = activeServiceId
+    ? SERVICES.find((s) => s.id === activeServiceId)
+    : undefined;
 
-  const breadcrumbs =
-    route === '/'
-      ? [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${origin}/`,
-          },
-        ]
-      : [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${origin}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: meta.breadcrumbLabel,
-            item: canonicalUrl,
-          },
-        ];
+  const breadcrumbs: Record<string, unknown>[] = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${origin}/`,
+    },
+  ];
+
+  if (activeService) {
+    breadcrumbs.push(
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: `${origin}/services`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: activeService.title,
+        item: canonicalUrl,
+      }
+    );
+  } else if (route !== '/') {
+    breadcrumbs.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: meta.breadcrumbLabel,
+      item: canonicalUrl,
+    });
+  }
 
   const graph: Record<string, unknown>[] = [
     {
@@ -143,19 +248,13 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
       },
       image: ogImageUrl,
       description:
-        'Web development and digital growth agency helping businesses grow online with Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
-      knowsAbout: [
-        'Website Design & Development',
-        'Website Redesign',
-        'E-Commerce Solutions',
-        'Website Maintenance',
-        'Search Engine Optimization (SEO)',
-        'Google Ads & Meta Ads (Performance Marketing)',
-        'Domain, Hosting & Ongoing Digital Support',
-        'WhatsApp Business & Lead Routing Setup',
-      ],
+        'Web development and digital growth agency helping businesses in Bengaluru and Karnataka grow online with Website Design & Development, SEO, Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
+      knowsAbout: SERVICES.map((s) => s.title),
       serviceType: SERVICES.map((s) => s.title),
-      areaServed: 'Worldwide',
+      areaServed: [
+        { '@type': 'City', name: 'Bengaluru' },
+        { '@type': 'State', name: 'Karnataka' },
+      ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'BrightPeak Web & Digital Growth Services',
@@ -166,6 +265,7 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
             '@type': 'Service',
             name: service.title,
             description: service.summary,
+            url: `${origin}/services/${service.id}`,
             serviceType: service.engagementFormat,
           },
         })),
@@ -209,7 +309,22 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
     },
   ];
 
-  // AEO: Full FAQPage schema on Home
+  if (activeService) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: activeService.title,
+      description: activeService.description,
+      provider: { '@id': orgId },
+      url: canonicalUrl,
+      areaServed: [
+        { '@type': 'City', name: 'Bengaluru' },
+        { '@type': 'State', name: 'Karnataka' },
+      ],
+      serviceType: activeService.engagementFormat,
+    });
+  }
+
   if (route === '/') {
     graph.push({
       '@type': 'FAQPage',
@@ -223,26 +338,7 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
         },
       })),
     });
-  }
 
-  // AEO: HowTo schema representing BrightPeak's 5-step web development process
-  if (route === '/' || route === '/services' || route === '/about') {
-    graph.push({
-      '@type': 'HowTo',
-      name: 'Our 5-Step Web Development Process',
-      description:
-        'BrightPeak’s 5-step process—Meet & Plan, Design, Development, Pre-Launch, and Launch with ongoing support.',
-      step: PROCESS_PHASES.map((phase, idx) => ({
-        '@type': 'HowToStep',
-        position: idx + 1,
-        name: phase.title,
-        text: `${phase.summary} Key outputs: ${phase.outputs.join(', ')}.`,
-      })),
-    });
-  }
-
-  // GEO / AEO: ItemList of Industries on Homepage
-  if (route === '/') {
     graph.push({
       '@type': 'ItemList',
       name: 'Industries Served by BrightPeak',
@@ -275,13 +371,11 @@ function upsertRouteJsonLd(schema: Record<string, unknown>): void {
 
 export function applyRouteSeo(route: RoutePath): void {
   const meta = ROUTE_SEO[route] ?? ROUTE_SEO['/'];
-  const origin = window.location.origin;
-  const canonicalUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
-  const ogImageUrl = `${origin}${BRAND.studioImage}`;
+  const canonicalUrl = `${SITE_ORIGIN}${meta.path === '/' ? '/' : meta.path}`;
+  const ogImageUrl = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 
   document.title = meta.title;
 
-  // Standard SEO (noindex on 404 to prevent soft-404 indexing)
   upsertMeta('name', 'description', meta.description);
   upsertMeta(
     'name',
@@ -291,22 +385,19 @@ export function applyRouteSeo(route: RoutePath): void {
       : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   );
 
-  // OpenGraph Social Cards
   upsertMeta('property', 'og:type', meta.ogType);
   upsertMeta('property', 'og:site_name', BRAND.name);
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
   upsertMeta('property', 'og:url', canonicalUrl);
   upsertMeta('property', 'og:image', ogImageUrl);
-  upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions Studio');
+  upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions');
 
-  // Twitter / X Cards
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
   upsertMeta('name', 'twitter:image', ogImageUrl);
 
-  // Canonical URL
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {
     canonical = document.createElement('link');
@@ -315,6 +406,5 @@ export function applyRouteSeo(route: RoutePath): void {
   }
   canonical.href = canonicalUrl;
 
-  // Dynamic AEO & GEO Schema.org Graph
-  upsertRouteJsonLd(buildRouteJsonLd(route, origin, canonicalUrl, meta));
+  upsertRouteJsonLd(buildRouteJsonLd(route, meta));
 }

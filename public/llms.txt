@@ -1,15 +1,30 @@
-# BrightPeak – Web Development & Digital Growth Agency
+# BrightPeak – Web & Digital Solutions
 
-> Strategy. Systems. Growth. Fast mobile-first websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support with 100% client ownership.
+> Reach Your Digital Peak. Fast mobile-first websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support for businesses in Bengaluru and Karnataka, with 100% client ownership.
 
 ## Primary Pages
-- [Home](https://brightpeak.co.in/): Overview of BrightPeak services, delivery workflow, and industries served.
-- [Services](https://brightpeak.co.in/services): Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.
-- [Industries](https://brightpeak.co.in/industries): Tailored web and growth solutions across 8 core industries.
-- [About](https://brightpeak.co.in/about): Honest, problem-first digital growth partnership with full client ownership.
-- [Resources](https://brightpeak.co.in/insights): Practical playbooks on websites, SEO, paid ads, and ongoing support.
-- [Book a Call](https://brightpeak.co.in/book-a-call): Direct strategy call and 20-second WhatsApp conversation.
+- [Home](https://brightpeak.co.in/): Overview of BrightPeak services, 5-step delivery workflow, and industries served.
+- [Services](https://brightpeak.co.in/services): All 8 core digital services built to bring enquiries, calls, and bookings.
+- [Industries](https://brightpeak.co.in/industries): Tailored website, SEO, and paid ad strategies across 14 core industries.
+- [Capability Previews](https://brightpeak.co.in/work): Architectural blueprints across websites, e-commerce, SEO, and digital growth.
+- [About](https://brightpeak.co.in/about): Plain-language digital partnership and 100% client ownership approach.
+- [Book a Call](https://brightpeak.co.in/book-a-call): Strategy call booking and quick WhatsApp inquiry flow.
+- [Privacy Policy](https://brightpeak.co.in/privacy): Cookie consent and data handling practices.
+- [Terms of Service](https://brightpeak.co.in/terms): Engagement terms and billing policies.
+
+## Service Pages
+- [Website Design & Development](https://brightpeak.co.in/services/web-design-development)
+- [Website Redesign](https://brightpeak.co.in/services/website-redesign)
+- [E-Commerce Solutions](https://brightpeak.co.in/services/ecommerce-solutions)
+- [Website Maintenance](https://brightpeak.co.in/services/website-maintenance)
+- [Search Engine Optimization (SEO)](https://brightpeak.co.in/services/seo)
+- [Google Ads & Meta Ads](https://brightpeak.co.in/services/google-meta-ads)
+- [Domain, Hosting & Digital Support](https://brightpeak.co.in/services/domain-hosting-support)
+- [WhatsApp Business & Lead Routing Setup](https://brightpeak.co.in/services/whatsapp-lead-routing)
 
 ## Discovery & Contact
+- Sitemap: https://brightpeak.co.in/sitemap.xml
 - ARD Manifest: https://brightpeak.co.in/.well-known/ard.json
 - Email: hello@brightpeak.co.in
+- Phone / WhatsApp: +91 81974 65016
+- Location: Bengaluru, Karnataka, India

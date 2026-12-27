@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
-import { BRAND, type NavTarget } from '../../data/siteData';
+import { BRAND, getServiceRoute, type NavTarget } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
 import { BrightPeakLogo } from '../BrightPeakLogo';
 import { WhatsAppGlyph } from '../QuickWhatsAppQuiz';
@@ -122,7 +122,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
               }}
               className="text-sm font-semibold text-[#00B8A9] hover:text-white transition-colors"
             >
-              Brightpeak.co.in
+              BrightPeak.co.in
             </a>
           </div>
 
@@ -158,10 +158,10 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
               {SERVICE_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
-                    href={`/services?service=${item.serviceId}`}
+                    href={getServiceRoute(item.serviceId)}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('/services', { service: item.serviceId });
+                      onNavigate(getServiceRoute(item.serviceId));
                     }}
                     className="text-sm text-[#CBD5E1] hover:text-[#00B8A9] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
                   >
@@ -258,8 +258,18 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                     </button>
                   </div>
                   {errorMsg && (
-                    <p className="text-xs text-[#FCA5A5]" role="alert">
-                      {errorMsg}
+                    <p className="text-xs text-[#FCA5A5] leading-relaxed" role="alert">
+                      {errorMsg}{' '}
+                      <a
+                        href={`${whatsappHref}?text=${encodeURIComponent(
+                          'Hello BrightPeak, I would like a free website audit.'
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-semibold text-white hover:text-[#7FE0D6]"
+                      >
+                        Message us on WhatsApp
+                      </a>
                     </p>
                   )}
                 </form>
@@ -271,7 +281,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
         {/* Bottom Legal Bar */}
         <div className="mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#CBD5E1]">
           <p className="text-center sm:text-left">
-            © 2026 Brightpeak (Brightpeak.co.in). All rights reserved.
+            © 2026 BrightPeak (brightpeak.co.in). All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -287,10 +297,10 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
             </a>
             <span aria-hidden="true">|</span>
             <a
-              href="/privacy"
+              href="/terms"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/privacy');
+                onNavigate('/terms');
               }}
               className="hover:text-[#00B8A9] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
             >

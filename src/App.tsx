@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import type { CapabilityPreview } from './data/siteData';
+import { isServiceRoute, type CapabilityPreview } from './data/siteData';
 import { useRouter } from './hooks/useRouter';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useLenis } from './hooks/useLenis';
@@ -32,6 +32,9 @@ const BookCallPage = lazy(() =>
 );
 const PrivacyPage = lazy(() =>
   import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
 );
 const NotFound4047 = lazy(() =>
   import('./components/blocks/NotFound4047').then((m) => ({ default: m.NotFound4047 }))
@@ -118,7 +121,7 @@ export default function App() {
         )}
 
         <Suspense fallback={<div className="min-h-[60vh] sage-mint-gradient" aria-hidden="true" />}>
-          {route === '/services' && (
+          {isServiceRoute(route) && (
             <ServicesPage
               initialService={preselectedService}
               onNavigate={navigate}
@@ -161,6 +164,10 @@ export default function App() {
               onNavigate={navigate}
               reducedMotion={reducedMotion}
             />
+          )}
+
+          {route === '/terms' && (
+            <TermsPage onNavigate={navigate} reducedMotion={reducedMotion} />
           )}
 
           {route === '/404' && (

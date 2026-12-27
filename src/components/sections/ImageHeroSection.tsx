@@ -16,10 +16,12 @@ const HERO_BENEFITS = ['Mobile-first', 'SEO-ready', 'Custom-built'];
 /**
  * Isolates the smartphone, laptop, developer, chair, and matte dark desk
  * from the 1680x944 studio asset while cleanly excluding the baked-in top
- * navbar (y < 120px) and baked-in left copy/buttons (x < 665px, y < 822px).
+ * navbar (y < 120px), baked-in headline tail ("ites." extending to x=822px
+ * above the laptop, y < 448px), and baked-in left copy/buttons/checks
+ * (x < 665px, y < 826px).
  */
-const DESKTOP_PHOTO_CLIP =
-  'polygon(39.6% 12.7%, 100% 12.7%, 100% 100%, 0% 100%, 0% 87.1%, 39.6% 87.1%)';
+const STUDIO_PHOTO_CLIP =
+  'polygon(74.0% 12.7%, 100% 12.7%, 100% 100%, 0% 100%, 0% 87.5%, 39.0% 87.5%, 39.0% 85.0%, 39.6% 85.0%, 39.6% 47.5%, 74.0% 47.5%)';
 
 export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -41,9 +43,9 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative w-full bg-[#EEF5FA] text-[#081A33] overflow-x-clip"
+      className="relative w-full bg-[#F4F8FB] text-[#081A33] pt-[82px] sm:pt-[96px] lg:pt-[98px] pb-1 sm:pb-2 px-3 sm:px-5 lg:px-6 overflow-x-clip"
     >
-      <div className="relative w-full max-w-[1680px] mx-auto pt-[88px] sm:pt-[108px] lg:pt-[84px] xl:pt-[92px] overflow-hidden">
+      <div className="relative isolate w-full max-w-[1680px] mx-auto bg-[#EEF5FA] rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] border border-[#D5E2ED] pt-7 sm:pt-10 lg:pt-8 xl:pt-10 overflow-hidden">
         {/* Unified Stage: stacked flow on mobile/tablet, full-width 1680x824 frame on lg+ */}
         <div className="relative w-full lg:aspect-[1680/824]">
           {/* Desktop & Laptop Studio Photo (full width, baked-in navbar & text clipped away) */}
@@ -58,7 +60,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
               className="hidden lg:block pointer-events-none select-none absolute left-0 w-full max-w-none h-[114.56%]"
               style={{
                 top: '-14.56%',
-                clipPath: DESKTOP_PHOTO_CLIP,
+                clipPath: STUDIO_PHOTO_CLIP,
               }}
             />
           )}
@@ -148,6 +150,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
                     height: '114.56%',
                     left: '-65.52%',
                     top: '-14.56%',
+                    clipPath: STUDIO_PHOTO_CLIP,
                   }}
                 />
               </div>

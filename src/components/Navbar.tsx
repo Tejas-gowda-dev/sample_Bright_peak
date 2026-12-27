@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layers, Menu, PhoneCall, X } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap, EASE_PEAK } from '../animations/gsapSetup';
-import type { NavTarget, RoutePath } from '../data/siteData';
+import { isServiceRoute, type NavTarget, type RoutePath } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
 import { BrightPeakLogo } from './BrightPeakLogo';
 import {
@@ -85,18 +85,11 @@ export function Navbar({
 
   // Map primary routes onto the centered Waterline LiquidNavbar items
   const activeNavIdx = useMemo(() => {
-    switch (currentRoute) {
-      case '/':
-        return 0;
-      case '/services':
-        return 1;
-      case '/industries':
-        return 2;
-      case '/about':
-        return 3;
-      default:
-        return -1;
-    }
+    if (currentRoute === '/') return 0;
+    if (isServiceRoute(currentRoute)) return 1;
+    if (currentRoute === '/industries') return 2;
+    if (currentRoute === '/about') return 3;
+    return -1;
   }, [currentRoute]);
 
   const liquidNavItems: LiquidNavItem[] = useMemo(

@@ -9,6 +9,7 @@ import {
 import {
   INDUSTRIES,
   SERVICES,
+  getServiceRoute,
   type NavTarget,
 } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
@@ -35,18 +36,15 @@ const QUICK_LINKS: { label: string; route: NavTarget; options?: NavigateOptions 
   { label: 'Homepage', route: '/' },
   {
     label: 'Website Design & Development',
-    route: '/services',
-    options: { service: 'Website Design & Development' },
+    route: '/services/web-design-development',
   },
   {
     label: 'Search Engine Optimization (SEO)',
-    route: '/services',
-    options: { service: 'Search Engine Optimization (SEO)' },
+    route: '/services/seo',
   },
   {
     label: 'Google Ads & Meta Ads',
-    route: '/services',
-    options: { service: 'Google Ads & Meta Ads' },
+    route: '/services/google-meta-ads',
   },
   { label: 'Book a Call', route: '/book-a-call' },
 ];
@@ -62,26 +60,26 @@ const CORE_PAGES: SearchIndexEntry[] = [
   },
   {
     id: 'page-services',
-    label: 'Services — Websites, SEO, Google & Meta Ads, Hosting & Support',
+    label: 'Services — Websites, Redesign, E-Commerce, SEO, Ads & Support',
     category: 'Page',
-    description: 'Clear breakdown of our four core services built to bring enquiries, calls, and bookings.',
+    description: 'Clear breakdown of our 8 core services built to bring enquiries, calls, and bookings.',
     route: '/services',
     keywords:
-      'services website design development search engine optimization seo google ads meta ads domain hosting digital support',
+      'services website design development redesign ecommerce maintenance search engine optimization seo google ads meta ads domain hosting digital support whatsapp',
   },
   {
     id: 'page-industries',
     label: 'Industries We Serve',
     category: 'Page',
-    description: 'Tailored websites, local SEO, and paid ads across eight core business industries.',
+    description: 'Tailored websites, local SEO, and paid ads across 14 core business industries.',
     route: '/industries',
-    keywords: 'industries corporate real estate sports healthcare food education ecommerce beauty salons',
+    keywords: 'industries corporate real estate sports healthcare food education ecommerce beauty salons travel automotive events gym shops portfolio',
   },
   {
     id: 'page-about',
     label: 'About BrightPeak',
     category: 'Page',
-    description: 'Our four-stage workflow, operating principles, and full client ownership approach.',
+    description: 'Our 5-step workflow, operating principles, and full client ownership approach.',
     route: '/about',
     keywords: 'about studio philosophy principles process team ownership',
   },
@@ -109,6 +107,14 @@ const CORE_PAGES: SearchIndexEntry[] = [
     route: '/privacy',
     keywords: 'privacy policy cookies consent analytics marketing',
   },
+  {
+    id: 'page-terms',
+    label: 'Terms of Service',
+    category: 'Page',
+    description: 'Engagement terms, ownership, and billing details for BrightPeak services.',
+    route: '/terms',
+    keywords: 'terms service conditions legal policy',
+  },
 ];
 
 function buildSearchIndex(): SearchIndexEntry[] {
@@ -117,8 +123,7 @@ function buildSearchIndex(): SearchIndexEntry[] {
     label: service.title,
     category: 'Service',
     description: service.summary,
-    route: '/services',
-    options: { service: service.title },
+    route: getServiceRoute(service.id),
     keywords: `${service.title} ${service.summary} ${service.deliverables.join(' ')}`.toLowerCase(),
   }));
 
