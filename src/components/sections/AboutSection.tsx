@@ -20,14 +20,14 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
     <section
       id="about-brightpeak"
       aria-labelledby="about-heading"
-      className="scroll-mt-28 bg-[#FFFFFF] text-[#011E25] py-8 sm:py-12 px-3 sm:px-5 lg:px-6"
+      className="scroll-mt-28 bg-[#F4F8FB] text-[#F4F8FB] py-8 sm:py-12 px-3 sm:px-5 lg:px-6"
     >
-      <div className="footer-sage-gradient rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] py-14 sm:py-20 lg:py-24 overflow-hidden">
+      <div className="bg-[#081A33] rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] py-14 sm:py-20 lg:py-24 overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* About Brightpeak 3D Visual */}
             <div className="lg:col-span-5">
-              <div className="aspect-[4/3] rounded-[24px] overflow-hidden bg-[#F2F7F6] shadow-[0_18px_48px_rgba(1,30,37,0.08)]">
+              <div className="aspect-[4/3] rounded-[24px] overflow-hidden bg-[#0E2547] shadow-[0_18px_48px_rgba(0,0,0,0.28)]">
                 <img
                   src={BRAND.studioImage}
                   alt="Brightpeak Web Development and Digital Growth Studio"
@@ -40,7 +40,7 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
 
             {/* Compact About Copy, Highlights & CTA */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              <p className="font-[Sora] text-sm font-semibold text-[#02998D]">
+              <p className="text-sm font-semibold text-[#00B8A9]">
                 About Brightpeak
               </p>
 
@@ -50,10 +50,10 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text="One Partner for Your Entire Digital Presence."
-                className="mt-3 font-[Sora] text-[1.9rem] sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-[#011E25]"
+                className="mt-3 font-[Sora] text-[1.9rem] sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.12] text-white"
               />
 
-              <p className="mt-5 text-[15.5px] sm:text-[17px] leading-[1.7] text-[#354E52] max-w-[62ch]">
+              <p className="mt-5 text-[16px] sm:text-[17px] md:text-[18px] leading-[1.6] text-[#CBD5E1] max-w-[62ch]">
                 Most businesses juggle separate vendors for their website, hosting, SEO, and ads—and
                 when things break or leads slow down, nobody takes responsibility. Brightpeak brings
                 everything under one roof: modern web development, SEO, Google &amp; Meta Ads, and
@@ -65,7 +65,7 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
                 {ABOUT_HIGHLIGHTS.map((item) => (
                   <div
                     key={item}
-                    className="rounded-xl bg-[#FFFFFF] px-3.5 py-3 text-xs sm:text-[13px] font-semibold text-[#011E25] leading-snug"
+                    className="rounded-xl bg-[#0E2547] border border-[#1E3556] px-3.5 py-3 text-xs sm:text-[13px] font-semibold text-[#F4F8FB] leading-snug"
                   >
                     {item}
                   </div>

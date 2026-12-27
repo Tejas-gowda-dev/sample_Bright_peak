@@ -29,7 +29,7 @@ export function FaqSection({ reducedMotion }: FaqSectionProps) {
       aria-labelledby="faq-heading"
       itemScope
       itemType="https://schema.org/FAQPage"
-      className="scroll-mt-28 sage-mint-gradient text-[#011E25] py-24 sm:py-32"
+      className="scroll-mt-28 sage-mint-gradient text-[#081A33] py-24 sm:py-32"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -49,9 +49,9 @@ export function FaqSection({ reducedMotion }: FaqSectionProps) {
               mode="reveal"
               reducedMotion={reducedMotion}
               text="Frequently Asked Questions"
-              className="font-[Sora] text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#011E25]"
+              className="font-[Sora] text-3xl sm:text-4xl font-bold leading-[1.15] text-[#081A33]"
             />
-            <p className="mt-4 text-[15px] leading-relaxed text-[#607471]">
+            <p className="mt-4 text-[16px] leading-[1.6] text-[#334155]">
               Straightforward answers to common questions about working with us.
             </p>
           </div>

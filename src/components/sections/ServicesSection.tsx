@@ -54,18 +54,18 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="scroll-mt-28 sage-mint-gradient text-[#011E25] py-20 sm:py-28 overflow-hidden"
+      className="scroll-mt-28 sage-mint-gradient text-[#081A33] py-20 sm:py-28 overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Centered Editorial Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12">
           <h2
             id="services-heading"
-            className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-normal leading-[1.15] text-[#011E25]"
+            className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-normal leading-[1.15] text-[#081A33]"
           >
             Our Services
           </h2>
-          <p className="mt-4 text-sm sm:text-[15.5px] leading-relaxed text-[#354E52] max-w-3xl">
+          <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.6] text-[#334155] max-w-3xl">
             End-to-end digital execution under one roof—from custom websites, redesigns, online
             stores, and maintenance to SEO, Google &amp; Meta Ads, hosting, and instant WhatsApp
             lead routing.
@@ -85,8 +85,8 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                 className={cn(
                   'group relative flex flex-col justify-between rounded-[24px] bg-white border transition-[border-color,box-shadow] duration-200 ease-peak p-5 sm:p-8',
                   isExpanded
-                    ? 'border-[#02998D] shadow-[0_18px_46px_-12px_rgba(1,30,37,0.1)]'
-                    : 'border-[#DCE8E4] hover:border-[#02998D] shadow-[0_10px_28px_-10px_rgba(1,30,37,0.05)]'
+                    ? 'border-[#00B8A9] shadow-[0_18px_46px_-12px_rgba(8,26,51,0.1)]'
+                    : 'border-[#D5E2ED] hover:border-[#00B8A9] shadow-[0_10px_28px_-10px_rgba(8,26,51,0.05)]'
                 )}
               >
                 <div>
@@ -100,7 +100,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                       reducedMotion={reducedMotion}
                     />
                     <div className="min-w-0">
-                      <h3 className="font-[Sora] text-lg sm:text-2xl font-semibold text-[#011E25] leading-snug">
+                      <h3 className="font-[Sora] text-lg sm:text-2xl font-bold text-[#081A33] leading-snug">
                         {service.title}
                       </h3>
                     </div>
@@ -109,7 +109,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                   {/* Service 3D Illustration Preview */}
                   {service.image ? (
                     <figure className="mb-5">
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#F2F7F6]">
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#EEF4F8]">
                         <img
                           src={service.image}
                           alt={service.imageDescription || service.title}
@@ -118,7 +118,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                           className="h-full w-full object-cover object-center transition-transform duration-500 ease-peak group-hover:scale-[1.03]"
                         />
                       </div>
-                      <figcaption className="mt-2.5 text-center text-xs text-[#607471]">
+                      <figcaption className="mt-2.5 text-center text-xs text-[#334155]">
                         {service.engagementFormat}
                       </figcaption>
                     </figure>
@@ -131,11 +131,11 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                   )}
 
                   {/* Always Visible: Headline + Description */}
-                  <h4 className="font-[Sora] text-base sm:text-lg font-semibold text-[#011E25] leading-snug">
+                  <h4 className="font-[Sora] text-base sm:text-lg font-bold text-[#081A33] leading-snug">
                     {service.headline}
                   </h4>
 
-                  <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#526865]">
+                  <p className="mt-2.5 text-[16px] leading-[1.6] text-[#334155]">
                     {service.description}
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                 {/* Single Button to Expose or Hide the Rest of the Content */}
                 <div className="mt-6">
                   <GlassButton
-                    tone={isExpanded ? 'light' : 'teal'}
+                    tone={isExpanded ? 'light' : 'navy'}
                     size="md"
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
@@ -165,17 +165,17 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                 {isExpanded && (
                   <div
                     id={panelId}
-                    className="mt-5 pt-5 border-t border-[#DCE8E4] space-y-5 animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
+                    className="mt-5 pt-5 border-t border-[#D5E2ED] space-y-5 animate-[fadeIn_180ms_cubic-bezier(0.16,1,0.3,1)]"
                   >
                     {/* Key Deliverables */}
                     <div>
-                      <p className="font-[Sora] text-xs font-semibold text-[#011E25] mb-2.5">
+                      <p className="text-xs font-semibold text-[#081A33] mb-2.5">
                         What You Get:
                       </p>
-                      <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#011E25]">
+                      <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#081A33]">
                         {service.deliverables.map((item) => (
                           <li key={item} className="flex items-start gap-2 leading-snug">
-                            <CheckCircle2 className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -183,43 +183,43 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     </div>
 
                     {service.note && (
-                      <p className="text-xs leading-relaxed text-[#526865] bg-[#F2F8F6] rounded-xl p-3 border border-[#DCE8E4]">
+                      <p className="text-xs leading-relaxed text-[#334155] bg-[#F4F8FB] rounded-xl p-3 border border-[#D5E2ED]">
                         {service.note}
                       </p>
                     )}
 
                     {/* Timeline, Outcome & Included Modules */}
-                    <div className="rounded-2xl bg-[#F7FBFA] border border-[#DCE8E4] p-4 space-y-3.5 text-xs">
+                    <div className="rounded-2xl bg-[#EEF4F8] border border-[#D5E2ED] p-4 space-y-3.5 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="rounded-xl bg-white border border-[#DCE8E4] p-3">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02998D]">
+                        <div className="rounded-xl bg-white border border-[#D5E2ED] p-3">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00B8A9]">
                             <Clock className="w-3.5 h-3.5" />
                             <span>Typical timeline</span>
                           </p>
-                          <p className="mt-1 text-[#011E25] font-medium leading-snug">
+                          <p className="mt-1 text-[#081A33] font-medium leading-snug">
                             {service.expandedDetails.timeline}
                           </p>
                         </div>
 
-                        <div className="rounded-xl bg-white border border-[#DCE8E4] p-3">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02998D]">
+                        <div className="rounded-xl bg-white border border-[#D5E2ED] p-3">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00B8A9]">
                             <Target className="w-3.5 h-3.5" />
                             <span>Target outcome</span>
                           </p>
-                          <p className="mt-1 text-[#011E25] font-medium leading-snug">
+                          <p className="mt-1 text-[#081A33] font-medium leading-snug">
                             {service.expandedDetails.keyOutcome}
                           </p>
                         </div>
                       </div>
 
                       <div>
-                        <p className="font-[Sora] font-semibold text-[#011E25] mb-1.5">
+                        <p className="font-semibold text-[#081A33] mb-1.5">
                           Included Execution Modules:
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[#354E52]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[#334155]">
                           {service.expandedDetails.includedModules.map((mod) => (
                             <div key={mod} className="flex items-center gap-1.5">
-                              <span className="text-[#02998D] font-bold">·</span>
+                              <span className="text-[#00B8A9] font-bold">·</span>
                               <span>{mod}</span>
                             </div>
                           ))}
@@ -230,7 +230,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     {/* Exposed Action Links */}
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                       <GlassButton
-                        tone="teal"
+                        tone="orange"
                         size="sm"
                         onClick={() => onNavigate('#quick-inquiry', { service: service.title })}
                       >
@@ -244,7 +244,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                         onClick={() => onNavigate('/services', { service: service.title })}
                       >
                         <span>Full Service Page</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#02998D]" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#00B8A9]" />
                       </GlassButton>
                     </div>
                   </div>

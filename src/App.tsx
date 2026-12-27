@@ -88,11 +88,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col sage-mint-gradient text-[#011E25]">
+    <div className="min-h-screen flex flex-col sage-mint-gradient text-[#081A33]">
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#02998D] focus:text-white focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#00B8A9] focus:text-white focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>

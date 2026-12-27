@@ -56,13 +56,13 @@ export function CookieSettingsModal({
       aria-modal="false"
       aria-labelledby="cookie-settings-heading"
       aria-describedby="cookie-settings-description"
-      className="fixed left-3.5 sm:left-5 bottom-[74px] sm:bottom-5 z-50 w-[min(368px,calc(100vw-1.75rem))] rounded-[22px] bg-white/78 backdrop-blur-2xl backdrop-saturate-[185%] border border-white/85 text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.96),0_18px_46px_-14px_rgba(1,30,37,0.24)] p-4"
+      className="fixed left-3.5 sm:left-5 bottom-[74px] sm:bottom-5 z-50 w-[min(368px,calc(100vw-1.75rem))] rounded-[22px] bg-white/78 backdrop-blur-2xl backdrop-saturate-[185%] border border-white/85 text-[#081A33] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.96),0_18px_46px_-14px_rgba(8,26,51,0.24)] p-4"
     >
       {/* Compact Header */}
       <div className="flex items-center justify-between gap-3">
         <h2
           id="cookie-settings-heading"
-          className="font-[Sora] text-sm font-semibold text-[#011E25]"
+          className="font-[Sora] text-sm font-bold text-[#081A33]"
         >
           Cookie preferences
         </h2>
@@ -71,7 +71,7 @@ export function CookieSettingsModal({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#28454B] hover:text-[#02998D] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#334155] hover:text-[#00B8A9] transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
             <span>{expanded ? 'Less' : 'Manage'}</span>
@@ -81,7 +81,7 @@ export function CookieSettingsModal({
               type="button"
               onClick={onClose}
               aria-label="Close cookie settings"
-              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#526865] hover:text-[#011E25] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -92,7 +92,7 @@ export function CookieSettingsModal({
       {/* Concise Single-Sentence Explanation */}
       <p
         id="cookie-settings-description"
-        className="mt-1.5 text-xs leading-relaxed text-[#3D5754]"
+        className="mt-1.5 text-xs leading-relaxed text-[#334155]"
       >
         We use cookies to keep BrightPeak fast and measure visits.{' '}
         <a
@@ -102,7 +102,7 @@ export function CookieSettingsModal({
             onClose();
             onNavigate('/privacy');
           }}
-          className="text-[#02998D] font-medium underline underline-offset-2 hover:text-[#011E25] transition-colors"
+          className="text-[#00B8A9] font-medium underline underline-offset-2 hover:text-[#081A33] transition-colors"
         >
           Privacy policy
         </a>
@@ -110,21 +110,21 @@ export function CookieSettingsModal({
 
       {/* Optional Expandable Toggles Only When User Clicks Manage */}
       {expanded && (
-        <div className="mt-3 pt-3 border-t border-[#011E25]/10 space-y-2.5">
+        <div className="mt-3 pt-3 border-t border-[#081A33]/10 space-y-2.5">
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p className="font-medium text-[#011E25]">Essential</p>
-              <p className="text-[11px] text-[#526865]">Required for core site features</p>
+              <p className="font-medium text-[#081A33]">Essential</p>
+              <p className="text-[11px] text-[#334155]">Required for core site features</p>
             </div>
-            <span className="text-[11px] font-semibold text-[#02998D]">Always on</span>
+            <span className="text-[11px] font-semibold text-[#00B8A9]">Always on</span>
           </div>
 
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p id="cookie-analytics-label" className="font-medium text-[#011E25]">
+              <p id="cookie-analytics-label" className="font-medium text-[#081A33]">
                 Analytics
               </p>
-              <p className="text-[11px] text-[#526865]">Page performance &amp; traffic insights</p>
+              <p className="text-[11px] text-[#334155]">Page performance &amp; traffic insights</p>
             </div>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function CookieSettingsModal({
               aria-labelledby="cookie-analytics-label"
               onClick={() => setAnalyticsEnabled((prev) => !prev)}
               className={`relative inline-flex items-center w-10 h-5.5 rounded-full transition-colors duration-200 shrink-0 cursor-pointer ${
-                analyticsEnabled ? 'bg-[#02998D]' : 'bg-[#B9CECA]'
+                analyticsEnabled ? 'bg-[#00B8A9]' : 'bg-[#BACAD9]'
               }`}
             >
               <span
@@ -146,10 +146,10 @@ export function CookieSettingsModal({
 
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p id="cookie-marketing-label" className="font-medium text-[#011E25]">
+              <p id="cookie-marketing-label" className="font-medium text-[#081A33]">
                 Marketing
               </p>
-              <p className="text-[11px] text-[#526865]">Google &amp; Meta ad measurement</p>
+              <p className="text-[11px] text-[#334155]">Google &amp; Meta ad measurement</p>
             </div>
             <button
               type="button"
@@ -158,7 +158,7 @@ export function CookieSettingsModal({
               aria-labelledby="cookie-marketing-label"
               onClick={() => setMarketingEnabled((prev) => !prev)}
               className={`relative inline-flex items-center w-10 h-5.5 rounded-full transition-colors duration-200 shrink-0 cursor-pointer ${
-                marketingEnabled ? 'bg-[#02998D]' : 'bg-[#B9CECA]'
+                marketingEnabled ? 'bg-[#00B8A9]' : 'bg-[#BACAD9]'
               }`}
             >
               <span

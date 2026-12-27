@@ -43,18 +43,18 @@ const CORE_VALUE_CARDS: DealCard[] = CORE_VALUES.map((value) => {
   return {
     label: `${value.title}: ${value.description}`,
     content: (
-      <div className="h-full w-full bg-[var(--deal-bg,#FFFFFF)] text-[var(--deal-ink,#011E25)] [container-type:size]">
+      <div className="h-full w-full bg-[var(--deal-bg,#FFFFFF)] text-[var(--deal-ink,#081A33)] [container-type:size]">
         <div className="flex h-full flex-col justify-between gap-[3cqw] p-[7cqw]">
           <div className="flex flex-col items-start gap-[3.5cqw]">
-            <span className="inline-flex h-[10.5cqw] w-[10.5cqw] min-h-10 min-w-10 max-h-12 max-w-12 items-center justify-center rounded-2xl bg-[var(--deal-icon-bg,#F2F8F6)] text-[var(--deal-accent,#02998D)] shrink-0">
+            <span className="inline-flex h-[10.5cqw] w-[10.5cqw] min-h-10 min-w-10 max-h-12 max-w-12 items-center justify-center rounded-2xl bg-[var(--deal-icon-bg,#F4F8FB)] text-[var(--deal-accent,#00B8A9)] shrink-0">
               <IconComp className="h-[52%] w-[52%]" strokeWidth={1.9} aria-hidden="true" />
             </span>
-            <h3 className="font-[Sora] text-[clamp(1.15rem,5.2cqw,1.55rem)] font-semibold leading-[1.18] text-[var(--deal-ink,#011E25)]">
+            <h3 className="font-[Sora] text-[clamp(1.15rem,5.2cqw,1.55rem)] font-bold leading-[1.18] text-[var(--deal-ink,#081A33)]">
               {value.title}
             </h3>
           </div>
 
-          <p className="text-[clamp(0.84rem,3.1cqw,0.98rem)] leading-[1.6] text-[var(--deal-mute,#526865)]">
+          <p className="text-[clamp(0.84rem,3.1cqw,0.98rem)] leading-[1.6] text-[var(--deal-mute,#334155)]">
             {value.description}
           </p>
         </div>
@@ -83,13 +83,13 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
   )}`;
 
   return (
-    <div className="pt-[96px] bg-[#FFFFFF] text-[#011E25]">
+    <div className="pt-[96px] bg-[#F4F8FB] text-[#081A33]">
       {/* Intro & Main Story */}
-      <section aria-labelledby="about-page-heading" className="py-14 sm:py-24 bg-[#FFFFFF]">
+      <section aria-labelledby="about-page-heading" className="py-14 sm:py-24 bg-[#F4F8FB]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 flex flex-col items-start">
-              <p className="font-[Sora] text-sm font-semibold text-[#02998D]">
+              <p className="text-sm font-semibold text-[#00B8A9]">
                 About Brightpeak
               </p>
 
@@ -99,14 +99,14 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text="One Partner for Your Entire Digital Presence."
-                className="mt-3 font-[Sora] text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.09] text-[#011E25]"
+                className="mt-3 font-[Sora] text-[clamp(2.25rem,4.4vw,3.5rem)] font-extrabold leading-[1.09] text-[#081A33]"
               />
 
-              <p className="mt-4 font-[Sora] text-lg sm:text-[21px] font-medium leading-[1.45] text-[#02998D] max-w-[38ch]">
+              <p className="mt-4 text-[18px] sm:text-[20px] font-medium leading-[1.5] text-[#00B8A9] max-w-[38ch]">
                 Websites that build instant trust. Digital marketing that brings real customers.
               </p>
 
-              <div className="mt-7 space-y-5 text-[15.5px] sm:text-[17px] leading-[1.72] text-[#526865] max-w-[62ch]">
+              <div className="mt-7 space-y-5 text-[16px] sm:text-[17px] md:text-[18px] leading-[1.6] text-[#334155] max-w-[62ch]">
                 <p>
                   Most businesses end up juggling three or four different vendors—one for the
                   website, another for hosting, someone else for SEO, and a separate freelancer for
@@ -125,7 +125,7 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="aspect-[4/3] rounded-[28px] overflow-hidden bg-[#F2F7F6] shadow-[0_18px_48px_rgba(1,30,37,0.06)]">
+              <div className="aspect-[4/3] rounded-[28px] overflow-hidden bg-[#EEF4F8] shadow-[0_18px_48px_rgba(8,26,51,0.06)]">
                 <img
                   src={BRAND.studioImage}
                   alt="Brightpeak web development and digital marketing ecosystem"
@@ -139,22 +139,22 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
       </section>
 
       {/* Core Values — Scroll-Dealt 3D Card Grid (Matching Footer Sage-Mint Rounded Style) */}
-      <div className="bg-[#FFFFFF] px-3 sm:px-5 lg:px-6">
+      <div className="bg-[#F4F8FB] px-3 sm:px-5 lg:px-6">
         <CardDeal
           cards={CORE_VALUE_CARDS}
           columns={2}
           aspect={0.68}
           radius={24}
           length={3.2}
-          tint="#02998D"
+          tint="#00B8A9"
           tintInk="#FFFFFF"
-          shade="#011E25"
+          shade="#081A33"
           curl={100}
           headroom={0.14}
           footroom={0.12}
           reducedMotion={reducedMotion}
           ariaLabelledBy="core-values-heading"
-          className="bg-[#FFFFFF]"
+          className="bg-[#F4F8FB]"
           panelClassName="footer-sage-gradient rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] top-3 h-[calc(100svh-1.5rem)] sm:top-5 sm:h-[calc(100svh-2.5rem)] lg:top-6 lg:h-[calc(100svh-3rem)]"
         >
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[4svh] text-center">
@@ -172,12 +172,12 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
             >
               <h2
                 id="core-values-heading"
-                className="font-[Sora] text-[clamp(2.2rem,5.2vw,4rem)] font-semibold leading-[1.08] text-[#011E25]"
+                className="font-[Sora] text-[clamp(2.2rem,5.2vw,4rem)] font-bold leading-[1.08] text-[#081A33]"
               >
                 <span className="block">Our Core Values</span>
-                <span className="block mt-2 text-[#02998D]">Built to Last</span>
+                <span className="block mt-2 text-[#00B8A9]">Built to Last</span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#354E52]">
+              <p className="mt-4 text-[16px] leading-[1.6] text-[#334155]">
                 Scroll to explore the four principles behind every project we ship
               </p>
             </div>
@@ -186,14 +186,14 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
       </div>
 
       {/* Quick Trust Strip */}
-      <section aria-label="Brightpeak highlights" className="py-14 sm:py-20 bg-[#FFFFFF]">
+      <section aria-label="Brightpeak highlights" className="py-14 sm:py-20 bg-[#F4F8FB]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[28px] bg-[#F2F8F6] px-6 py-8 sm:px-10 sm:py-10">
+          <div className="rounded-[28px] bg-white border border-[#D5E2ED] px-6 py-8 sm:px-10 sm:py-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {TRUST_HIGHLIGHTS.map((highlight) => (
                 <div
                   key={highlight}
-                  className="font-[Sora] text-base sm:text-[17px] font-semibold text-[#011E25] leading-snug"
+                  className="text-base sm:text-[17px] font-semibold text-[#081A33] leading-snug"
                 >
                   {highlight}
                 </div>
@@ -204,17 +204,17 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
       </section>
 
       {/* Closing Call-to-Action */}
-      <section aria-labelledby="about-cta-heading" className="pb-20 sm:pb-28 bg-[#FFFFFF]">
+      <section aria-labelledby="about-cta-heading" className="pb-20 sm:pb-28 bg-[#F4F8FB]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[28px] bg-[#011E25] text-[#FFFFFF] px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="rounded-[28px] bg-[#081A33] text-[#FFFFFF] px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
               <h2
                 id="about-cta-heading"
-                className="font-[Sora] text-2xl sm:text-4xl font-semibold leading-[1.16] text-[#FFFFFF]"
+                className="font-[Sora] text-2xl sm:text-4xl font-bold leading-[1.16] text-[#FFFFFF]"
               >
                 Want to know how we can improve your online presence?
               </h2>
-              <p className="mt-4 text-[15.5px] sm:text-[17px] leading-[1.68] text-[#CDE2DC]">
+              <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.6] text-[#CBD5E1]">
                 Let&apos;s have a quick 15-minute chat about your business and map out a practical
                 plan—no pressure, no technical jargon.
               </p>
@@ -222,7 +222,7 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
               <GlassButton
-                tone="teal"
+                tone="orange"
                 size="lg"
                 onClick={() => onNavigate('/book-a-call')}
               >
@@ -234,9 +234,9 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl bg-[#0D333C] hover:bg-[#144450] text-[#FFFFFF] text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                className="inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl bg-[#18864B] hover:bg-[#136D3D] text-[#FFFFFF] text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18864B]"
               >
-                <WhatsAppGlyph className="w-4 h-4 text-[#8BC5B9]" />
+                <WhatsAppGlyph className="w-4 h-4 text-white" />
                 <span>Talk to Us on WhatsApp</span>
               </a>
             </div>

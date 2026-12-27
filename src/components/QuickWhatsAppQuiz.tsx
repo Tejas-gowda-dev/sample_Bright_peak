@@ -272,10 +272,10 @@ export function QuickWhatsAppQuiz({
       {/* Progress Header & Smooth Bar */}
       <div>
         <div className="flex items-center justify-between gap-3 text-xs">
-          <span className="font-[Sora] font-semibold text-[#011E25] tabular-nums">
+          <span className="font-semibold text-[#081A33] tabular-nums">
             {progressLabel}
           </span>
-          <span className="text-[#02998D] font-medium">{progressCue}</span>
+          <span className="text-[#00B8A9] font-medium">{progressCue}</span>
         </div>
 
         <div
@@ -287,14 +287,14 @@ export function QuickWhatsAppQuiz({
           className={cn(
             'mt-2.5 h-2 w-full rounded-lg overflow-hidden',
             isGlass
-              ? 'bg-white/40 border border-white/75 shadow-[inset_0_1px_2px_rgba(1,30,37,0.08)]'
-              : 'h-1.5 bg-[#E8F1EE]'
+              ? 'bg-white/40 border border-white/75 shadow-[inset_0_1px_2px_rgba(8,26,51,0.08)]'
+              : 'h-1.5 bg-[#E5EEF5]'
           )}
         >
           <div
             className={cn(
-              'h-full w-full origin-left rounded-lg bg-[#02998D] will-change-transform',
-              isGlass && 'shadow-[0_0_14px_rgba(2,153,141,0.45)]',
+              'h-full w-full origin-left rounded-lg bg-[#00B8A9] will-change-transform',
+              isGlass && 'shadow-[0_0_14px_rgba(0,184,169,0.45)]',
               !reducedMotion && 'transition-transform duration-300 ease-peak'
             )}
             style={{ transform: `scaleX(${progressRatio})` }}
@@ -312,13 +312,13 @@ export function QuickWhatsAppQuiz({
         >
           <h3
             className={cn(
-              'font-[Sora] font-semibold text-[#011E25]',
+              'font-[Sora] font-bold text-[#081A33]',
               isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
             )}
           >
             What do you need?
           </h3>
-          <p className="mt-1.5 text-sm text-[#607471]">
+          <p className="mt-1.5 text-sm text-[#334155]">
             Tap one option to get started.
           </p>
 
@@ -340,17 +340,17 @@ export function QuickWhatsAppQuiz({
                     isCompact ? 'px-3.5 py-2.5' : 'px-4 py-3.5',
                     isGlass
                       ? selected
-                        ? 'border-[#02998D] bg-white/78 backdrop-blur-xl text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.98),0_10px_24px_-8px_rgba(2,153,141,0.28)]'
-                        : 'border-white/75 bg-white/42 hover:bg-white/68 hover:border-white backdrop-blur-xl text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.92),0_6px_18px_-8px_rgba(1,30,37,0.14)] hover:-translate-y-0.5'
+                        ? 'border-[#00B8A9] bg-white/78 backdrop-blur-xl text-[#081A33] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.98),0_10px_24px_-8px_rgba(0,184,169,0.28)]'
+                        : 'border-white/75 bg-white/42 hover:bg-white/68 hover:border-white backdrop-blur-xl text-[#081A33] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.92),0_6px_18px_-8px_rgba(8,26,51,0.14)] hover:-translate-y-0.5'
                       : selected
-                        ? 'border-[#02998D] bg-[#F2F8F6] text-[#011E25]'
-                        : 'border-[#DCE8E4] bg-white hover:border-[#02998D] hover:bg-[#F2F8F6]/50 text-[#011E25]'
+                        ? 'border-[#00B8A9] bg-[#F4F8FB] text-[#081A33]'
+                        : 'border-[#D5E2ED] bg-white hover:border-[#00B8A9] hover:bg-[#F4F8FB]/50 text-[#081A33]'
                   )}
                 >
                   <span className="min-w-0">
                     <span
                       className={cn(
-                        'block font-[Sora] font-semibold leading-snug',
+                        'block font-semibold leading-snug',
                         isCompact ? 'text-[13.5px]' : 'text-sm'
                       )}
                     >
@@ -360,7 +360,7 @@ export function QuickWhatsAppQuiz({
                       <span
                         className={cn(
                           'mt-0.5 block text-xs leading-snug',
-                          isGlass ? 'text-[#2C4A50]' : 'text-[#607471]'
+                          isGlass ? 'text-[#334155]' : 'text-[#334155]'
                         )}
                       >
                         {option.hint}
@@ -371,10 +371,10 @@ export function QuickWhatsAppQuiz({
                     className={cn(
                       'w-4 h-4 shrink-0 transition-transform duration-150',
                       selected
-                        ? 'text-[#02998D] translate-x-0.5'
+                        ? 'text-[#00B8A9] translate-x-0.5'
                         : isGlass
-                          ? 'text-[#2C4A50] group-hover:text-[#02998D] group-hover:translate-x-0.5'
-                          : 'text-[#607471] group-hover:text-[#02998D] group-hover:translate-x-0.5'
+                          ? 'text-[#334155] group-hover:text-[#00B8A9] group-hover:translate-x-0.5'
+                          : 'text-[#334155] group-hover:text-[#00B8A9] group-hover:translate-x-0.5'
                     )}
                     aria-hidden="true"
                   />
@@ -397,25 +397,25 @@ export function QuickWhatsAppQuiz({
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#607471] hover:text-[#011E25] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Back</span>
             </button>
-            <span className="text-xs text-[#607471] truncate max-w-[70%]">
-              Need: <strong className="font-medium text-[#011E25]">{need}</strong>
+            <span className="text-xs text-[#334155] truncate max-w-[70%]">
+              Need: <strong className="font-medium text-[#081A33]">{need}</strong>
             </span>
           </div>
 
           <h3
             className={cn(
-              'font-[Sora] font-semibold text-[#011E25]',
+              'font-[Sora] font-bold text-[#081A33]',
               isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
             )}
           >
             How big is the project?
           </h3>
-          <p className="mt-1.5 text-sm text-[#607471]">
+          <p className="mt-1.5 text-sm text-[#334155]">
             Pick the timeline that fits you best.
           </p>
 
@@ -432,21 +432,21 @@ export function QuickWhatsAppQuiz({
                     isCompact ? 'px-4 py-3' : 'px-5 py-4',
                     isGlass
                       ? selected
-                        ? 'border-[#02998D] bg-white/78 backdrop-blur-xl text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.98),0_10px_24px_-8px_rgba(2,153,141,0.28)]'
-                        : 'border-white/75 bg-white/42 hover:bg-white/68 hover:border-white backdrop-blur-xl text-[#011E25] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.92),0_6px_18px_-8px_rgba(1,30,37,0.14)] hover:-translate-y-0.5'
+                        ? 'border-[#00B8A9] bg-white/78 backdrop-blur-xl text-[#081A33] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.98),0_10px_24px_-8px_rgba(0,184,169,0.28)]'
+                        : 'border-white/75 bg-white/42 hover:bg-white/68 hover:border-white backdrop-blur-xl text-[#081A33] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.92),0_6px_18px_-8px_rgba(8,26,51,0.14)] hover:-translate-y-0.5'
                       : selected
-                        ? 'border-[#02998D] bg-[#F2F8F6] text-[#011E25]'
-                        : 'border-[#DCE8E4] bg-white hover:border-[#02998D] hover:bg-[#F2F8F6]/50 text-[#011E25]'
+                        ? 'border-[#00B8A9] bg-[#F4F8FB] text-[#081A33]'
+                        : 'border-[#D5E2ED] bg-white hover:border-[#00B8A9] hover:bg-[#F4F8FB]/50 text-[#081A33]'
                   )}
                 >
                   <span className="min-w-0">
-                    <span className="block font-[Sora] text-sm sm:text-[15px] font-semibold leading-snug">
+                    <span className="block text-sm sm:text-[15px] font-semibold leading-snug">
                       {option.label}
                     </span>
                     <span
                       className={cn(
                         'mt-0.5 block text-xs leading-snug',
-                        isGlass ? 'text-[#2C4A50]' : 'text-[#607471]'
+                        isGlass ? 'text-[#334155]' : 'text-[#334155]'
                       )}
                     >
                       {option.hint}
@@ -456,10 +456,10 @@ export function QuickWhatsAppQuiz({
                     className={cn(
                       'w-4 h-4 shrink-0 transition-transform duration-150',
                       selected
-                        ? 'text-[#02998D] translate-x-0.5'
+                        ? 'text-[#00B8A9] translate-x-0.5'
                         : isGlass
-                          ? 'text-[#2C4A50] group-hover:text-[#02998D] group-hover:translate-x-0.5'
-                          : 'text-[#607471] group-hover:text-[#02998D] group-hover:translate-x-0.5'
+                          ? 'text-[#334155] group-hover:text-[#00B8A9] group-hover:translate-x-0.5'
+                          : 'text-[#334155] group-hover:text-[#00B8A9] group-hover:translate-x-0.5'
                     )}
                     aria-hidden="true"
                   />
@@ -487,25 +487,25 @@ export function QuickWhatsAppQuiz({
                 setPhoneError(null);
                 setStep(2);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#607471] hover:text-[#011E25] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Back</span>
             </button>
-            <span className="text-xs text-[#607471] truncate max-w-[75%]">
+            <span className="text-xs text-[#334155] truncate max-w-[75%]">
               {need} · {timeline}
             </span>
           </div>
 
           <h3
             className={cn(
-              'font-[Sora] font-semibold text-[#011E25]',
+              'font-[Sora] font-bold text-[#081A33]',
               isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
             )}
           >
             What&apos;s your WhatsApp number?
           </h3>
-          <p className="mt-1.5 text-sm text-[#607471]">
+          <p className="mt-1.5 text-sm text-[#334155]">
             Your answers open straight in WhatsApp so we can reply in seconds.
           </p>
 
@@ -520,10 +520,10 @@ export function QuickWhatsAppQuiz({
                 isGlass
                   ? phoneError
                     ? 'border-[#C0392B] bg-white/65 backdrop-blur-xl ring-2 ring-[#C0392B]/20'
-                    : 'border-white/80 bg-white/52 backdrop-blur-xl shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_6px_18px_-8px_rgba(1,30,37,0.12)] focus-within:bg-white/78 focus-within:border-[#02998D] focus-within:ring-2 focus-within:ring-[#02998D]/20'
+                    : 'border-white/80 bg-white/52 backdrop-blur-xl shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_6px_18px_-8px_rgba(8,26,51,0.12)] focus-within:bg-white/78 focus-within:border-[#00B8A9] focus-within:ring-2 focus-within:ring-[#00B8A9]/20'
                   : phoneError
                     ? 'border-[#C0392B] bg-white ring-2 ring-[#C0392B]/15'
-                    : 'border-[#DCE8E4] bg-white focus-within:border-[#02998D] focus-within:ring-2 focus-within:ring-[#02998D]/15'
+                    : 'border-[#D5E2ED] bg-white focus-within:border-[#00B8A9] focus-within:ring-2 focus-within:ring-[#00B8A9]/15'
               )}
             >
               <select
@@ -531,10 +531,10 @@ export function QuickWhatsAppQuiz({
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
                 className={cn(
-                  'min-h-[48px] px-3 text-xs sm:text-sm font-medium text-[#011E25] focus:outline-none cursor-pointer shrink-0 border-r',
+                  'min-h-[48px] px-3 text-xs sm:text-sm font-medium text-[#081A33] focus:outline-none cursor-pointer shrink-0 border-r',
                   isGlass
                     ? 'bg-white/35 border-white/65'
-                    : 'bg-[#F7FBFA] border-[#DCE8E4]'
+                    : 'bg-[#EEF4F8] border-[#D5E2ED]'
                 )}
               >
                 {COUNTRY_CODES.map((c) => (
@@ -561,7 +561,7 @@ export function QuickWhatsAppQuiz({
                 placeholder="98765 43210"
                 aria-invalid={Boolean(phoneError)}
                 aria-describedby={phoneError ? `${inputId}-error` : undefined}
-                className="w-full min-h-[48px] bg-transparent px-3.5 py-2.5 text-[15px] text-[#011E25] placeholder:text-[#8CA09D] focus:outline-none tabular-nums"
+                className="w-full min-h-[48px] bg-transparent px-3.5 py-2.5 text-[15px] text-[#081A33] placeholder:text-[#64748B] focus:outline-none tabular-nums"
               />
             </div>
 
@@ -580,7 +580,7 @@ export function QuickWhatsAppQuiz({
           <div className="mt-5">
             <GlassButton
               type="submit"
-              tone="teal"
+              tone="whatsapp"
               size={isCompact ? 'md' : 'lg'}
               className="w-full"
             >
@@ -603,31 +603,31 @@ export function QuickWhatsAppQuiz({
           )}
         >
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#02998D] text-white shrink-0">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#00B8A9] text-white shrink-0">
               <Check className="w-4 h-4" strokeWidth={2.5} />
             </span>
             <div>
-              <h3 className="font-[Sora] text-lg font-semibold text-[#011E25]">
+              <h3 className="font-[Sora] text-lg font-bold text-[#081A33]">
                 Opening WhatsApp now
               </h3>
-              <p className="text-xs text-[#607471]">
+              <p className="text-xs text-[#334155]">
                 Your answers are pre-filled so we can reply right away.
               </p>
             </div>
           </div>
 
-          <dl className="mt-4 pt-4 border-t border-[#DCE8E4] space-y-2 text-xs sm:text-sm">
+          <dl className="mt-4 pt-4 border-t border-[#D5E2ED] space-y-2 text-xs sm:text-sm">
             <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-[#607471]">Need</dt>
-              <dd className="font-medium text-[#011E25] text-right">{need}</dd>
+              <dt className="text-[#334155]">Need</dt>
+              <dd className="font-medium text-[#081A33] text-right">{need}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-[#607471]">Timeline</dt>
-              <dd className="font-medium text-[#011E25] text-right">{timeline}</dd>
+              <dt className="text-[#334155]">Timeline</dt>
+              <dd className="font-medium text-[#081A33] text-right">{timeline}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-[#607471]">WhatsApp</dt>
-              <dd className="font-medium text-[#011E25] text-right tabular-nums">
+              <dt className="text-[#334155]">WhatsApp</dt>
+              <dd className="font-medium text-[#081A33] text-right tabular-nums">
                 {formatFullPhone(countryCode, whatsappNumber)}
               </dd>
             </div>
@@ -636,7 +636,7 @@ export function QuickWhatsAppQuiz({
           <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <GlassButton
               as="a"
-              tone="teal"
+              tone="whatsapp"
               size={isCompact ? 'sm' : 'md'}
               href={submittedHref}
               target="_blank"

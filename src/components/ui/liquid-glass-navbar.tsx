@@ -110,8 +110,8 @@ function buildNimbusCss(filterId: string) {
   return `
 .nimbus-nav{
   --n-tint:rgba(255,255,255,.18);
-  --n-fg:#011E25;
-  --n-fg-soft:rgba(1,30,37,.66);
+  --n-fg:#081A33;
+  --n-fg-soft:rgba(8,26,51,.66);
   --n-rim:rgba(255,255,255,.82);
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;
   font-family:inherit;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent
@@ -132,7 +132,7 @@ function buildNimbusCss(filterId: string) {
   position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);
   -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(1.08);
   backdrop-filter:blur(12px) saturate(1.25) brightness(1.08);
-  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.28),0 12px 32px -14px rgba(1,30,37,.42),0 2px 6px rgba(1,30,37,.08)
+  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.28),0 12px 32px -14px rgba(8,26,51,.42),0 2px 6px rgba(8,26,51,.08)
 }
 .nimbus-nav[data-tone="dark"] .nimbus-glass{
   box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 12px 32px -14px rgba(0,40,90,.5),0 2px 6px rgba(0,40,90,.1)
@@ -147,7 +147,7 @@ function buildNimbusCss(filterId: string) {
   display:none;position:absolute;top:0;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width,height,opacity;
   opacity:0;transition:opacity .18s ease;
   background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.78),rgba(255,255,255,0) 55%),rgba(255,255,255,.38);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(2,153,141,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(1,30,37,.35)
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(0,184,169,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(8,26,51,.35)
 }
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{
@@ -156,7 +156,7 @@ function buildNimbusCss(filterId: string) {
   white-space:nowrap;flex-shrink:0;cursor:pointer;transition:color .25s ease
 }
 .nimbus-item:hover,.nimbus-item[data-active="true"],.nimbus-item[aria-current="page"]{color:var(--n-fg)}
-.nimbus-item:focus-visible{outline:2px solid #02998D;outline-offset:2px}
+.nimbus-item:focus-visible{outline:2px solid #00B8A9;outline-offset:2px}
 .nv-ico{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .nv-ico svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .nimbus-item[data-active="true"] .nv-ico svg,.nimbus-item[aria-current="page"] .nv-ico svg{transform:translateY(-1px) scale(1.06)}
@@ -166,7 +166,7 @@ function buildNimbusCss(filterId: string) {
 .nv-ico[data-fx="plane"] svg{animation:nvPlane 1.15s cubic-bezier(.55,0,.3,1) both}
 @keyframes nvPlane{0%{transform:none}12%{transform:translate(-3px,2px) rotate(7deg)}42%{transform:translate(56px,-22px) rotate(-24deg) scale(.9);opacity:0}43%{transform:translate(-52px,14px) rotate(-12deg) scale(.9);opacity:0}58%{opacity:1}80%{transform:translate(3px,-1px) rotate(2deg)}100%{transform:translateY(-1px) scale(1.06)}}
 .nv-ico[data-fx="plane"]::after{content:"";position:absolute;left:55%;top:48%;height:2px;width:42px;border-radius:2px;transform-origin:0 50%;
-  background:linear-gradient(90deg,rgba(2,153,141,0),rgba(2,153,141,.85));animation:nvTrail 1.15s ease-out both;pointer-events:none}
+  background:linear-gradient(90deg,rgba(0,184,169,0),rgba(0,184,169,.85));animation:nvTrail 1.15s ease-out both;pointer-events:none}
 @keyframes nvTrail{0%,8%{opacity:0;transform:rotate(-22deg) scaleX(0)}30%{opacity:.9;transform:rotate(-22deg) scaleX(1)}55%,100%{opacity:0;transform:rotate(-22deg) translateX(28px) scaleX(.2)}}
 .nv-ico[data-fx="drop"] svg{animation:nvDrop .95s cubic-bezier(.4,0,.3,1) both;transform-origin:50% 100%}
 @keyframes nvDrop{0%{transform:translateY(-1px)}26%{transform:translateY(-11px) scale(.88,1.12)}46%{transform:translateY(3px) scale(1.26,.72)}62%{transform:translateY(-3px) scale(.92,1.08)}80%{transform:translateY(0) scale(1.04,.97)}100%{transform:translateY(-1px) scale(1.06)}}
@@ -180,7 +180,7 @@ function buildNimbusCss(filterId: string) {
 .nv-ico[data-fx="glow"] svg{animation:nvHop .8s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%}
 @keyframes nvHop{0%{transform:none}30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-1px) scale(1.06)}}
 .nv-ico[data-fx="glow"] .nv-door{animation:nvDoor 1.3s ease both}
-@keyframes nvDoor{0%{fill:transparent}30%{fill:#FFF3A8}100%{fill:rgba(2,153,141,.45)}}
+@keyframes nvDoor{0%{fill:transparent}30%{fill:#FFF3A8}100%{fill:rgba(0,184,169,.45)}}
 .nv-ico[data-fx="wave"] svg{animation:nvWave .9s ease-in-out both;transform-origin:50% 92%}
 @keyframes nvWave{0%{transform:none}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}100%{transform:translateY(-1px) scale(1.06)}}
 .nimbus-nav[data-compact="true"] .nimbus-item{padding:0 10px;height:38px}
@@ -922,7 +922,7 @@ export function LiquidNavbar({
               </span>
             )}
             {it.prefix && (
-              <span className="font-[Sora] text-[11px] font-semibold tabular-nums text-[#02998D]">
+              <span className="text-[11px] font-semibold tabular-nums text-[#00B8A9]">
                 {it.prefix}
               </span>
             )}

@@ -60,7 +60,7 @@ export function IndustriesPage({
   };
 
   return (
-    <div className="pt-[92px] sage-mint-gradient text-[#011E25]">
+    <div className="pt-[92px] sage-mint-gradient text-[#081A33]">
       {/* Top Hero & Mobile-Friendly 14-Industry Selector */}
       <section className="py-12 sm:py-20 sage-mint-gradient">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
@@ -68,13 +68,13 @@ export function IndustriesPage({
             <button
               type="button"
               onClick={() => onNavigate('/', { hash: 'industries' })}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#02998D] hover:text-[#011E25] transition-colors mb-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00B8A9] hover:text-[#081A33] transition-colors mb-4 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to All Home Sections</span>
             </button>
 
-            <p className="font-[Sora] text-sm font-semibold text-[#02998D] mb-2">
+            <p className="text-sm font-semibold text-[#00B8A9] mb-2">
               Industries We Serve
             </p>
 
@@ -83,10 +83,10 @@ export function IndustriesPage({
               mode="reveal"
               reducedMotion={reducedMotion}
               text="Tailored Websites & Digital Growth for Your Industry"
-              className="font-[Sora] text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.15] text-[#011E25]"
+              className="font-[Sora] text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.15] text-[#081A33]"
             />
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#526865] max-w-3xl">
+            <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.6] text-[#334155] max-w-3xl">
               Every industry wins customers differently. A real estate buyer looks for project
               clarity and location trust; a clinic patient wants fast appointment booking; a retail
               shopper expects effortless checkout. At Brightpeak, we build custom websites, SEO, and
@@ -113,19 +113,19 @@ export function IndustriesPage({
                   className={cn(
                     'rounded-2xl p-3.5 sm:p-4 text-left transition-all duration-150 cursor-pointer border flex items-center gap-3',
                     isSelected
-                      ? 'bg-[#02998D] border-[#02998D] text-white shadow-[0_12px_28px_rgba(2,153,141,0.24)]'
-                      : 'bg-white border-[#DCE8E4] text-[#011E25] hover:border-[#02998D]'
+                      ? 'bg-[#00B8A9] border-[#00B8A9] text-white shadow-[0_12px_28px_rgba(0,184,169,0.24)]'
+                      : 'bg-white border-[#D5E2ED] text-[#081A33] hover:border-[#00B8A9]'
                   )}
                 >
                   <span
                     className={cn(
                       'inline-flex items-center justify-center w-9 h-9 rounded-xl shrink-0',
-                      isSelected ? 'bg-[#017D75] text-white' : 'bg-[#F2F8F6] text-[#02998D]'
+                      isSelected ? 'bg-[#00998C] text-white' : 'bg-[#F4F8FB] text-[#00B8A9]'
                     )}
                   >
                     <IconComp className="w-4 h-4" />
                   </span>
-                  <span className="min-w-0 flex-1 font-[Sora] text-xs sm:text-sm font-semibold leading-snug">
+                  <span className="min-w-0 flex-1 text-xs sm:text-sm font-semibold leading-snug">
                     {ind.name}
                   </span>
                 </button>
@@ -138,7 +138,7 @@ export function IndustriesPage({
       {/* Main Focused Industry Deep-Dive */}
       <section ref={detailCardRef} className="py-12 sm:py-20 sage-mint-gradient">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[24px] sm:rounded-[28px] bg-white border border-[#DCE8E4] shadow-[0_18px_46px_-14px_rgba(1,30,37,0.08)] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="rounded-[24px] sm:rounded-[28px] bg-white border border-[#D5E2ED] shadow-[0_18px_46px_-14px_rgba(8,26,51,0.08)] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Challenge, Solution & Deliverables */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
@@ -150,47 +150,47 @@ export function IndustriesPage({
                     reducedMotion={reducedMotion}
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#02998D]">{activeIndustry.name}</p>
-                    <h2 className="font-[Sora] text-xl sm:text-3xl font-semibold text-[#011E25] mt-1 leading-snug">
+                    <p className="text-xs font-semibold text-[#00B8A9]">{activeIndustry.name}</p>
+                    <h2 className="font-[Sora] text-xl sm:text-3xl font-bold text-[#081A33] mt-1 leading-snug">
                       {activeIndustry.headline}
                     </h2>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#F2F8F6] px-3.5 py-2.5 flex items-center gap-2.5 self-start sm:self-auto shrink-0">
-                  <TrendingUp className="w-4 h-4 text-[#02998D] shrink-0" />
+                <div className="rounded-xl bg-[#F4F8FB] px-3.5 py-2.5 flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+                  <TrendingUp className="w-4 h-4 text-[#00B8A9] shrink-0" />
                   <div>
-                    <p className="text-[11px] text-[#526865]">{activeIndustry.liveMetricLabel}</p>
-                    <p className="font-mono text-xs sm:text-sm font-semibold text-[#011E25] tabular-nums">
+                    <p className="text-[11px] text-[#334155]">{activeIndustry.liveMetricLabel}</p>
+                    <p className="font-sans text-xs sm:text-sm font-semibold text-[#081A33] tabular-nums">
                       {activeIndustry.liveMetricValue}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base leading-relaxed text-[#354E52]">
-                <span className="font-semibold text-[#011E25]">Who this covers: </span>
+              <p className="text-[16px] leading-[1.6] text-[#334155]">
+                <span className="font-semibold text-[#081A33]">Who this covers: </span>
                 {activeIndustry.covers ?? activeIndustry.overview}
               </p>
 
               {/* Challenge & How Brightpeak Helps Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[#F7FBFA] p-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#011E25] mb-2.5">
-                    <AlertTriangle className="w-4 h-4 text-[#02998D] shrink-0" />
+                <div className="rounded-2xl bg-[#EEF4F8] p-5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#081A33] mb-2.5">
+                    <AlertTriangle className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <span>The Challenge</span>
                   </div>
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#526865]">
+                  <p className="text-[16px] leading-[1.6] text-[#334155]">
                     {activeIndustry.challenge}
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#F2F8F6] p-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#02998D] mb-2.5">
-                    <Lightbulb className="w-4 h-4 text-[#02998D] shrink-0" />
+                <div className="rounded-2xl bg-[#F4F8FB] p-5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#00B8A9] mb-2.5">
+                    <Lightbulb className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <span>How Brightpeak Helps</span>
                   </div>
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#011E25] font-medium">
+                  <p className="text-[16px] leading-[1.6] text-[#081A33] font-medium">
                     {activeIndustry.solution}
                   </p>
                 </div>
@@ -198,16 +198,16 @@ export function IndustriesPage({
 
               {/* What We Deliver */}
               <div className="pt-2">
-                <p className="text-xs font-semibold text-[#02998D] mb-3">
+                <p className="text-xs font-semibold text-[#00B8A9] mb-3">
                   What We Deliver
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-[15px] text-[#011E25]">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-[15px] text-[#081A33]">
                   {activeIndustry.solutions.map((deliverable) => (
                     <li
                       key={deliverable}
-                      className="rounded-xl bg-[#F7FBFA] px-4 py-3 flex items-start gap-2.5"
+                      className="rounded-xl bg-[#EEF4F8] px-4 py-3 flex items-start gap-2.5"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" />
                       <span className="leading-snug font-medium">{deliverable}</span>
                     </li>
                   ))}
@@ -215,7 +215,7 @@ export function IndustriesPage({
               </div>
 
               {activeIndustry.note && (
-                <p className="text-xs sm:text-sm leading-relaxed text-[#526865] pt-3">
+                <p className="text-[16px] leading-[1.6] text-[#334155] pt-3">
                   {activeIndustry.note}
                 </p>
               )}
@@ -224,12 +224,12 @@ export function IndustriesPage({
             {/* Right Column: Visual Preview + Direct Audit CTA */}
             <div className="lg:col-span-5 lg:pl-6 flex flex-col justify-between space-y-6">
               <div>
-                <p className="text-xs font-semibold text-[#526865] mb-3">
+                <p className="text-xs font-semibold text-[#334155] mb-3">
                   Industry website and funnel preview
                 </p>
                 {activeIndustry.image ? (
                   <figure>
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#F2F7F6]">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#EEF4F8]">
                       <img
                         src={activeIndustry.image}
                         alt={activeIndustry.imageDescription || activeIndustry.name}
@@ -237,7 +237,7 @@ export function IndustriesPage({
                         className="h-full w-full object-cover object-center"
                       />
                     </div>
-                    <figcaption className="mt-2.5 text-center text-xs text-[#607471]">
+                    <figcaption className="mt-2.5 text-center text-xs text-[#334155]">
                       {activeIndustry.typicalStack}
                     </figcaption>
                   </figure>
@@ -249,19 +249,19 @@ export function IndustriesPage({
                 )}
               </div>
 
-              <div className="rounded-2xl bg-[#F2F8F6] p-5 sm:p-6 space-y-4">
+              <div className="rounded-2xl bg-[#F4F8FB] p-5 sm:p-6 space-y-4">
                 <div>
-                  <p className="font-[Sora] text-base font-semibold text-[#011E25]">
+                  <p className="text-base font-semibold text-[#081A33]">
                     Want this system built for your {activeIndustry.name} business?
                   </p>
-                  <p className="mt-1.5 text-xs sm:text-sm text-[#526865] leading-relaxed">
+                  <p className="mt-1.5 text-[16px] text-[#334155] leading-[1.6]">
                     Get a custom wireframe and growth audit showing how we can increase your{' '}
                     {activeIndustry.liveMetricLabel.toLowerCase()}.
                   </p>
                 </div>
 
                 <GlassButton
-                  tone="teal"
+                  tone="orange"
                   size="lg"
                   onClick={() => onNavigate('#quick-inquiry')}
                   className="w-full"

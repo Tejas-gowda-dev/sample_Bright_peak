@@ -29,29 +29,29 @@ export function BookCallPage({
   };
 
   return (
-    <div className="sage-mint-gradient text-[#011E25]">
+    <div className="sage-mint-gradient text-[#081A33]">
       {/* Page Intro Header */}
       <section className="sage-mint-gradient pt-32 sm:pt-36 pb-10 sm:pb-14">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
-            <h1 className="font-[Sora] text-3xl sm:text-5xl font-semibold leading-[1.12] text-[#011E25]">
+            <h1 className="font-[Sora] text-3xl sm:text-5xl font-extrabold leading-[1.12] text-[#081A33]">
               Book a Strategy Call with BrightPeak
             </h1>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#3D5754] max-w-2xl">
+            <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.6] text-[#334155] max-w-2xl">
               Spend 20 focused minutes walking through your website, local search visibility, or
               ad funnel. Clear recommendations, transparent scope, and zero sales pressure.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <GlassButton as="a" tone="teal" size="md" href={BRAND.phoneHref}>
+              <GlassButton as="a" tone="navy" size="md" href={BRAND.phoneHref}>
                 <PhoneCall
                   className={`w-4 h-4 shrink-0 ${reducedMotion ? '' : 'icon-ring-motion'}`}
                 />
                 <span>Call {BRAND.phoneDisplay}</span>
               </GlassButton>
-              <GlassButton tone="water" size="md" onClick={handleDirectWhatsApp}>
+              <GlassButton tone="whatsapp" size="md" onClick={handleDirectWhatsApp}>
                 <WhatsAppGlyph
-                  className={`w-4 h-4 text-[#02998D] shrink-0 ${
+                  className={`w-4 h-4 text-white shrink-0 ${
                     reducedMotion ? '' : 'icon-ring-motion-delayed'
                   }`}
                 />
@@ -64,13 +64,13 @@ export function BookCallPage({
                 href={`mailto:${BRAND.email}`}
                 className="max-w-full"
               >
-                <Mail className="w-4 h-4 text-[#02998D] shrink-0" />
+                <Mail className="w-4 h-4 text-[#00B8A9] shrink-0" />
                 <span className="truncate">{BRAND.email}</span>
               </GlassButton>
             </div>
 
-            <p className="mt-5 inline-flex items-start gap-2 text-sm text-[#526865] leading-relaxed max-w-xl">
-              <MapPin className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="mt-5 inline-flex items-start gap-2 text-sm text-[#334155] leading-relaxed max-w-xl">
+              <MapPin className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" aria-hidden="true" />
               <span>{BRAND.address}</span>
             </p>
           </div>
@@ -80,24 +80,24 @@ export function BookCallPage({
       {/* Main 20-Second WhatsApp Conversation Section */}
       <section className="bg-transparent py-10 sm:py-16">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[28px] bg-white border border-[#DCE8E4] p-6 sm:p-10 lg:p-12 shadow-[0_18px_48px_-24px_rgba(1,30,37,0.12)]">
+          <div className="rounded-[28px] bg-white border border-[#D5E2ED] p-6 sm:p-10 lg:p-12 shadow-[0_18px_48px_-24px_rgba(8,26,51,0.12)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-[Sora] text-2xl sm:text-3xl font-semibold leading-[1.15] text-[#011E25]">
+                <h2 className="font-[Sora] text-2xl sm:text-3xl font-bold leading-[1.15] text-[#081A33]">
                   Start a real conversation in 20 seconds
                 </h2>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#28454B]">
+                <p className="mt-3 text-[16px] leading-[1.6] text-[#334155]">
                   Pick what you need, tap your timeline, and share your WhatsApp number. Your
                   answers land straight on our WhatsApp so we can hop on a call right away.
                 </p>
 
-                <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-[#011E25] font-medium">
+                <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-[#081A33] font-medium">
                   <span>One question at a time</span>
-                  <span aria-hidden="true" className="text-[#02998D]">
+                  <span aria-hidden="true" className="text-[#00B8A9]">
                     ·
                   </span>
                   <span>No spam</span>
-                  <span aria-hidden="true" className="text-[#02998D]">
+                  <span aria-hidden="true" className="text-[#00B8A9]">
                     ·
                   </span>
                   <span>Fast human reply</span>
@@ -121,33 +121,33 @@ export function BookCallPage({
       {/* Open Typographic Expectations Breakdown */}
       <section className="sage-mint-gradient py-16 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <h2 className="font-[Sora] text-2xl sm:text-3xl font-semibold text-[#011E25] max-w-2xl">
+          <h2 className="font-[Sora] text-2xl sm:text-3xl font-bold text-[#081A33] max-w-2xl">
             What happens on your 20-minute strategy call
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
-              <h3 className="font-[Sora] text-lg font-semibold text-[#011E25]">
+              <h3 className="font-[Sora] text-lg font-bold text-[#081A33]">
                 Live review of where you stand
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#526865]">
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#334155]">
                 We look at your current website speed, mobile layout, Google visibility, and lead
                 capture flow together in real time.
               </p>
             </div>
             <div>
-              <h3 className="font-[Sora] text-lg font-semibold text-[#011E25]">
+              <h3 className="font-[Sora] text-lg font-bold text-[#081A33]">
                 Clear priorities without fluff
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#526865]">
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#334155]">
                 You get honest advice on what will actually bring customers fastest—whether that
                 is a faster site, local SEO, or targeted Google and Meta ads.
               </p>
             </div>
             <div>
-              <h3 className="font-[Sora] text-lg font-semibold text-[#011E25]">
+              <h3 className="font-[Sora] text-lg font-bold text-[#081A33]">
                 Transparent scope and ownership
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#526865]">
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#334155]">
                 If we are a good fit, we follow up with a clear timeline and fixed scope where you
                 keep full ownership of your domain, website, and ad accounts.
               </p>

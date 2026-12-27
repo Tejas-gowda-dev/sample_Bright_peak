@@ -90,8 +90,8 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
   };
 
   return (
-    <div className="bg-[#FFFFFF] px-2.5 sm:px-5 lg:px-6 pb-2.5 sm:pb-5 lg:pb-6">
-      <footer className="footer-sage-gradient rounded-[24px] sm:rounded-[36px] lg:rounded-[44px] text-[#011E25] pt-12 sm:pt-20 pb-28 sm:pb-24 lg:pb-14 overflow-hidden">
+    <div className="bg-[#F4F8FB] px-2.5 sm:px-5 lg:px-6 pb-2.5 sm:pb-5 lg:pb-6">
+      <footer className="footer-navy rounded-[24px] sm:rounded-[36px] lg:rounded-[44px] text-[#F4F8FB] pt-12 sm:pt-20 pb-28 sm:pb-24 lg:pb-14 overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 lg:gap-8">
           {/* Column 1: Brand */}
@@ -104,12 +104,12 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                 onScrollTop();
               }}
               aria-label={`${BRAND.name} home`}
-              className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#02998D]"
+              className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00B8A9]"
             >
-              <BrightPeakLogo variant="dark" compact={false} />
+              <BrightPeakLogo variant="light" compact={false} />
             </a>
 
-            <p className="text-sm sm:text-[15px] leading-[1.65] text-[#354E52] max-w-[300px]">
+            <p className="text-sm sm:text-[15px] leading-[1.65] text-[#CBD5E1] max-w-[300px]">
               Custom Web Design, Full-Stack Development, SEO &amp; Digital Growth
             </p>
 
@@ -120,7 +120,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                 onNavigate('/');
                 onScrollTop();
               }}
-              className="text-sm font-semibold text-[#02998D] hover:text-[#011E25] transition-colors"
+              className="text-sm font-semibold text-[#00B8A9] hover:text-white transition-colors"
             >
               Brightpeak.co.in
             </a>
@@ -128,7 +128,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+            <h2 className="font-[Sora] text-sm font-bold text-white mb-4">
               Quick Links
             </h2>
             <ul className="space-y-2.5">
@@ -140,7 +140,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                       e.preventDefault();
                       onNavigate(item.to, item.hash ? { hash: item.hash } : undefined);
                     }}
-                    className="text-sm text-[#354E52] hover:text-[#02998D] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                    className="text-sm text-[#CBD5E1] hover:text-[#00B8A9] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
                   >
                     {item.label}
                   </a>
@@ -151,7 +151,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
 
           {/* Column 3: Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+            <h2 className="font-[Sora] text-sm font-bold text-white mb-4">
               Services
             </h2>
             <ul className="space-y-2.5">
@@ -163,7 +163,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                       e.preventDefault();
                       onNavigate('/services', { service: item.serviceId });
                     }}
-                    className="text-sm text-[#354E52] hover:text-[#02998D] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                    className="text-sm text-[#CBD5E1] hover:text-[#00B8A9] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
                   >
                     {item.label}
                   </a>
@@ -175,16 +175,16 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
           {/* Column 4: Contact + Compact Email / Audit Signup */}
           <div className="lg:col-span-3 space-y-5">
             <div>
-              <h2 className="font-[Sora] text-sm font-semibold text-[#011E25] mb-4">
+              <h2 className="font-[Sora] text-sm font-bold text-white mb-4">
                 Contact
               </h2>
-              <ul className="space-y-3 text-sm text-[#354E52]">
+              <ul className="space-y-3 text-sm text-[#CBD5E1]">
                 <li>
                   <a
                     href={BRAND.phoneHref}
-                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors"
+                    className="inline-flex items-center gap-2.5 hover:text-[#00B8A9] transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#02998D] shrink-0" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#00B8A9] shrink-0" aria-hidden="true" />
                     <span>{BRAND.phoneDisplay}</span>
                   </a>
                 </li>
@@ -193,23 +193,23 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors"
+                    className="inline-flex items-center gap-2.5 hover:text-[#00B8A9] transition-colors"
                   >
-                    <WhatsAppGlyph className="w-4 h-4 text-[#02998D] shrink-0" />
+                    <WhatsAppGlyph className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <span>WhatsApp Support</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="inline-flex items-center gap-2.5 hover:text-[#02998D] transition-colors break-all"
+                    className="inline-flex items-center gap-2.5 hover:text-[#00B8A9] transition-colors break-all"
                   >
-                    <Mail className="w-4 h-4 text-[#02998D] shrink-0" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#00B8A9] shrink-0" aria-hidden="true" />
                     <span>{BRAND.email}</span>
                   </a>
                 </li>
                 <li className="inline-flex items-start gap-2.5 leading-relaxed">
-                  <MapPin className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{BRAND.address}</span>
                 </li>
               </ul>
@@ -217,14 +217,14 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
 
             {/* Compact Email / Audit Signup */}
             <div className="pt-1">
-              <p className="font-[Sora] text-xs font-semibold text-[#011E25] mb-2">
+              <p className="text-xs font-semibold text-white mb-2">
                 Free Website Audit
               </p>
 
               {submittedRef ? (
-                <div className="flex items-start gap-2 rounded-xl bg-white px-3.5 py-2.5 text-xs text-[#011E25]">
+                <div className="flex items-start gap-2 rounded-xl bg-white px-3.5 py-2.5 text-xs text-[#081A33]">
                   <CheckCircle2
-                    className="w-4 h-4 text-[#02998D] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>
@@ -233,7 +233,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                 </div>
               ) : (
                 <form onSubmit={handleAuditSubmit} noValidate className="space-y-2">
-                  <div className="flex items-center rounded-xl bg-white p-1.5 shadow-[0_6px_18px_rgba(1,30,37,0.06)]">
+                  <div className="flex items-center rounded-xl bg-white p-1.5 shadow-[0_6px_18px_rgba(8,26,51,0.06)]">
                     <label htmlFor="footer-audit-email" className="sr-only">
                       Email address for a free website audit
                     </label>
@@ -246,19 +246,19 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                         if (errorMsg) setErrorMsg(null);
                       }}
                       placeholder="Your email for a free audit"
-                      className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 text-sm text-[#011E25] placeholder:text-[#6B827E] focus:outline-none"
+                      className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 text-sm text-[#081A33] placeholder:text-[#475569] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={submitting}
                       aria-label="Request free website audit"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#02998D] text-white hover:bg-[#017D75] transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF7A1A] text-white hover:bg-[#E5670B] transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
                     >
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                   {errorMsg && (
-                    <p className="text-xs text-[#A63A3A]" role="alert">
+                    <p className="text-xs text-[#FCA5A5]" role="alert">
                       {errorMsg}
                     </p>
                   )}
@@ -269,7 +269,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#354E52]">
+        <div className="mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#CBD5E1]">
           <p className="text-center sm:text-left">
             © 2026 Brightpeak (Brightpeak.co.in). All rights reserved.
           </p>
@@ -281,7 +281,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                 e.preventDefault();
                 onNavigate('/privacy');
               }}
-              className="hover:text-[#02998D] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              className="hover:text-[#00B8A9] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
             >
               Privacy Policy
             </a>
@@ -292,7 +292,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                 e.preventDefault();
                 onNavigate('/privacy');
               }}
-              className="hover:text-[#02998D] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              className="hover:text-[#00B8A9] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
             >
               Terms of Service
             </a>

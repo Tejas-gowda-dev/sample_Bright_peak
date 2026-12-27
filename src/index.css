@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mist: #F2F8F6;
-  --color-midnight: #011E25;
-  --color-midnight-elevated: #062831;
-  --color-teal: #02998D;
-  --color-teal-hover: #017D75;
-  --color-aqua: #02998D;
-  --color-supporting-mint: #8BC5B9;
-  --color-body: #526865;
-  --color-border: #D4E6E1;
-  --color-dark-border: #123640;
+  --color-mist: #F4F8FB;
+  --color-midnight: #081A33;
+  --color-midnight-elevated: #0E2547;
+  --color-teal: #00B8A9;
+  --color-teal-hover: #00998C;
+  --color-aqua: #00B8A9;
+  --color-supporting-mint: #7FE0D6;
+  --color-body: #334155;
+  --color-border: #D5E2ED;
+  --color-dark-border: #1E3556;
 
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #F4F8FB;
     background-image: none;
     color: var(--color-midnight);
     scroll-behavior: auto;
@@ -49,8 +50,13 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    font-weight: 700;
     text-wrap: balance;
     letter-spacing: 0em;
+  }
+
+  h1 {
+    font-weight: 800;
   }
 
   :focus-visible {
@@ -187,13 +193,13 @@
 .waterline-btn-water,
 .waterline-btn-light {
   background-color: rgba(255, 255, 255, 0.36);
-  color: #011E25;
+  color: #081A33;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 6px rgba(2, 153, 141, 0.22),
+    inset 0 -2px 6px rgba(0,184,169, 0.22),
     inset 0 0 0 1px rgba(255, 255, 255, 0.62),
-    0 10px 26px -12px rgba(1, 30, 37, 0.34),
-    0 2px 6px rgba(1, 30, 37, 0.08);
+    0 10px 26px -12px rgba(8,26,51, 0.34),
+    0 2px 6px rgba(8,26,51, 0.08);
 }
 
 .waterline-btn-water:hover,
@@ -201,70 +207,128 @@
   background-color: rgba(255, 255, 255, 0.56);
   box-shadow:
     inset 0 1px 1.5px rgba(255, 255, 255, 1),
-    inset 0 -2px 8px rgba(2, 153, 141, 0.3),
+    inset 0 -2px 8px rgba(0,184,169, 0.3),
     inset 0 0 0 1px rgba(255, 255, 255, 0.85),
-    0 14px 30px -12px rgba(1, 30, 37, 0.38),
-    0 3px 10px rgba(2, 153, 141, 0.14);
+    0 14px 30px -12px rgba(8,26,51, 0.38),
+    0 3px 10px rgba(0,184,169, 0.14);
 }
 
 .waterline-btn-teal {
-  background-color: rgba(2, 153, 141, 0.84);
-  color: #FFFFFF;
+  background-color: #00B8A9;
+  color: #081A33;
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
-    inset 0 -2px 7px rgba(1, 30, 37, 0.24),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
-    0 12px 28px -12px rgba(2, 153, 141, 0.58),
-    0 2px 6px rgba(1, 30, 37, 0.12);
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(8, 26, 51, 0.14),
+    0 10px 24px -12px rgba(0, 184, 169, 0.45),
+    0 2px 6px rgba(8, 26, 51, 0.08);
 }
 
 .waterline-btn-teal::before {
   background: radial-gradient(
     115% 135% at var(--gx) var(--gy),
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(56, 211, 196, 0.14) 44%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 44%,
     rgba(255, 255, 255, 0) 70%
   );
 }
 
 .waterline-btn-teal:hover {
-  background-color: rgba(1, 134, 124, 0.92);
+  background-color: #009E91;
+  color: #081A33;
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 8px rgba(1, 30, 37, 0.28),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
-    0 16px 34px -12px rgba(2, 153, 141, 0.66),
-    0 4px 10px rgba(1, 30, 37, 0.16);
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 8px rgba(8, 26, 51, 0.18),
+    0 14px 30px -12px rgba(0, 184, 169, 0.55),
+    0 4px 10px rgba(8, 26, 51, 0.12);
 }
 
-.waterline-btn-dark {
-  background-color: rgba(1, 30, 37, 0.84);
-  color: #F2F8F6;
+.waterline-btn-orange {
+  background-color: #FF7A1A;
+  color: #FFFFFF;
+  font-weight: 600;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 7px rgba(56, 211, 196, 0.24),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 12px 30px -12px rgba(1, 30, 37, 0.56),
-    0 2px 6px rgba(1, 30, 37, 0.16);
+    inset 0 -2px 6px rgba(8, 26, 51, 0.16),
+    0 12px 26px -10px rgba(255, 122, 26, 0.48),
+    0 2px 6px rgba(8, 26, 51, 0.12);
 }
 
-.waterline-btn-dark::before {
+.waterline-btn-orange::before {
   background: radial-gradient(
     115% 135% at var(--gx) var(--gy),
-    rgba(56, 211, 196, 0.32) 0%,
-    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.06) 44%,
     rgba(255, 255, 255, 0) 70%
   );
 }
 
-.waterline-btn-dark:hover {
-  background-color: rgba(6, 40, 49, 0.92);
+.waterline-btn-orange:hover {
+  background-color: #E5670B;
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.56),
-    inset 0 -2px 8px rgba(56, 211, 196, 0.34),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
-    0 16px 34px -12px rgba(1, 30, 37, 0.64),
-    0 4px 10px rgba(2, 153, 141, 0.2);
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 8px rgba(8, 26, 51, 0.2),
+    0 16px 32px -10px rgba(255, 122, 26, 0.56),
+    0 4px 10px rgba(8, 26, 51, 0.16);
+}
+
+.waterline-btn-whatsapp {
+  background-color: #18864B;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 6px rgba(8, 26, 51, 0.2),
+    0 12px 26px -10px rgba(24, 134, 75, 0.45),
+    0 2px 6px rgba(8, 26, 51, 0.12);
+}
+
+.waterline-btn-whatsapp::before {
+  background: radial-gradient(
+    115% 135% at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.06) 44%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.waterline-btn-whatsapp:hover {
+  background-color: #136D3D;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -2px 8px rgba(8, 26, 51, 0.24),
+    0 16px 32px -10px rgba(24, 134, 75, 0.54),
+    0 4px 10px rgba(8, 26, 51, 0.16);
+}
+
+.waterline-btn-navy,
+.waterline-btn-dark {
+  background-color: #081A33;
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 7px rgba(0, 184, 169, 0.2),
+    0 12px 30px -12px rgba(8, 26, 51, 0.56),
+    0 2px 6px rgba(8, 26, 51, 0.16);
+}
+
+.waterline-btn-navy::before,
+.waterline-btn-dark::before {
+  background: radial-gradient(
+    115% 135% at var(--gx) var(--gy),
+    rgba(0, 184, 169, 0.26) 0%,
+    rgba(255, 255, 255, 0.06) 44%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.waterline-btn-navy:hover,
+.waterline-btn-dark:hover {
+  background-color: #0E2547;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.46),
+    inset 0 -2px 8px rgba(0, 184, 169, 0.3),
+    0 16px 34px -12px rgba(8, 26, 51, 0.64),
+    0 4px 10px rgba(0, 184, 169, 0.18);
 }
 
 .glass-btn-rim-light {
@@ -277,10 +341,10 @@
   backdrop-filter: blur(12px) saturate(1.3) brightness(1.06);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 6px rgba(2, 153, 141, 0.22),
+    inset 0 -2px 6px rgba(0,184,169, 0.22),
     inset 0 0 0 1px rgba(255, 255, 255, 0.62),
-    0 10px 26px -12px rgba(1, 30, 37, 0.34),
-    0 2px 6px rgba(1, 30, 37, 0.08);
+    0 10px 26px -12px rgba(8,26,51, 0.34),
+    0 2px 6px rgba(8,26,51, 0.08);
 }
 
 @keyframes glass-water-ripple-kf {
@@ -353,11 +417,44 @@
 
 .hero-sage-gradient,
 .sage-mint-gradient {
-  background: #FFFFFF;
+  background: #F4F8FB;
 }
 
 .footer-sage-gradient {
-  background: linear-gradient(90deg, #F2F8F6 0%, #E8F2ED 25%, #DFECE5 50%);
+  background: #E8F0F6;
+}
+
+.footer-navy {
+  background: #081A33;
+}
+
+/* Primary action Book a Call button in Navbar — Orange #FF7A1A ONLY */
+.book-call-nav .nimbus-nav {
+  --n-tint: #FF7A1A;
+  --n-fg: #FFFFFF;
+  --n-fg-soft: #FFFFFF;
+  --n-rim: rgba(255, 255, 255, 0.35);
+}
+.book-call-nav .nimbus-glass {
+  background: #FF7A1A;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    0 12px 26px -10px rgba(255, 122, 26, 0.52),
+    0 2px 6px rgba(8, 26, 51, 0.14);
+}
+.book-call-nav .nimbus-nav:hover .nimbus-glass {
+  background: #E5670B;
+}
+.book-call-nav .nimbus-water,
+.book-call-nav .nimbus-drop {
+  display: none !important;
+}
+.book-call-nav .nimbus-item,
+.book-call-nav .nimbus-item:hover,
+.book-call-nav .nimbus-item[data-active="true"],
+.book-call-nav .nimbus-item[aria-current="page"] {
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
 .hero-subject-blend {

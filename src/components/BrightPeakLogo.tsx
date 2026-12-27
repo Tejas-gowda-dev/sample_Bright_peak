@@ -14,9 +14,9 @@ export function BrightPeakLogo({
   compact = false,
   className = '',
 }: BrightPeakLogoProps) {
-  const wordmarkColor = variant === 'light' ? 'text-[#F2F8F6]' : 'text-[#011E25]';
-  const peakBaseFill = variant === 'light' ? '#F2F8F6' : '#011E25';
-  const arrowStroke = variant === 'light' ? '#F2F8F6' : '#011E25';
+  const wordmarkColor = variant === 'light' ? 'text-[#F4F8FB]' : 'text-[#081A33]';
+  const peakBaseFill = variant === 'light' ? '#F4F8FB' : '#081A33';
+  const arrowStroke = variant === 'light' ? '#F4F8FB' : '#081A33';
 
   return (
     <span
@@ -34,7 +34,7 @@ export function BrightPeakLogo({
         className="shrink-0"
       >
         {/* Left illuminated prism peak */}
-        <path d="M2 28L14.8 4.5L23.6 20.4L18.8 28H2Z" fill="#02998D" />
+        <path d="M2 28L14.8 4.5L23.6 20.4L18.8 28H2Z" fill="#00B8A9" />
         {/* Inner shadow prism facet */}
         <path
           d="M14.8 4.5L23.6 20.4L18.8 28H11.4L14.8 4.5Z"
@@ -42,7 +42,7 @@ export function BrightPeakLogo({
           fillOpacity="0.22"
         />
         {/* Secondary ascending peak */}
-        <path d="M18.8 28L26.8 14.2L35.5 28H18.8Z" fill="#38D3C4" fillOpacity="0.85" />
+        <path d="M18.8 28L26.8 14.2L35.5 28H18.8Z" fill="#5EDAD0" fillOpacity="0.85" />
         {/* Summit crown facet */}
         <path d="M14.8 4.5L19.4 12.6L14.8 10.2L10.2 12.6L14.8 4.5Z" fill={peakBaseFill} />
         {/* Integrated upward growth arrow vector */}
@@ -55,7 +55,7 @@ export function BrightPeakLogo({
         />
       </svg>
       <span
-        className={`font-[Sora] text-[1.0625rem] font-semibold tracking-normal leading-none overflow-hidden transition-all duration-300 ease-peak ${wordmarkColor} ${
+        className={`font-[Sora] text-[1.0625rem] font-bold tracking-normal leading-none overflow-hidden transition-all duration-300 ease-peak ${wordmarkColor} ${
           compact ? 'max-w-0 opacity-0 -translate-x-1' : 'max-w-[140px] opacity-100 translate-x-0'
         }`}
       >

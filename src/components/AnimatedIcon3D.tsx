@@ -30,25 +30,25 @@ const SIZE_MAP = {
 
 const THEME_MAP = {
   light: {
-    backPlate: 'bg-[#DCE8E4] border border-[#DCE8E4]',
-    midPlate: 'bg-white border border-[#DCE8E4]',
-    accentFace: 'bg-[#F2F8F6] border border-[#DCE8E4]',
-    iconColor: 'text-[#02998D]',
-    cornerAccent: 'bg-[#02998D]',
+    backPlate: 'bg-[#D5E2ED] border border-[#D5E2ED]',
+    midPlate: 'bg-white border border-[#D5E2ED]',
+    accentFace: 'bg-[#F4F8FB] border border-[#D5E2ED]',
+    iconColor: 'text-[#00B8A9]',
+    cornerAccent: 'bg-[#00B8A9]',
   },
   dark: {
-    backPlate: 'bg-[#011E25] border border-[#123640]',
-    midPlate: 'bg-[#062831] border border-[#123640]',
-    accentFace: 'bg-[#03232B] border border-[#123640]',
-    iconColor: 'text-[#38D3C4]',
-    cornerAccent: 'bg-[#02998D]',
+    backPlate: 'bg-[#081A33] border border-[#1E3556]',
+    midPlate: 'bg-[#0E2547] border border-[#1E3556]',
+    accentFace: 'bg-[#03232B] border border-[#1E3556]',
+    iconColor: 'text-[#5EDAD0]',
+    cornerAccent: 'bg-[#00B8A9]',
   },
   teal: {
-    backPlate: 'bg-[#011E25] border border-[#123640]',
-    midPlate: 'bg-[#017D75] border border-[#02998D]',
-    accentFace: 'bg-[#02998D] border border-[#38D3C4]/40',
+    backPlate: 'bg-[#081A33] border border-[#1E3556]',
+    midPlate: 'bg-[#00998C] border border-[#00B8A9]',
+    accentFace: 'bg-[#00B8A9] border border-[#5EDAD0]/40',
     iconColor: 'text-white',
-    cornerAccent: 'bg-[#F2F8F6]',
+    cornerAccent: 'bg-[#F4F8FB]',
   },
 };
 
