@@ -103,7 +103,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
                 <button
                   type="button"
                   onClick={handleAuditClick}
-                  className="inline-flex items-center justify-center min-h-[46px] lg:min-h-[44px] px-6 lg:px-4 xl:px-6 py-3 lg:py-2.5 xl:py-3 rounded-[10px] bg-[#C24502] hover:bg-[#A63A02] text-white font-[Inter] font-semibold text-[15px] lg:text-[13.5px] xl:text-[15px] whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
+                  className="inline-flex items-center justify-center min-h-[46px] lg:min-h-[44px] px-6 lg:px-4 xl:px-6 py-3 lg:py-2.5 xl:py-3 rounded-[10px] bg-[#F77331] hover:bg-[#E26020] text-white font-[Inter] font-semibold text-[15px] lg:text-[13.5px] xl:text-[15px] whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
                 >
                   Get Free Website Audit
                 </button>

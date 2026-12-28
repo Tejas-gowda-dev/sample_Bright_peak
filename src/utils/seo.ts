@@ -285,29 +285,34 @@ export function buildRouteJsonLd(route: RoutePath, meta: RouteSeoMeta) {
       publisher: { '@id': orgId },
       inLanguage: 'en',
     },
-    {
-      '@type': 'WebPage',
-      '@id': pageId,
-      url: canonicalUrl,
-      name: meta.title,
-      description: meta.description,
-      isPartOf: { '@id': websiteId },
-      about: { '@id': orgId },
-      inLanguage: 'en',
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: ogImageUrl,
-      },
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['h1', 'h2', '[data-aeo-answer]'],
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs,
-    },
   ];
+
+  if (route !== '/404') {
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': pageId,
+        url: canonicalUrl,
+        name: meta.title,
+        description: meta.description,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': orgId },
+        inLanguage: 'en',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+        },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', 'h2', '[data-aeo-answer]'],
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs,
+      }
+    );
+  }
 
   if (activeService) {
     graph.push({
@@ -389,7 +394,6 @@ export function applyRouteSeo(route: RoutePath): void {
   upsertMeta('property', 'og:site_name', BRAND.name);
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
-  upsertMeta('property', 'og:url', canonicalUrl);
   upsertMeta('property', 'og:image', ogImageUrl);
   upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions');
 
@@ -398,13 +402,19 @@ export function applyRouteSeo(route: RoutePath): void {
   upsertMeta('name', 'twitter:description', meta.description);
   upsertMeta('name', 'twitter:image', ogImageUrl);
 
-  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
+  const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (route === '/404') {
+    existingCanonical?.remove();
+    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.remove();
+  } else {
+    upsertMeta('property', 'og:url', canonicalUrl);
+    const canonical = existingCanonical ?? document.createElement('link');
     canonical.rel = 'canonical';
-    document.head.appendChild(canonical);
+    canonical.href = canonicalUrl;
+    if (!existingCanonical) {
+      document.head.appendChild(canonical);
+    }
   }
-  canonical.href = canonicalUrl;
 
   upsertRouteJsonLd(buildRouteJsonLd(route, meta));
 }

@@ -252,7 +252,7 @@ export function Footer8({ onNavigate, onScrollTop }: Footer8Props) {
                       type="submit"
                       disabled={submitting}
                       aria-label="Request free website audit"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF7A1A] text-white hover:bg-[#E5670B] transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F77331] text-white hover:bg-[#E26020] transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F77331]"
                     >
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
